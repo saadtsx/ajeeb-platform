@@ -1,0 +1,1553 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ajeeb Vendor Access</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --purple: #5b0fb0;
+      --purple-dark: #461286;
+      --bg: #f3eef9;
+      --card: #ffffff;
+      --ink: #1f1d2d;
+      --muted: #6e6780;
+      --line: #ddd6ea;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Poppins", sans-serif;
+      color: var(--ink);
+      background:
+        linear-gradient(135deg, rgba(91, 15, 176, 0.12), rgba(91, 15, 176, 0.04)),
+        url('assets/images/hero_grocery.png') center/cover no-repeat fixed;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+    }
+
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(243, 238, 249, 0.84);
+      pointer-events: none;
+    }
+
+    .auth-shell {
+      position: relative;
+      z-index: 1;
+      width: min(1060px, 96vw);
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 26px 50px rgba(30, 18, 56, 0.2);
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+    }
+
+    .left {
+      padding: 34px 34px 24px;
+      background: #f7f3fd;
+    }
+
+    .brand {
+      margin: 0;
+      color: var(--purple);
+      font-size: 52px;
+      font-weight: 800;
+      line-height: 1;
+    }
+
+    .welcome {
+      margin: 20px 0 4px;
+      font-size: 20px;
+      font-weight: 500;
+    }
+
+    .welcome span { color: var(--purple); font-weight: 700; }
+
+    .title {
+      margin: 0 0 18px;
+      font-size: clamp(42px, 5vw, 72px);
+      line-height: 0.95;
+      letter-spacing: -0.02em;
+    }
+
+    label {
+      display: block;
+      margin: 10px 0 7px;
+      font-size: 14px;
+      color: #374761;
+      font-weight: 700;
+    }
+
+    .phone-wrap {
+      display: flex;
+      border: 1px solid #d8d2e5;
+      border-bottom: 3px solid var(--purple);
+      border-radius: 10px;
+      overflow: hidden;
+      background: #fff;
+    }
+
+    .prefix {
+      padding: 10px 12px;
+      border-right: 1px solid #ddd7ea;
+      background: #f2eef8;
+      color: #4e4663;
+      font-weight: 700;
+      font-size: 20px;
+      white-space: nowrap;
+    }
+
+    input {
+      width: 100%;
+      border: 0;
+      outline: 0;
+      background: transparent;
+      font: inherit;
+      font-size: 17px;
+      color: #2f2b3c;
+      padding: 10px 12px;
+    }
+
+    .field {
+      border: 1px solid #d8d2e5;
+      border-radius: 10px;
+      background: #fff;
+      overflow: hidden;
+    }
+
+    .meta {
+      margin-top: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .remember {
+      display: inline-flex;
+      gap: 8px;
+      align-items: center;
+      color: #33435b;
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .remember input {
+      width: 16px;
+      height: 16px;
+      margin: 0;
+      accent-color: var(--purple);
+    }
+
+    .actions {
+      margin-top: 16px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .btn {
+      border: 0;
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 22px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      background: var(--purple);
+      color: #fff;
+      box-shadow: 0 10px 22px rgba(91, 15, 176, 0.3);
+    }
+
+    .btn-secondary {
+      background: #e9def7;
+      color: var(--purple);
+    }
+
+    .home-link {
+      margin-top: 10px;
+      text-align: center;
+    }
+
+    .home-link a {
+      color: var(--purple);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .right {
+      background:
+        linear-gradient(rgba(91, 15, 176, 0.85), rgba(70, 18, 134, 0.88)),
+        url('assets/images/product_d.png') center/cover no-repeat;
+      padding: 26px;
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      color: #fff;
+    }
+
+    .right-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .right-head h3 {
+      margin: 0;
+      font-size: 34px;
+      font-weight: 700;
+    }
+
+    .close {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 0;
+      background: rgba(255, 255, 255, 0.2);
+      color: #fff;
+      font-size: 26px;
+      cursor: pointer;
+      line-height: 1;
+    }
+
+    .highlight {
+      align-self: center;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      border-radius: 14px;
+      padding: 18px;
+      backdrop-filter: blur(2px);
+    }
+
+    .highlight h4 {
+      margin: 0 0 8px;
+      font-size: 20px;
+    }
+
+    .highlight p {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.5;
+      color: #efe8fb;
+    }
+
+    .foot-note {
+      text-align: center;
+      font-size: 12px;
+      color: #efe8fb;
+      opacity: 0.9;
+    }
+
+    .reg-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(14, 10, 22, 0.56);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 30;
+    }
+
+    .reg-modal.open {
+      display: flex;
+    }
+
+    .reg-dialog {
+      width: min(1020px, 96vw);
+      max-height: 90vh;
+      overflow: auto;
+      background: #f8f5fd;
+      border: 1px solid #ddd6ea;
+      border-radius: 18px;
+      box-shadow: 0 24px 44px rgba(21, 12, 40, 0.35);
+      padding: 22px;
+      position: relative;
+    }
+
+    .reg-close {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 0;
+      background: rgba(91, 15, 176, 0.12);
+      color: var(--purple);
+      font-size: 24px;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .reg-title {
+      margin: 0 0 6px;
+      color: var(--purple);
+      font-size: 34px;
+      font-weight: 800;
+    }
+
+    .reg-sub {
+      margin: 0 0 16px;
+      font-size: 14px;
+      color: #6e6780;
+    }
+
+    .reg-section {
+      border: 1px solid #e2d8ef;
+      background: #fff;
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    .reg-section h4 {
+      margin: 0 0 10px;
+      font-size: 15px;
+      font-weight: 800;
+      color: #3f2f5f;
+      letter-spacing: 0.01em;
+      text-transform: uppercase;
+    }
+
+    .reg-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .reg-field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .reg-field.full {
+      grid-column: 1 / -1;
+    }
+
+    .req {
+      color: #bf3131;
+      margin-left: 4px;
+    }
+
+    .reg-phone {
+      display: flex;
+      border: 1px solid #d8d2e5;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #fff;
+    }
+
+    .reg-prefix {
+      padding: 10px 12px;
+      background: #f2eef8;
+      border-right: 1px solid #ddd7ea;
+      font-weight: 700;
+      color: #4e4663;
+      white-space: nowrap;
+    }
+
+    .reg-phone input {
+      border: 0;
+      border-radius: 0;
+    }
+
+    .reg-field input,
+    .reg-field select,
+    .reg-field textarea {
+      border: 1px solid #d8d2e5;
+      border-radius: 10px;
+      padding: 11px 12px;
+      font-size: 14px;
+      font-family: inherit;
+      color: #2f2b3c;
+      background: #fff;
+    }
+
+    .reg-field input:focus,
+    .reg-field select:focus,
+    .reg-field textarea:focus {
+      outline: none;
+      border-color: var(--purple);
+      box-shadow: 0 0 0 3px rgba(91, 15, 176, 0.12);
+    }
+
+    .reg-field input[type="file"] {
+      padding: 8px;
+      background: #faf8fe;
+    }
+
+    .vendor-captcha-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .vendor-captcha-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .vendor-captcha-q {
+      min-width: 110px;
+      text-align: center;
+      border: 1px solid #d8d2e5;
+      border-radius: 10px;
+      background: #f2eef8;
+      color: #3a3152;
+      font-size: 16px;
+      font-weight: 700;
+      padding: 10px 8px;
+    }
+
+    .vendor-captcha-refresh {
+      border: 0;
+      border-radius: 8px;
+      background: #e9def7;
+      color: var(--purple);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 10px 12px;
+      cursor: pointer;
+    }
+
+    .reg-note {
+      margin-top: 12px;
+      background: #efe6fb;
+      border: 1px solid #ddd1f2;
+      border-radius: 10px;
+      padding: 11px 12px;
+      color: #4a4061;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .reg-actions {
+      margin-top: 12px;
+      display: grid;
+      gap: 8px;
+    }
+
+    .reg-feedback {
+      margin-top: 10px;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      display: none;
+      background: #e9f8ec;
+      color: #1f7a32;
+      border: 1px solid #b8e2c2;
+    }
+
+    .reg-feedback.error {
+      background: #fdecec;
+      color: #ab2323;
+      border-color: #f3c2c2;
+    }
+
+    .reg-btn {
+      border: 0;
+      border-radius: 10px;
+      padding: 11px 12px;
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .reg-btn.primary {
+      background: var(--purple);
+      color: #fff;
+    }
+
+    .reg-btn.secondary {
+      background: #e9def7;
+      color: var(--purple);
+    }
+
+    .vendor-location-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .vendor-location-display {
+      border: 1px solid #d8d2e5;
+      border-radius: 10px;
+      padding: 11px 12px;
+      font-size: 14px;
+      color: #5b526e;
+      background: #fff;
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+    }
+
+    .vendor-location-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .vendor-location-btn {
+      border: 0;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      background: #e9def7;
+      color: var(--purple);
+    }
+
+    .vendor-location-btn.primary {
+      background: var(--purple);
+      color: #fff;
+    }
+
+    .map-modal {
+      position: fixed;
+      inset: 0;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      background: rgba(11, 8, 18, 0.56);
+      z-index: 40;
+    }
+
+    .map-modal.open {
+      display: flex;
+    }
+
+    .map-dialog {
+      width: min(980px, 96vw);
+      background: #fff;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 24px 42px rgba(19, 12, 37, 0.35);
+    }
+
+    .map-head {
+      background: var(--purple);
+      color: #fff;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .map-head h3 {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 700;
+    }
+
+    .map-close {
+      border: 0;
+      background: transparent;
+      color: #fff;
+      font-size: 30px;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .map-toolbar {
+      background: var(--purple);
+      padding: 0 14px 10px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px;
+    }
+
+    .map-mode-badge {
+      background: #f4f0ff;
+      color: #4f1c9c;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-top: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .map-mode-badge.fallback {
+      background: #fff4f4;
+      color: #b42318;
+    }
+
+    .map-toolbar input {
+      border: 0;
+      border-radius: 999px;
+      padding: 10px 14px;
+      font-size: 15px;
+      font-family: inherit;
+      background: #fff;
+      color: #2f2b3c;
+    }
+
+    .map-toolbar button {
+      border: 0;
+      border-radius: 999px;
+      background: #fff;
+      color: var(--purple);
+      font-weight: 700;
+      padding: 9px 12px;
+      cursor: pointer;
+    }
+
+    .map-frame {
+      width: 100%;
+      height: 430px;
+      border: 0;
+      background: #ececf2;
+      display: block;
+    }
+
+    .map-footer {
+      padding: 12px 14px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      background: #fff;
+    }
+
+    .map-coords {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: #635b79;
+      font-size: 13px;
+      flex-wrap: wrap;
+    }
+
+    .map-coords input {
+      width: 130px;
+      border: 1px solid #d9d3e6;
+      border-radius: 7px;
+      padding: 8px 10px;
+      font-size: 13px;
+      font-family: inherit;
+    }
+
+    @media (max-width: 900px) {
+      .auth-shell {
+        grid-template-columns: 1fr;
+      }
+
+      .right {
+        min-height: 220px;
+      }
+
+      .reg-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .map-toolbar {
+        grid-template-columns: 1fr;
+      }
+
+      .map-frame {
+        height: 320px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="overlay"></div>
+
+  <main class="auth-shell">
+    <section class="left">
+      <h1 class="brand">Ajeeb</h1>
+      <p class="welcome">Welcome to <span>AJEEB</span></p>
+      <h2 class="title">Sign in</h2>
+
+      <label for="vendorPhone">Enter your Phone Number</label>
+      <div class="phone-wrap">
+        <span class="prefix">+966</span>
+        <input id="vendorPhone" type="tel" inputmode="numeric" maxlength="10" placeholder="Enter 10 digit number">
+      </div>
+
+      <label for="vendorPassword">Enter your Password</label>
+      <div class="field">
+        <input id="vendorPassword" type="password" placeholder="Type your password here">
+      </div>
+
+      <div class="meta">
+        <label class="remember" for="rememberVendor">
+          <input id="rememberVendor" type="checkbox">
+          <span>Remember me?</span>
+        </label>
+        <span>Forgot Password ?</span>
+      </div>
+
+      <div class="actions">
+        <button class="btn btn-primary" type="button" id="vendorLoginBtn">Login</button>
+        <button class="btn btn-secondary" type="button" id="openVendorRegister">Register</button>
+      </div>
+      <div class="reg-feedback" id="vendorLoginFeedback" style="margin-top:10px;"></div>
+
+      <p class="home-link"><a href="home.html">Back to Home</a></p>
+    </section>
+
+    <aside class="right" aria-label="Vendor access preview">
+      <div class="right-head">
+        <h3>Vendor Portal</h3>
+        <button class="close" type="button" aria-label="Close">×</button>
+      </div>
+
+      <article class="highlight">
+        <h4>Manage Your Store</h4>
+        <p>Log in to manage products, update orders, and track sales analytics across daily, weekly, and monthly reports.</p>
+      </article>
+
+      <div class="foot-note">Ajeeb Vendor Access</div>
+    </aside>
+  </main>
+
+  <div class="reg-modal" id="vendorRegisterModal" aria-hidden="true">
+    <div class="reg-dialog" role="dialog" aria-modal="true" aria-label="Vendor registration">
+      <button class="reg-close" id="closeVendorRegister" aria-label="Close">×</button>
+      <h3 class="reg-title">Vendor Registration</h3>
+      <p class="reg-sub">Complete your details to create a vendor account.</p>
+      <form id="vendorRegisterForm">
+        <section class="reg-section">
+          <h4>Basic Information</h4>
+          <div class="reg-grid">
+            <div class="reg-field">
+              <label>Vendor Full Name<span class="req">*</span></label>
+              <input id="vendorFullName" type="text" required placeholder="Enter full name">
+            </div>
+            <div class="reg-field">
+              <label>Shop / Business Name<span class="req">*</span></label>
+              <input id="vendorBusinessName" type="text" required placeholder="Enter shop/business name">
+            </div>
+            <div class="reg-field">
+              <label>Email<span class="req">*</span></label>
+              <input id="vendorEmail" type="email" required placeholder="Enter email">
+            </div>
+            <div class="reg-field">
+              <label>Mobile Number<span class="req">*</span></label>
+              <div class="reg-phone">
+                <span class="reg-prefix">+966</span>
+                <input id="vendorRegMobile" type="tel" inputmode="numeric" maxlength="10" required placeholder="Enter 10 digit number">
+              </div>
+            </div>
+            <div class="reg-field">
+              <label>Password<span class="req">*</span></label>
+              <input id="vendorRegPassword" type="password" required placeholder="Create password">
+            </div>
+            <div class="reg-field">
+              <label>Confirm Password<span class="req">*</span></label>
+              <input id="vendorRegConfirmPassword" type="password" required placeholder="Confirm password">
+            </div>
+            <div class="reg-field full">
+              <div class="vendor-captcha-wrap">
+                <label>Numeric Captcha<span class="req">*</span></label>
+                <div class="vendor-captcha-row">
+                  <div class="vendor-captcha-q" id="vendorCaptchaQuestion">0 + 0</div>
+                  <input id="vendorCaptchaInput" type="text" inputmode="numeric" maxlength="3" placeholder="Answer">
+                  <button type="button" class="vendor-captcha-refresh" id="refreshVendorCaptcha">Refresh</button>
+                </div>
+              </div>
+            </div>
+            <div class="reg-field">
+              <label>Location / City<span class="req">*</span></label>
+              <select id="vendorCity" required>
+                <option value="">Select city</option>
+                <option>Riyadh</option>
+                <option>Jeddah</option>
+                <option>Dammam</option>
+              </select>
+            </div>
+            <div class="reg-field">
+              <label>Delivery Radius (KM)<span class="req">*</span></label>
+              <input id="vendorDeliveryRadius" type="number" min="1" max="100" step="1" value="10" required placeholder="e.g. 5 or 10">
+            </div>
+            <div class="reg-field">
+              <label>Vendor Logo</label>
+              <input id="vendorLogo" type="file" accept=".jpg,.jpeg,.png,.pdf">
+            </div>
+            <div class="reg-field full">
+              <label>Address</label>
+              <textarea id="vendorAddress" placeholder="Enter address (optional)" rows="3"></textarea>
+            </div>
+            <div class="reg-field full">
+              <div class="vendor-location-wrap">
+                <label>Location<span class="req">*</span></label>
+                <div class="vendor-location-display" id="vendorLocationText">No location selected</div>
+                <div class="vendor-location-actions">
+                  <button type="button" class="vendor-location-btn" id="vendorUseCurrentLocation">Use Current Location</button>
+                  <button type="button" class="vendor-location-btn primary" id="vendorOpenMapPicker">Select from Google Map</button>
+                </div>
+                <input type="hidden" id="vendorLocationValue">
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="reg-section">
+          <h4>Mandatory Documents</h4>
+          <div class="reg-grid">
+            <div class="reg-field full">
+              <label>National ID (Mandatory)<span class="req">*</span></label>
+              <input id="vendorNationalId" type="file" accept=".pdf,.jpg,.jpeg,.png" required>
+            </div>
+            <div class="reg-field full">
+              <label>Shop Registration Document (Mandatory)<span class="req">*</span></label>
+              <input id="vendorShopRegistration" type="file" accept=".pdf,.jpg,.jpeg,.png" required>
+            </div>
+          </div>
+        </section>
+      </form>
+      <p class="reg-note">Only PDF/JPG/PNG files allowed. Maximum size (example): 5MB each.</p>
+      <div class="reg-feedback" id="vendorRegFeedback"></div>
+      <div class="reg-actions">
+        <button class="reg-btn primary" type="button" id="registerVendorBtn">Register Vendor</button>
+        <button class="reg-btn secondary" type="button" id="backToLoginFromReg">Back to Vendor Login</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="map-modal" id="vendorMapPickerModal" aria-hidden="true">
+    <div class="map-dialog" role="dialog" aria-modal="true" aria-label="Select location from map">
+      <div class="map-head">
+        <h3>Fine-tune your location</h3>
+        <button class="map-close" id="closeVendorMapPicker" aria-label="Close">×</button>
+      </div>
+      <div class="map-toolbar">
+        <input type="text" id="vendorMapSearchInput" placeholder="Search city, area, street">
+        <button type="button" id="applyVendorMapSearch">Search</button>
+      </div>
+      <div class="map-mode-badge" id="vendorMapModeBadge">Map mode: Interactive pin drop enabled.</div>
+      <div class="map-frame" id="vendorMapFrame" role="application" aria-label="Interactive map for vendor location"></div>
+      <div class="map-footer">
+        <div class="map-coords">
+          <span>Lat:</span>
+          <input type="text" id="vendorMapLat" placeholder="24.7136">
+          <span>Lng:</span>
+          <input type="text" id="vendorMapLng" placeholder="46.6753">
+        </div>
+        <button type="button" class="vendor-location-btn primary" id="confirmVendorMapLocation">Confirm pin location</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const vendorPhone = document.getElementById('vendorPhone');
+    const openVendorRegister = document.getElementById('openVendorRegister');
+    const vendorRegisterModal = document.getElementById('vendorRegisterModal');
+    const closeVendorRegister = document.getElementById('closeVendorRegister');
+    const backToLoginFromReg = document.getElementById('backToLoginFromReg');
+    const vendorRegMobile = document.getElementById('vendorRegMobile');
+    const vendorPassword = document.getElementById('vendorPassword');
+    const vendorLocationText = document.getElementById('vendorLocationText');
+    const vendorLocationValue = document.getElementById('vendorLocationValue');
+    const vendorUseCurrentLocation = document.getElementById('vendorUseCurrentLocation');
+    const vendorOpenMapPicker = document.getElementById('vendorOpenMapPicker');
+    const vendorMapPickerModal = document.getElementById('vendorMapPickerModal');
+    const closeVendorMapPicker = document.getElementById('closeVendorMapPicker');
+    const vendorMapSearchInput = document.getElementById('vendorMapSearchInput');
+    const applyVendorMapSearch = document.getElementById('applyVendorMapSearch');
+    const vendorMapModeBadge = document.getElementById('vendorMapModeBadge');
+    const vendorMapFrame = document.getElementById('vendorMapFrame');
+    const vendorMapLat = document.getElementById('vendorMapLat');
+    const vendorMapLng = document.getElementById('vendorMapLng');
+    const confirmVendorMapLocation = document.getElementById('confirmVendorMapLocation');
+    const rememberVendor = document.getElementById('rememberVendor');
+    const vendorRegisterForm = document.getElementById('vendorRegisterForm');
+    const registerVendorBtn = document.getElementById('registerVendorBtn');
+    const vendorRegFeedback = document.getElementById('vendorRegFeedback');
+    const vendorFullName = document.getElementById('vendorFullName');
+    const vendorBusinessName = document.getElementById('vendorBusinessName');
+    const vendorEmail = document.getElementById('vendorEmail');
+    const vendorRegPassword = document.getElementById('vendorRegPassword');
+    const vendorRegConfirmPassword = document.getElementById('vendorRegConfirmPassword');
+    const vendorCaptchaQuestion = document.getElementById('vendorCaptchaQuestion');
+    const vendorCaptchaInput = document.getElementById('vendorCaptchaInput');
+    const refreshVendorCaptcha = document.getElementById('refreshVendorCaptcha');
+    const vendorCity = document.getElementById('vendorCity');
+    const vendorDeliveryRadius = document.getElementById('vendorDeliveryRadius');
+    const vendorAddress = document.getElementById('vendorAddress');
+    const vendorLogo = document.getElementById('vendorLogo');
+    const vendorNationalId = document.getElementById('vendorNationalId');
+    const vendorShopRegistration = document.getElementById('vendorShopRegistration');
+    const vendorLoginBtn = document.getElementById('vendorLoginBtn');
+    const vendorLoginFeedback = document.getElementById('vendorLoginFeedback');
+    const API_BASE = window.location.port === '8080' ? '' : 'http://localhost:8080';
+    const VENDOR_SESSION_ID_KEY = 'ajeebVendorId';
+    const VENDOR_SESSION_SHOP_KEY = 'ajeebVendorShopName';
+    const VENDOR_PERSIST_ID_KEY = 'ajeebVendorId_persist';
+    const VENDOR_PERSIST_SHOP_KEY = 'ajeebVendorShopName_persist';
+    const VENDOR_REMEMBER_PREF_KEY = 'ajeeb_vendor_remember_pref';
+    const GOOGLE_MAPS_API_KEY = 'AIzaSyCu0hpgfJEd6tCYkz2jDgm2IXbQz_uvubc';
+    const MAP_DEFAULT_CENTER = { lat: 24.7136, lng: 46.6753 };
+    let selectedVendorLocation = { address: '', latitude: '', longitude: '' };
+    let vendorCaptchaAnswer = 0;
+    let googleMapsLoader = null;
+    let mapAuthFailed = false;
+    let useIframeFallback = false;
+    let vendorGoogleMap = null;
+    let vendorGoogleMarker = null;
+    let vendorMapsGeocoder = null;
+    let vendorMapIframe = null;
+
+    vendorPhone.addEventListener('input', function () {
+      this.value = this.value.replace(/[^0-9]/g, '').slice(0, 10);
+    });
+
+    vendorRegMobile.addEventListener('input', function () {
+      this.value = this.value.replace(/[^0-9]/g, '').slice(0, 10);
+    });
+
+    vendorDeliveryRadius.addEventListener('input', function () {
+      this.value = this.value.replace(/[^0-9]/g, '').slice(0, 3);
+    });
+
+    vendorCaptchaInput.addEventListener('input', function () {
+      this.value = this.value.replace(/[^0-9]/g, '').slice(0, 3);
+    });
+
+    function updateBodyScrollLock() {
+      const hasOpenModal =
+        vendorRegisterModal.classList.contains('open') ||
+        vendorMapPickerModal.classList.contains('open');
+      document.body.style.overflow = hasOpenModal ? 'hidden' : '';
+    }
+
+    function renderVendorLocation() {
+      if (!selectedVendorLocation.address) {
+        vendorLocationText.textContent = 'No location selected';
+        vendorLocationValue.value = '';
+        return;
+      }
+      const coords = selectedVendorLocation.latitude && selectedVendorLocation.longitude
+        ? ` (${selectedVendorLocation.latitude}, ${selectedVendorLocation.longitude})`
+        : '';
+      vendorLocationText.textContent = selectedVendorLocation.address + coords;
+      vendorLocationValue.value = selectedVendorLocation.address;
+    }
+
+    function setVendorMapModeBadge(isFallback) {
+      if (!vendorMapModeBadge) return;
+      vendorMapModeBadge.classList.toggle('fallback', Boolean(isFallback));
+      vendorMapModeBadge.textContent = isFallback
+        ? 'Map mode: Basic fallback map (pin drop disabled).'
+        : 'Map mode: Interactive pin drop enabled.';
+    }
+
+    function ensureVendorMapIframe() {
+      if (!vendorMapIframe) {
+        vendorMapIframe = document.createElement('iframe');
+        vendorMapIframe.className = 'map-frame';
+        vendorMapIframe.loading = 'lazy';
+        vendorMapIframe.referrerPolicy = 'no-referrer-when-downgrade';
+        vendorMapFrame.innerHTML = '';
+        vendorMapFrame.appendChild(vendorMapIframe);
+      }
+      setVendorMapModeBadge(true);
+      return vendorMapIframe;
+    }
+
+    function fallbackVendorMapQuery(query) {
+      const frame = ensureVendorMapIframe();
+      const q = encodeURIComponent(query || 'Riyadh Saudi Arabia');
+      frame.src = 'https://maps.google.com/maps?q=' + q + '&z=14&output=embed';
+    }
+
+    function fallbackVendorMapCoords(lat, lng) {
+      const frame = ensureVendorMapIframe();
+      frame.src = 'https://maps.google.com/maps?q=' + encodeURIComponent(lat + ',' + lng) + '&z=15&output=embed';
+    }
+
+    function formatCoord(value) {
+      const n = Number(value);
+      return Number.isFinite(n) ? n.toFixed(6) : '';
+    }
+
+    function parseLatLng(latText, lngText) {
+      const lat = Number(latText);
+      const lng = Number(lngText);
+      if (!Number.isFinite(lat) || !Number.isFinite(lng)) return null;
+      if (lat < -90 || lat > 90 || lng < -180 || lng > 180) return null;
+      return { lat: lat, lng: lng };
+    }
+
+    function loadGoogleMapsApi() {
+      if (window.google && window.google.maps) {
+        return Promise.resolve(window.google.maps);
+      }
+      if (googleMapsLoader) {
+        return googleMapsLoader;
+      }
+      googleMapsLoader = new Promise(function (resolve, reject) {
+        window.gm_authFailure = function () {
+          mapAuthFailed = true;
+          useIframeFallback = true;
+          reject(new Error('Google Maps authorization failed.'));
+        };
+        const callbackName = '__ajeebVendorGoogleMapsInit';
+        window[callbackName] = function () {
+          if (mapAuthFailed) {
+            reject(new Error('Google Maps authorization failed.'));
+            return;
+          }
+          resolve(window.google.maps);
+          window[callbackName] = null;
+        };
+        const script = document.createElement('script');
+        script.src = 'https://maps.googleapis.com/maps/api/js?key=' + encodeURIComponent(GOOGLE_MAPS_API_KEY) + '&libraries=places&callback=' + callbackName;
+        script.async = true;
+        script.defer = true;
+        script.onerror = function () {
+          reject(new Error('Google Maps script failed to load.'));
+        };
+        document.head.appendChild(script);
+      });
+      return googleMapsLoader;
+    }
+
+    async function ensureVendorGoogleMapReady() {
+      if (useIframeFallback) throw new Error('Using iframe fallback.');
+      await loadGoogleMapsApi();
+      if (mapAuthFailed || !window.google || !window.google.maps) {
+        useIframeFallback = true;
+        throw new Error('Google Maps unavailable.');
+      }
+      if (!vendorMapsGeocoder) {
+        vendorMapsGeocoder = new google.maps.Geocoder();
+      }
+      if (!vendorGoogleMap) {
+        vendorGoogleMap = new google.maps.Map(vendorMapFrame, {
+          center: MAP_DEFAULT_CENTER,
+          zoom: 13,
+          mapTypeControl: false,
+          streetViewControl: false,
+          fullscreenControl: false
+        });
+        vendorGoogleMap.addListener('click', function (event) {
+          setVendorMarker(event.latLng.lat(), event.latLng.lng(), true);
+        });
+      }
+      setVendorMapModeBadge(false);
+    }
+
+    function reverseGeocodeVendor(lat, lng, onSuccess) {
+      if (!vendorMapsGeocoder) return;
+      vendorMapsGeocoder.geocode({ location: { lat: Number(lat), lng: Number(lng) } }, function (results, status) {
+        if (status === 'OK' && results && results[0] && typeof onSuccess === 'function') {
+          onSuccess(results[0].formatted_address);
+        }
+      });
+    }
+
+    function geocodeVendorAddress(query) {
+      return new Promise(function (resolve, reject) {
+        if (!vendorMapsGeocoder) {
+          reject(new Error('Geocoder not ready.'));
+          return;
+        }
+        vendorMapsGeocoder.geocode({ address: query }, function (results, status) {
+          if (status === 'OK' && results && results[0]) {
+            resolve(results[0]);
+            return;
+          }
+          if (status === 'REQUEST_DENIED' || status === 'OVER_DAILY_LIMIT') {
+            useIframeFallback = true;
+          }
+          reject(new Error('Location not found.'));
+        });
+      });
+    }
+
+    function setVendorMarker(lat, lng, withAddressUpdate) {
+      if (!vendorGoogleMap) return;
+      const position = { lat: Number(lat), lng: Number(lng) };
+      if (!vendorGoogleMarker) {
+        vendorGoogleMarker = new google.maps.Marker({
+          map: vendorGoogleMap,
+          position: position,
+          draggable: true
+        });
+        vendorGoogleMarker.addListener('dragend', function (event) {
+          setVendorMarker(event.latLng.lat(), event.latLng.lng(), true);
+        });
+      } else {
+        vendorGoogleMarker.setPosition(position);
+      }
+      vendorGoogleMap.panTo(position);
+      vendorMapLat.value = formatCoord(position.lat);
+      vendorMapLng.value = formatCoord(position.lng);
+      if (withAddressUpdate) {
+        reverseGeocodeVendor(position.lat, position.lng, function (address) {
+          vendorMapSearchInput.value = address;
+        });
+      }
+    }
+
+    async function setVendorMapByQuery(query) {
+      const finalQuery = (query || 'Riyadh Saudi Arabia').trim();
+      vendorMapSearchInput.value = finalQuery;
+      if (useIframeFallback) {
+        fallbackVendorMapQuery(finalQuery);
+        return;
+      }
+      await ensureVendorGoogleMapReady();
+      const result = await geocodeVendorAddress(finalQuery);
+      if (useIframeFallback) {
+        fallbackVendorMapQuery(finalQuery);
+        return;
+      }
+      const location = result.geometry.location;
+      vendorGoogleMap.setZoom(15);
+      setVendorMarker(location.lat(), location.lng(), false);
+      vendorMapSearchInput.value = result.formatted_address || finalQuery;
+    }
+
+    async function setVendorMapByCoords(lat, lng) {
+      if (useIframeFallback) {
+        fallbackVendorMapCoords(lat, lng);
+        return;
+      }
+      await ensureVendorGoogleMapReady();
+      vendorGoogleMap.setZoom(15);
+      setVendorMarker(lat, lng, true);
+    }
+
+    function generateVendorCaptcha() {
+      const a = Math.floor(Math.random() * 9) + 1;
+      const b = Math.floor(Math.random() * 9) + 1;
+      vendorCaptchaAnswer = a + b;
+      vendorCaptchaQuestion.textContent = a + ' + ' + b;
+    }
+
+    async function openVendorMapModal() {
+      vendorMapPickerModal.classList.add('open');
+      vendorMapPickerModal.setAttribute('aria-hidden', 'false');
+      setVendorMapModeBadge(useIframeFallback);
+      if (selectedVendorLocation.address) {
+        vendorMapSearchInput.value = selectedVendorLocation.address;
+      }
+      try {
+        if (selectedVendorLocation.latitude && selectedVendorLocation.longitude) {
+          vendorMapLat.value = selectedVendorLocation.latitude;
+          vendorMapLng.value = selectedVendorLocation.longitude;
+          await setVendorMapByCoords(selectedVendorLocation.latitude, selectedVendorLocation.longitude);
+        } else {
+          await setVendorMapByQuery(vendorMapSearchInput.value || 'Riyadh Saudi Arabia');
+        }
+      } catch (err) {
+        useIframeFallback = true;
+        setVendorMapModeBadge(true);
+        if (selectedVendorLocation.latitude && selectedVendorLocation.longitude) {
+          fallbackVendorMapCoords(selectedVendorLocation.latitude, selectedVendorLocation.longitude);
+        } else {
+          fallbackVendorMapQuery(vendorMapSearchInput.value || 'Riyadh Saudi Arabia');
+        }
+      }
+      updateBodyScrollLock();
+    }
+
+    function closeVendorMapModal() {
+      vendorMapPickerModal.classList.remove('open');
+      vendorMapPickerModal.setAttribute('aria-hidden', 'true');
+      updateBodyScrollLock();
+    }
+
+    function openRegModal() {
+      vendorRegisterModal.classList.add('open');
+      vendorRegisterModal.setAttribute('aria-hidden', 'false');
+      vendorRegFeedback.style.display = 'none';
+      vendorRegFeedback.textContent = '';
+      vendorRegFeedback.classList.remove('error');
+      generateVendorCaptcha();
+      vendorCaptchaInput.value = '';
+      updateBodyScrollLock();
+    }
+
+    function closeRegModal() {
+      vendorRegisterModal.classList.remove('open');
+      vendorRegisterModal.setAttribute('aria-hidden', 'true');
+      closeVendorMapModal();
+      updateBodyScrollLock();
+    }
+
+    openVendorRegister.addEventListener('click', openRegModal);
+    closeVendorRegister.addEventListener('click', closeRegModal);
+    backToLoginFromReg.addEventListener('click', closeRegModal);
+
+    vendorRegisterModal.addEventListener('click', function (e) {
+      if (e.target === vendorRegisterModal) closeRegModal();
+    });
+
+    vendorMapPickerModal.addEventListener('click', function (e) {
+      if (e.target === vendorMapPickerModal) closeVendorMapModal();
+    });
+
+    vendorUseCurrentLocation.addEventListener('click', function () {
+      if (!navigator.geolocation) {
+        alert('Geolocation is not supported by your browser.');
+        return;
+      }
+      navigator.geolocation.getCurrentPosition(function (position) {
+        const lat = position.coords.latitude.toFixed(6);
+        const lng = position.coords.longitude.toFixed(6);
+        selectedVendorLocation = {
+          address: 'Current location',
+          latitude: lat,
+          longitude: lng
+        };
+        setVendorMapByCoords(lat, lng).catch(function () {
+          // keep captured coordinates even when map is unavailable
+        });
+        renderVendorLocation();
+      }, function () {
+        alert('Unable to fetch your current location. Please allow location permission.');
+      });
+    });
+
+    vendorOpenMapPicker.addEventListener('click', openVendorMapModal);
+    closeVendorMapPicker.addEventListener('click', closeVendorMapModal);
+    refreshVendorCaptcha.addEventListener('click', function () {
+      generateVendorCaptcha();
+      vendorCaptchaInput.value = '';
+    });
+
+    applyVendorMapSearch.addEventListener('click', function () {
+      const query = vendorMapSearchInput.value.trim();
+      if (!query) return;
+      setVendorMapByQuery(query).catch(function () {
+        setVendorMapModeBadge(useIframeFallback);
+        alert('Location search failed.');
+      });
+    });
+
+    vendorMapSearchInput.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        applyVendorMapSearch.click();
+      }
+    });
+
+    confirmVendorMapLocation.addEventListener('click', function () {
+      const markerPos = vendorGoogleMarker && vendorGoogleMarker.getPosition
+        ? vendorGoogleMarker.getPosition()
+        : null;
+      const markerLat = markerPos ? formatCoord(markerPos.lat()) : '';
+      const markerLng = markerPos ? formatCoord(markerPos.lng()) : '';
+      const lat = markerLat || vendorMapLat.value.trim();
+      const lng = markerLng || vendorMapLng.value.trim();
+      const query = vendorMapSearchInput.value.trim();
+      if (!parseLatLng(lat, lng)) {
+        alert('Please drop a valid pin location.');
+        return;
+      }
+      selectedVendorLocation = {
+        address: query || (lat + ', ' + lng),
+        latitude: lat,
+        longitude: lng
+      };
+      renderVendorLocation();
+      closeVendorMapModal();
+    });
+
+    vendorMapLat.addEventListener('change', function () {
+      const coords = parseLatLng(vendorMapLat.value.trim(), vendorMapLng.value.trim());
+      if (!coords) return;
+      setVendorMapByCoords(coords.lat, coords.lng).catch(function () {
+        // no-op
+      });
+    });
+
+    vendorMapLng.addEventListener('change', function () {
+      const coords = parseLatLng(vendorMapLat.value.trim(), vendorMapLng.value.trim());
+      if (!coords) return;
+      setVendorMapByCoords(coords.lat, coords.lng).catch(function () {
+        // no-op
+      });
+    });
+
+    function showVendorFeedback(message, isError) {
+      vendorRegFeedback.textContent = message;
+      vendorRegFeedback.classList.toggle('error', Boolean(isError));
+      vendorRegFeedback.style.display = 'block';
+    }
+
+    function showVendorLoginFeedback(message, isError) {
+      vendorLoginFeedback.textContent = message;
+      vendorLoginFeedback.classList.toggle('error', Boolean(isError));
+      vendorLoginFeedback.style.display = 'block';
+    }
+
+    function rememberVendorSession(vendorId, shopName, remember) {
+      if (remember) {
+        localStorage.setItem(VENDOR_PERSIST_ID_KEY, vendorId || '');
+        localStorage.setItem(VENDOR_PERSIST_SHOP_KEY, shopName || '');
+        sessionStorage.removeItem(VENDOR_SESSION_ID_KEY);
+        sessionStorage.removeItem(VENDOR_SESSION_SHOP_KEY);
+      } else {
+        sessionStorage.setItem(VENDOR_SESSION_ID_KEY, vendorId || '');
+        sessionStorage.setItem(VENDOR_SESSION_SHOP_KEY, shopName || '');
+        localStorage.removeItem(VENDOR_PERSIST_ID_KEY);
+        localStorage.removeItem(VENDOR_PERSIST_SHOP_KEY);
+      }
+      localStorage.setItem(VENDOR_REMEMBER_PREF_KEY, remember ? '1' : '0');
+    }
+
+    function fileToPayload(file) {
+      return new Promise(function (resolve, reject) {
+        const reader = new FileReader();
+        reader.onload = function () {
+          const result = String(reader.result || '');
+          const base64 = result.includes(',') ? result.split(',')[1] : '';
+          resolve({
+            fileName: file.name,
+            mimeType: file.type || 'application/octet-stream',
+            base64: base64
+          });
+        };
+        reader.onerror = function () {
+          reject(new Error('Failed to read file: ' + file.name));
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    registerVendorBtn.addEventListener('click', async function () {
+      vendorRegFeedback.style.display = 'none';
+      vendorRegFeedback.textContent = '';
+      vendorRegFeedback.classList.remove('error');
+
+      const mobile = vendorRegMobile.value.trim();
+      const fullPhone = '+966' + mobile;
+
+      if (!vendorFullName.value.trim()) {
+        showVendorFeedback('Vendor full name is required.', true);
+        return;
+      }
+      if (!vendorBusinessName.value.trim()) {
+        showVendorFeedback('Shop / business name is required.', true);
+        return;
+      }
+      if (!vendorEmail.value.trim()) {
+        showVendorFeedback('Email is required.', true);
+        return;
+      }
+      if (!/^\d{10}$/.test(mobile)) {
+        showVendorFeedback('Mobile number must be 10 digits.', true);
+        return;
+      }
+      if (!vendorRegPassword.value) {
+        showVendorFeedback('Password is required.', true);
+        return;
+      }
+      if (vendorRegPassword.value !== vendorRegConfirmPassword.value) {
+        showVendorFeedback('Password and confirm password must match.', true);
+        return;
+      }
+      const captchaValue = Number(vendorCaptchaInput.value.trim());
+      if (!vendorCaptchaInput.value.trim() || captchaValue !== vendorCaptchaAnswer) {
+        showVendorFeedback('Invalid captcha. Please solve the numeric captcha.', true);
+        generateVendorCaptcha();
+        vendorCaptchaInput.value = '';
+        vendorCaptchaInput.focus();
+        return;
+      }
+      if (!vendorCity.value.trim()) {
+        showVendorFeedback('Location / city is required.', true);
+        return;
+      }
+      const deliveryRadiusKm = Number(vendorDeliveryRadius.value || 0);
+      if (!Number.isInteger(deliveryRadiusKm) || deliveryRadiusKm < 1 || deliveryRadiusKm > 100) {
+        showVendorFeedback('Delivery radius must be between 1 and 100 KM.', true);
+        return;
+      }
+      if (!selectedVendorLocation.address) {
+        showVendorFeedback('Please select location using current location or Google Map.', true);
+        return;
+      }
+      if (!vendorNationalId.files[0] || !vendorShopRegistration.files[0]) {
+        showVendorFeedback('Please upload all mandatory documents.', true);
+        return;
+      }
+
+      try {
+        registerVendorBtn.disabled = true;
+        registerVendorBtn.textContent = 'Registering...';
+
+        const files = [];
+        files.push({
+          field: 'nationalId',
+          payload: await fileToPayload(vendorNationalId.files[0])
+        });
+        files.push({
+          field: 'shopRegistration',
+          payload: await fileToPayload(vendorShopRegistration.files[0])
+        });
+        if (vendorLogo.files[0]) {
+          files.push({
+            field: 'vendorLogo',
+            payload: await fileToPayload(vendorLogo.files[0])
+          });
+        }
+
+        const response = await fetch(API_BASE + '/api/vendor/register', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            fullName: vendorFullName.value.trim(),
+            businessName: vendorBusinessName.value.trim(),
+            email: vendorEmail.value.trim(),
+            phone: fullPhone,
+            password: vendorRegPassword.value,
+            city: vendorCity.value.trim(),
+            deliveryRadiusKm: deliveryRadiusKm,
+            address: vendorAddress.value.trim(),
+            location: selectedVendorLocation,
+            files: files.map(function (item) {
+              return {
+                field: item.field,
+                fileName: item.payload.fileName,
+                mimeType: item.payload.mimeType,
+                base64: item.payload.base64
+              };
+            })
+          })
+        });
+
+        const data = await response.json().catch(function () { return {}; });
+        if (!response.ok) {
+          showVendorFeedback(data.error || 'Vendor registration failed.', true);
+          return;
+        }
+
+        const successMessage = data.message || 'Vendor registered successfully. Please login to continue.';
+        showVendorFeedback(successMessage + ' Vendor ID: ' + data.vendorId, false);
+        vendorRegisterForm.reset();
+        selectedVendorLocation = { address: '', latitude: '', longitude: '' };
+        renderVendorLocation();
+        generateVendorCaptcha();
+        vendorCaptchaInput.value = '';
+
+        setTimeout(function () {
+          closeRegModal();
+          vendorPhone.value = mobile;
+          vendorPassword.value = '';
+          vendorPhone.focus();
+        }, 1200);
+      } catch (error) {
+        showVendorFeedback('Unable to register vendor. Please ensure backend server is running on http://localhost:8080.', true);
+      } finally {
+        registerVendorBtn.disabled = false;
+        registerVendorBtn.textContent = 'Register Vendor';
+      }
+    });
+
+    vendorLoginBtn.addEventListener('click', async function () {
+      vendorLoginFeedback.style.display = 'none';
+      vendorLoginFeedback.textContent = '';
+      vendorLoginFeedback.classList.remove('error');
+
+      const mobile = vendorPhone.value.trim();
+      const password = vendorPassword.value;
+
+      if (!/^\d{10}$/.test(mobile)) {
+        showVendorLoginFeedback('Mobile number must be 10 digits.', true);
+        return;
+      }
+      if (!password) {
+        showVendorLoginFeedback('Password is required.', true);
+        return;
+      }
+
+      try {
+        vendorLoginBtn.disabled = true;
+        vendorLoginBtn.textContent = 'Signing in...';
+
+        let response = await fetch(API_BASE + '/api/vendor/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            phone: '+966' + mobile,
+            password: password
+          })
+        });
+
+        if (response.status === 405) {
+          const query = '?phone=' + encodeURIComponent('+966' + mobile) + '&password=' + encodeURIComponent(password);
+          response = await fetch(API_BASE + '/api/vendor/login' + query, { method: 'GET' });
+        }
+
+        const rawText = await response.text();
+        let data = {};
+        try {
+          data = rawText ? JSON.parse(rawText) : {};
+        } catch (e) {
+          data = {};
+        }
+        if (!response.ok) {
+          if (data.error) {
+            showVendorLoginFeedback(data.error, true);
+          } else if (response.status === 404) {
+            showVendorLoginFeedback('Login API not found. Open this page via backend server on http://localhost:8080.', true);
+          } else {
+            showVendorLoginFeedback('Unable to sign in (HTTP ' + response.status + ').', true);
+          }
+          return;
+        }
+
+        rememberVendorSession(data.vendorId || '', data.shopName || '', rememberVendor.checked);
+        showVendorLoginFeedback('Login successful. Redirecting to dashboard...', false);
+        setTimeout(function () {
+          window.location.href = 'vendor-dashboard.html?vendorId=' + encodeURIComponent(data.vendorId || '');
+        }, 450);
+      } catch (error) {
+        showVendorLoginFeedback('Unable to sign in. Please ensure backend server is running on http://localhost:8080.', true);
+      } finally {
+        vendorLoginBtn.disabled = false;
+        vendorLoginBtn.textContent = 'Login';
+      }
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key !== 'Escape') return;
+      if (vendorMapPickerModal.classList.contains('open')) {
+        closeVendorMapModal();
+        return;
+      }
+      if (vendorRegisterModal.classList.contains('open')) closeRegModal();
+    });
+
+    (function restoreRememberVendorPreference() {
+      const pref = localStorage.getItem(VENDOR_REMEMBER_PREF_KEY);
+      rememberVendor.checked = pref === '1';
+    })();
+
+    generateVendorCaptcha();
+    renderVendorLocation();
+    setVendorMapModeBadge(useIframeFallback);
+    vendorMapSearchInput.value = 'Riyadh Saudi Arabia';
+  </script>
+</body>
+</html>

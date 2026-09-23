@@ -1,0 +1,676 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Ajeeb | Vertical</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --purple:#6213b9;
+      --bg:#f4eef9;
+      --ink:#241d35;
+      --muted:#6e6784;
+      --line:#ded2ef;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: Poppins, system-ui, sans-serif; background: var(--bg); color: var(--ink); }
+    .page { max-width: 1400px; margin: 0 auto; }
+    .topbar {
+      background: #fff;
+      border-left: 1px solid var(--line);
+      border-right: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      min-height: 78px;
+      padding: 14px 22px;
+      display: grid;
+      grid-template-columns: auto auto 1fr auto;
+      align-items: center;
+      gap: 18px;
+    }
+    .logo { margin: 0; color: var(--purple); font-size: 54px; line-height: .9; font-weight: 800; cursor: pointer; }
+    .delivery-wrap { position: relative; }
+    .delivery-trigger {
+      border: 1px solid #d6c8eb;
+      border-radius: 999px;
+      background: #fff;
+      color: #3a324d;
+      min-height: 46px;
+      padding: 7px 13px 7px 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .delivery-trigger strong { color: #201934; max-width: 250px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; display: inline-block; }
+    .delivery-arrow {
+      width: 30px; height: 30px; border-radius: 50%; border: 0; background: #f0e4ff; color: var(--purple); font-size: 16px; font-weight: 700; cursor: pointer;
+    }
+    .delivery-menu {
+      position: absolute;
+      top: calc(100% + 8px);
+      left: 0;
+      width: 360px;
+      background: #fff;
+      border: 1px solid #d8c9ef;
+      border-radius: 12px;
+      padding: 12px;
+      box-shadow: 0 16px 30px rgba(39, 17, 74, .16);
+      display: none;
+      z-index: 10;
+    }
+    .delivery-menu.open { display: grid; gap: 10px; }
+    .delivery-menu h4 { margin: 0; color: #392f53; font-size: 13px; font-weight: 700; }
+    .mini-btn { border: 0; border-radius: 8px; padding: 10px; font-size: 13px; font-weight: 700; cursor: pointer; }
+    .mini-btn.light { background: #eee2fe; color: var(--purple); }
+    .mini-btn.dark { background: var(--purple); color: #fff; }
+    .delivery-current { border: 1px solid #e2d6f3; border-radius: 10px; padding: 9px 10px; font-size: 12px; color: #61597a; }
+    .search {
+      border: 1px solid #d9cdef; border-radius: 999px; background: #fff; min-height: 46px; display: flex; align-items: center; gap: 10px; padding: 0 14px; color: #7a7191;
+    }
+    .search input { border: 0; outline: 0; width: 100%; font: inherit; }
+    .icons { display: flex; gap: 8px; align-items: center; }
+    .icon {
+      width: 40px; height: 40px; border-radius: 50%; border: 1px solid #dfd2ef; background: #fff; display: grid; place-items: center; font-size: 15px;
+    }
+    .menu {
+      border-left: 1px solid var(--line);
+      border-right: 1px solid var(--line);
+      background: #f2e8ff;
+      padding: 10px 22px;
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+    }
+    .menu-links, .menu-auth { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+    .menu a { color: #2e2642; text-decoration: none; font-weight: 700; font-size: 15px; background: #ecdefb; border-radius: 10px; padding: 10px 18px; }
+    .menu a.active { color: var(--purple); }
+    .menu-auth a:hover { background: var(--purple); color: #fff; }
+    .content { padding: 18px 22px 30px; }
+    .title-row { display: flex; justify-content: space-between; align-items: end; gap: 12px; margin-bottom: 12px; }
+    .title-row h1 { margin: 0; color: var(--purple); font-size: 46px; line-height: 1; }
+    .crumb { color: var(--muted); font-size: 13px; }
+    .layout { display: grid; grid-template-columns: 270px 1fr; gap: 16px; }
+    .card { border: 1px solid var(--line); border-radius: 16px; background: #fff; }
+    .filters { padding: 14px; }
+    .filters h3 { margin: 0 0 12px; color: #251c38; font-size: 30px; line-height: 1; }
+    .filters label { display: flex; align-items: center; gap: 8px; margin-bottom: 11px; color: #4e4663; font-size: 16px; }
+    .vendors { padding: 14px; }
+    .vendors-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; }
+    .vendors-head h2 { margin: 0; color: var(--purple); font-size: 40px; line-height: 1; }
+    .status { color: #625a7a; font-size: 13px; font-weight: 600; }
+    .vendor-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    .vendor-item {
+      border: 1px solid #dbcdf0;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #fff;
+      cursor: pointer;
+      box-shadow: 0 12px 24px rgba(42, 18, 75, .10);
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+    .vendor-item:hover { transform: translateY(-3px); box-shadow: 0 18px 30px rgba(42, 18, 75, .18); }
+    .vendor-cover {
+      position: relative;
+      height: 165px;
+      background: linear-gradient(180deg, rgba(0,0,0,.1), rgba(0,0,0,.25)), url('assets/images/category_grocery.png') center/cover no-repeat;
+    }
+    .offer { position: absolute; top: 10px; right: 10px; background: #ffebf7; color: #c41484; border-radius: 999px; padding: 4px 10px; font-size: 12px; font-weight: 700; }
+    .eta { position: absolute; top: 10px; left: 10px; background: #fff; color: #2f2843; border-radius: 999px; padding: 4px 10px; font-size: 12px; font-weight: 700; }
+    .vendor-body { padding: 11px 12px 12px; }
+    .vendor-name { margin: 0 0 4px; font-size: 28px; line-height: 1.1; }
+    .vendor-meta { margin: 0; color: #6c6482; font-size: 14px; min-height: 40px; }
+    .vendor-row { margin-top: 8px; display: flex; justify-content: space-between; align-items: center; color: #524b66; font-size: 14px; }
+    .vendor-row strong { color: #221a35; }
+    .empty { color: #6e6784; font-size: 14px; padding: 10px; }
+
+    .map-modal {
+      position: fixed; inset: 0; display: none; align-items: center; justify-content: center; padding: 16px;
+      background: rgba(11, 8, 18, 0.56); z-index: 60;
+    }
+    .map-modal.open { display: flex; }
+    .map-dialog { width: min(980px, 96vw); background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 24px 42px rgba(19,12,37,.35); }
+    .map-head { background: var(--purple); color: #fff; padding: 14px 16px; display: flex; align-items: center; justify-content: space-between; }
+    .map-head h3 { margin: 0; font-size: 22px; font-weight: 700; }
+    .map-close { border: 0; background: transparent; color: #fff; font-size: 30px; line-height: 1; cursor: pointer; }
+    .map-toolbar { background: var(--purple); padding: 0 14px 10px; display: grid; grid-template-columns: 1fr auto; gap: 8px; }
+    .map-toolbar input { border: 0; border-radius: 999px; padding: 10px 14px; font-size: 15px; font-family: inherit; background: #fff; color: #2f2b3c; }
+    .map-toolbar button { border: 0; border-radius: 999px; background: #fff; color: var(--purple); font-weight: 700; padding: 9px 12px; cursor: pointer; }
+    .map-mode-badge { background: #f4f0ff; color: #4f1c9c; font-size: 12px; font-weight: 600; padding: 7px 14px; }
+    .map-mode-badge.fallback { background: #fff4f4; color: #b42318; }
+    .map-frame { width: 100%; height: 430px; border: 0; background: #ececf2; display: block; }
+    .map-footer { padding: 12px 14px 14px; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; background: #fff; }
+    .map-coords { display: flex; align-items: center; gap: 8px; color: #635b79; font-size: 13px; flex-wrap: wrap; }
+    .map-coords input { width: 130px; border: 1px solid #d9d3e6; border-radius: 7px; padding: 8px 10px; font-size: 13px; }
+
+    @media (max-width: 1180px) {
+      .topbar { grid-template-columns: 1fr; }
+      .layout { grid-template-columns: 1fr; }
+      .vendor-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .menu { flex-direction: column; align-items: flex-start; }
+    }
+    @media (max-width: 720px) {
+      .title-row h1, .vendors-head h2, .filters h3 { font-size: 30px; }
+      .vendor-grid { grid-template-columns: 1fr; }
+      .delivery-menu { width: 90vw; }
+      .map-toolbar { grid-template-columns: 1fr; }
+      .map-frame { height: 320px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="topbar">
+      <h1 class="logo" onclick="window.location.href='home.html'">Ajeeb</h1>
+      <div class="delivery-wrap">
+        <button class="delivery-trigger" id="deliveryTrigger" type="button">
+          <span>Delivery to:</span>
+          <strong id="deliveryValueText">Select Address</strong>
+          <span>▼</span>
+        </button>
+        <div class="delivery-menu" id="deliveryMenu">
+          <h4>Select delivery address</h4>
+          <button type="button" class="mini-btn light" id="deliveryUseCurrent">Use Current Location</button>
+          <button type="button" class="mini-btn dark" id="deliverySelectMap">Select from Google Map</button>
+          <div class="delivery-current" id="deliveryCurrent">No address selected</div>
+        </div>
+      </div>
+      <label class="search">
+        <span>⌕</span>
+        <input type="text" placeholder="Search products and stores">
+      </label>
+      <div class="icons">
+        <div class="icon">🛒</div>
+        <div class="icon">❤</div>
+        <div class="icon">🔔</div>
+      </div>
+    </header>
+
+    <nav class="menu">
+      <div class="menu-links">
+        <a href="home.html">Home</a>
+        <a href="about.html">About Us</a>
+        <a href="products.html">Products</a>
+        <a href="cart.html">Cart</a>
+        <a href="products.html">Categories</a>
+        <a href="home.html#contact">Contact</a>
+      </div>
+      <div class="menu-auth">
+        <a href="home.html">Login</a>
+        <a href="home.html">Register</a>
+        <a href="vendor-auth.html">Vendor</a>
+        <a href="admin-auth.html">Admin</a>
+      </div>
+    </nav>
+
+    <main class="content">
+      <div class="title-row">
+        <div>
+          <h1 id="verticalTitle">Supermarkets</h1>
+          <p class="crumb">Marketplace > <span id="verticalCrumb">Supermarkets</span></p>
+        </div>
+      </div>
+
+      <div class="layout">
+        <aside class="card filters">
+          <h3>Filters</h3>
+          <label><input type="radio" name="sortBy" value="distance" checked> Sort by distance</label>
+          <label><input type="radio" name="sortBy" value="radius"> Sort by delivery radius</label>
+          <label><input type="radio" name="sortBy" value="name"> Sort by name</label>
+        </aside>
+
+        <section class="card vendors">
+          <div class="vendors-head">
+            <h2 id="vendorListTitle">Nearby Vendors</h2>
+            <span class="status" id="vendorsStatus">Select location to load vendors.</span>
+          </div>
+          <div class="vendor-grid" id="vendorCards"></div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <div class="map-modal" id="addressMapModal" aria-hidden="true">
+    <div class="map-dialog" role="dialog" aria-modal="true" aria-label="Select address from map">
+      <div class="map-head">
+        <h3>Fine-tune your location</h3>
+        <button class="map-close" id="closeAddressMap" aria-label="Close">×</button>
+      </div>
+      <div class="map-toolbar">
+        <input type="text" id="addressMapSearchInput" placeholder="Search city, area, street">
+        <button type="button" id="applyAddressMapSearch">Search</button>
+      </div>
+      <div class="map-mode-badge" id="addressMapModeBadge">Map mode: Interactive pin drop enabled.</div>
+      <div class="map-frame" id="addressMapFrame" role="application" aria-label="Interactive map for address selection"></div>
+      <div class="map-footer">
+        <div class="map-coords">
+          <span>Lat:</span>
+          <input type="text" id="addressMapLat" placeholder="24.7136">
+          <span>Lng:</span>
+          <input type="text" id="addressMapLng" placeholder="46.6753">
+        </div>
+        <button type="button" class="mini-btn dark" id="confirmAddressMap">Confirm pin location</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const DELIVERY_LOCATION_KEY = "ajeeb_delivery_location";
+      const GOOGLE_MAPS_API_KEY = "AIzaSyCu0hpgfJEd6tCYkz2jDgm2IXbQz_uvubc";
+      const MAP_DEFAULT_CENTER = { lat: 24.7136, lng: 46.6753 };
+      const verticalMap = {
+        "grocery": "Supermarkets",
+        "pharmacy": "Pharmacies",
+        "ramadan": "Ramadan",
+        "butchery-seafood": "Butchery & Seafood",
+        "pet-shops": "Pet Shops",
+        "specialty": "Specialty",
+        "giving-back": "Giving Back",
+        "toys-baby-care": "Toys & Baby Care",
+        "flower-shops": "Flower Shops",
+        "bakeries-cakes": "Bakeries & Cakes"
+      };
+
+      const deliveryTrigger = document.getElementById("deliveryTrigger");
+      const deliveryMenu = document.getElementById("deliveryMenu");
+      const deliveryValueText = document.getElementById("deliveryValueText");
+      const deliveryCurrent = document.getElementById("deliveryCurrent");
+      const deliveryUseCurrent = document.getElementById("deliveryUseCurrent");
+      const deliverySelectMap = document.getElementById("deliverySelectMap");
+      const verticalTitle = document.getElementById("verticalTitle");
+      const verticalCrumb = document.getElementById("verticalCrumb");
+      const vendorListTitle = document.getElementById("vendorListTitle");
+      const vendorsStatus = document.getElementById("vendorsStatus");
+      const vendorCards = document.getElementById("vendorCards");
+
+      const addressMapModal = document.getElementById("addressMapModal");
+      const closeAddressMap = document.getElementById("closeAddressMap");
+      const addressMapSearchInput = document.getElementById("addressMapSearchInput");
+      const applyAddressMapSearch = document.getElementById("applyAddressMapSearch");
+      const addressMapModeBadge = document.getElementById("addressMapModeBadge");
+      const addressMapFrame = document.getElementById("addressMapFrame");
+      const addressMapLat = document.getElementById("addressMapLat");
+      const addressMapLng = document.getElementById("addressMapLng");
+      const confirmAddressMap = document.getElementById("confirmAddressMap");
+
+      let selectedDeliveryLocation = { address: "", latitude: "", longitude: "" };
+      let vendors = [];
+      let vendorsLoading = false;
+      let googleMapsLoader = null;
+      let mapAuthFailed = false;
+      let useIframeFallback = false;
+      let addressGoogleMap = null;
+      let addressGoogleMarker = null;
+      let mapsGeocoder = null;
+      let addressMapIframe = null;
+
+      function getVerticalSlug() {
+        const m = window.location.pathname.match(/\/vertical\/([^/?#]+)/i);
+        return m ? decodeURIComponent(m[1]).toLowerCase() : "grocery";
+      }
+
+      function setVerticalTitles() {
+        const label = verticalMap[getVerticalSlug()] || "Marketplace";
+        document.title = "Ajeeb | " + label;
+        verticalTitle.textContent = label;
+        verticalCrumb.textContent = label;
+        vendorListTitle.textContent = label + " Vendors";
+      }
+
+      function saveDeliveryLocation() {
+        localStorage.setItem(DELIVERY_LOCATION_KEY, JSON.stringify(selectedDeliveryLocation));
+      }
+
+      function loadDeliveryLocation() {
+        try {
+          const raw = localStorage.getItem(DELIVERY_LOCATION_KEY);
+          if (!raw) return;
+          const parsed = JSON.parse(raw);
+          if (parsed && parsed.address) {
+            selectedDeliveryLocation = {
+              address: String(parsed.address || ""),
+              latitude: String(parsed.latitude || ""),
+              longitude: String(parsed.longitude || "")
+            };
+          }
+        } catch (err) {}
+      }
+
+      function renderDeliveryLocation() {
+        const text = selectedDeliveryLocation.address || "Select Address";
+        deliveryValueText.textContent = text;
+        deliveryCurrent.textContent = selectedDeliveryLocation.address ? text : "No address selected";
+      }
+
+      function renderVendors(rows) {
+        if (!rows.length) {
+          vendorCards.innerHTML = '<p class="empty">No vendors available for this location.</p>';
+          return;
+        }
+        vendorCards.innerHTML = rows.map(function (vendor) {
+          const vnum = Number(String(vendor.vendorId || "").replace(/\D/g, "")) || 1;
+          const rating = (4 + (vnum % 9) / 10).toFixed(1);
+          const eta = 25 + (vnum % 40);
+          return `
+            <article class="vendor-item" data-vendor-id="${vendor.vendorId}">
+              <div class="vendor-cover">
+                <span class="offer">Up to ${20 + (vnum % 15)}% OFF</span>
+                <span class="eta">${eta} mins</span>
+              </div>
+              <div class="vendor-body">
+                <h3 class="vendor-name">${vendor.businessName || "Vendor"}</h3>
+                <p class="vendor-meta">${vendor.locationAddress || vendor.city || ""}</p>
+                <div class="vendor-row"><span>Distance</span><strong>${Number(vendor.distanceKm || 0).toFixed(2)} KM</strong></div>
+                <div class="vendor-row"><span>Radius</span><strong>${Number(vendor.deliveryRadiusKm || 0)} KM</strong></div>
+                <div class="vendor-row"><span>Rating</span><strong>⭐ ${rating}</strong></div>
+              </div>
+            </article>
+          `;
+        }).join("");
+      }
+
+      function sortAndRender() {
+        const mode = document.querySelector('input[name="sortBy"]:checked').value;
+        const rows = [...vendors];
+        if (mode === "distance") rows.sort((a, b) => Number(a.distanceKm) - Number(b.distanceKm));
+        if (mode === "radius") rows.sort((a, b) => Number(a.deliveryRadiusKm) - Number(b.deliveryRadiusKm));
+        if (mode === "name") rows.sort((a, b) => String(a.businessName || "").localeCompare(String(b.businessName || "")));
+        renderVendors(rows);
+      }
+
+      async function refreshNearbyVendors() {
+        if (vendorsLoading) return;
+        const lat = Number(selectedDeliveryLocation.latitude);
+        const lng = Number(selectedDeliveryLocation.longitude);
+        if (!Number.isFinite(lat) || !Number.isFinite(lng)) {
+          vendorsStatus.textContent = "Select a delivery location to load nearby vendors.";
+          renderVendors([]);
+          return;
+        }
+        vendorsLoading = true;
+        vendorsStatus.textContent = "Loading nearby vendors...";
+        try {
+          const response = await fetch("/api/vendors/nearby?lat=" + encodeURIComponent(lat) + "&lng=" + encodeURIComponent(lng));
+          const data = await response.json().catch(function () { return {}; });
+          if (!response.ok) throw new Error(data.error || "Unable to fetch vendors.");
+          vendors = Array.isArray(data.vendors) ? data.vendors : [];
+          vendorsStatus.textContent = vendors.length + " vendor(s) found near this location.";
+          sortAndRender();
+        } catch (err) {
+          vendors = [];
+          vendorsStatus.textContent = "Unable to load vendors right now.";
+          renderVendors([]);
+        } finally {
+          vendorsLoading = false;
+        }
+      }
+
+      function setMapModeBadge(isFallback) {
+        addressMapModeBadge.classList.toggle("fallback", Boolean(isFallback));
+        addressMapModeBadge.textContent = isFallback
+          ? "Map mode: Basic fallback map (pin drop disabled)."
+          : "Map mode: Interactive pin drop enabled.";
+      }
+
+      function ensureMapIframe() {
+        if (!addressMapIframe) {
+          addressMapIframe = document.createElement("iframe");
+          addressMapIframe.className = "map-frame";
+          addressMapIframe.loading = "lazy";
+          addressMapIframe.referrerPolicy = "no-referrer-when-downgrade";
+          addressMapFrame.innerHTML = "";
+          addressMapFrame.appendChild(addressMapIframe);
+        }
+        setMapModeBadge(true);
+        return addressMapIframe;
+      }
+
+      function fallbackMapQuery(query) {
+        const frame = ensureMapIframe();
+        const q = encodeURIComponent(query || "Riyadh Saudi Arabia");
+        frame.src = "https://maps.google.com/maps?q=" + q + "&z=14&output=embed";
+      }
+
+      function fallbackMapCoords(lat, lng) {
+        const frame = ensureMapIframe();
+        frame.src = "https://maps.google.com/maps?q=" + encodeURIComponent(lat + "," + lng) + "&z=15&output=embed";
+      }
+
+      function formatCoord(value) {
+        const num = Number(value);
+        if (!Number.isFinite(num)) return "";
+        return num.toFixed(6);
+      }
+
+      function parseLatLng(latText, lngText) {
+        const lat = Number(latText);
+        const lng = Number(lngText);
+        if (!Number.isFinite(lat) || !Number.isFinite(lng)) return null;
+        if (lat < -90 || lat > 90 || lng < -180 || lng > 180) return null;
+        return { lat: lat, lng: lng };
+      }
+
+      function loadGoogleMapsApi() {
+        if (window.google && window.google.maps) return Promise.resolve(window.google.maps);
+        if (googleMapsLoader) return googleMapsLoader;
+        googleMapsLoader = new Promise(function (resolve, reject) {
+          window.gm_authFailure = function () {
+            mapAuthFailed = true;
+            useIframeFallback = true;
+            reject(new Error("Google Maps authorization failed."));
+          };
+          const callbackName = "__ajeebVerticalMapInit";
+          window[callbackName] = function () {
+            if (mapAuthFailed) return reject(new Error("Google Maps authorization failed."));
+            resolve(window.google.maps);
+            window[callbackName] = null;
+          };
+          const script = document.createElement("script");
+          script.src = "https://maps.googleapis.com/maps/api/js?key=" + encodeURIComponent(GOOGLE_MAPS_API_KEY) + "&libraries=places&callback=" + callbackName;
+          script.async = true;
+          script.defer = true;
+          script.onerror = function () { reject(new Error("Google Maps script failed to load.")); };
+          document.head.appendChild(script);
+        });
+        return googleMapsLoader;
+      }
+
+      async function ensureGoogleMapReady() {
+        if (useIframeFallback) throw new Error("Fallback active.");
+        await loadGoogleMapsApi();
+        if (mapAuthFailed || !window.google || !window.google.maps) {
+          useIframeFallback = true;
+          throw new Error("Google Maps unavailable.");
+        }
+        if (!mapsGeocoder) mapsGeocoder = new google.maps.Geocoder();
+        if (!addressGoogleMap) {
+          addressGoogleMap = new google.maps.Map(addressMapFrame, {
+            center: MAP_DEFAULT_CENTER,
+            zoom: 13,
+            mapTypeControl: false,
+            streetViewControl: false,
+            fullscreenControl: false
+          });
+          addressGoogleMap.addListener("click", function (event) {
+            setAddressMarker(event.latLng.lat(), event.latLng.lng(), true);
+          });
+        }
+        setMapModeBadge(false);
+      }
+
+      function reverseGeocode(lat, lng, onSuccess) {
+        if (!mapsGeocoder) return;
+        mapsGeocoder.geocode({ location: { lat: Number(lat), lng: Number(lng) } }, function (results, status) {
+          if (status === "OK" && results && results[0] && typeof onSuccess === "function") {
+            onSuccess(results[0].formatted_address);
+          }
+        });
+      }
+
+      function setAddressMarker(lat, lng, withAddressUpdate) {
+        if (!addressGoogleMap) return;
+        const position = { lat: Number(lat), lng: Number(lng) };
+        if (!addressGoogleMarker) {
+          addressGoogleMarker = new google.maps.Marker({
+            map: addressGoogleMap,
+            position: position,
+            draggable: true
+          });
+          addressGoogleMarker.addListener("dragend", function (event) {
+            setAddressMarker(event.latLng.lat(), event.latLng.lng(), true);
+          });
+        } else {
+          addressGoogleMarker.setPosition(position);
+        }
+        addressGoogleMap.panTo(position);
+        addressMapLat.value = formatCoord(position.lat);
+        addressMapLng.value = formatCoord(position.lng);
+        if (withAddressUpdate) {
+          reverseGeocode(position.lat, position.lng, function (address) {
+            addressMapSearchInput.value = address;
+          });
+        }
+      }
+
+      function geocodeAddress(query) {
+        return new Promise(function (resolve, reject) {
+          if (!mapsGeocoder) return reject(new Error("Geocoder not ready."));
+          mapsGeocoder.geocode({ address: query }, function (results, status) {
+            if (status === "OK" && results && results[0]) return resolve(results[0]);
+            if (status === "REQUEST_DENIED" || status === "OVER_DAILY_LIMIT") useIframeFallback = true;
+            reject(new Error("Location not found."));
+          });
+        });
+      }
+
+      async function setMapByQuery(query) {
+        const finalQuery = (query || "Riyadh Saudi Arabia").trim();
+        addressMapSearchInput.value = finalQuery;
+        if (useIframeFallback) return fallbackMapQuery(finalQuery);
+        await ensureGoogleMapReady();
+        const result = await geocodeAddress(finalQuery);
+        if (useIframeFallback) return fallbackMapQuery(finalQuery);
+        const location = result.geometry.location;
+        addressGoogleMap.setZoom(15);
+        setAddressMarker(location.lat(), location.lng(), false);
+        addressMapSearchInput.value = result.formatted_address || finalQuery;
+      }
+
+      async function setMapByCoords(lat, lng) {
+        if (useIframeFallback) return fallbackMapCoords(lat, lng);
+        await ensureGoogleMapReady();
+        addressGoogleMap.setZoom(15);
+        setAddressMarker(lat, lng, true);
+      }
+
+      async function openAddressMapModal() {
+        addressMapModal.classList.add("open");
+        addressMapModal.setAttribute("aria-hidden", "false");
+        setMapModeBadge(useIframeFallback);
+        if (selectedDeliveryLocation.address) addressMapSearchInput.value = selectedDeliveryLocation.address;
+        try {
+          if (selectedDeliveryLocation.latitude && selectedDeliveryLocation.longitude) {
+            await setMapByCoords(selectedDeliveryLocation.latitude, selectedDeliveryLocation.longitude);
+          } else {
+            await setMapByQuery(addressMapSearchInput.value || "Riyadh Saudi Arabia");
+          }
+        } catch (err) {
+          useIframeFallback = true;
+          setMapModeBadge(true);
+          if (selectedDeliveryLocation.latitude && selectedDeliveryLocation.longitude) {
+            fallbackMapCoords(selectedDeliveryLocation.latitude, selectedDeliveryLocation.longitude);
+          } else {
+            fallbackMapQuery(addressMapSearchInput.value || "Riyadh Saudi Arabia");
+          }
+        }
+      }
+
+      function closeAddressMapModal() {
+        addressMapModal.classList.remove("open");
+        addressMapModal.setAttribute("aria-hidden", "true");
+      }
+
+      deliveryTrigger.addEventListener("click", function () {
+        deliveryMenu.classList.toggle("open");
+      });
+
+      deliveryUseCurrent.addEventListener("click", function () {
+        if (!navigator.geolocation) return;
+        navigator.geolocation.getCurrentPosition(function (pos) {
+          selectedDeliveryLocation = {
+            address: "Current location",
+            latitude: pos.coords.latitude.toFixed(6),
+            longitude: pos.coords.longitude.toFixed(6)
+          };
+          saveDeliveryLocation();
+          renderDeliveryLocation();
+          deliveryMenu.classList.remove("open");
+          refreshNearbyVendors();
+        });
+      });
+
+      deliverySelectMap.addEventListener("click", function () {
+        deliveryMenu.classList.remove("open");
+        openAddressMapModal();
+      });
+
+      applyAddressMapSearch.addEventListener("click", function () {
+        const query = addressMapSearchInput.value.trim();
+        if (!query) return;
+        setMapByQuery(query).catch(function () {});
+      });
+
+      confirmAddressMap.addEventListener("click", function () {
+        const markerPos = addressGoogleMarker && addressGoogleMarker.getPosition
+          ? addressGoogleMarker.getPosition()
+          : null;
+        const markerLat = markerPos ? formatCoord(markerPos.lat()) : "";
+        const markerLng = markerPos ? formatCoord(markerPos.lng()) : "";
+        const latValue = markerLat || addressMapLat.value.trim();
+        const lngValue = markerLng || addressMapLng.value.trim();
+        if (!parseLatLng(latValue, lngValue)) return;
+        selectedDeliveryLocation = {
+          address: addressMapSearchInput.value.trim() || "Selected from map",
+          latitude: latValue,
+          longitude: lngValue
+        };
+        saveDeliveryLocation();
+        renderDeliveryLocation();
+        closeAddressMapModal();
+        refreshNearbyVendors();
+      });
+
+      closeAddressMap.addEventListener("click", closeAddressMapModal);
+      addressMapModal.addEventListener("click", function (e) {
+        if (e.target === addressMapModal) closeAddressMapModal();
+      });
+      vendorCards.addEventListener("click", function (e) {
+        const card = e.target.closest("[data-vendor-id]");
+        if (!card) return;
+        const vendorId = card.dataset.vendorId;
+        window.location.href = "/vendor/vendor-webpage-" + encodeURIComponent(vendorId);
+      });
+      document.querySelectorAll('input[name="sortBy"]').forEach(function (input) {
+        input.addEventListener("change", sortAndRender);
+      });
+      document.addEventListener("click", function (e) {
+        if (!deliveryTrigger.contains(e.target) && !deliveryMenu.contains(e.target)) {
+          deliveryMenu.classList.remove("open");
+        }
+      });
+
+      loadDeliveryLocation();
+      setVerticalTitles();
+      renderDeliveryLocation();
+      refreshNearbyVendors();
+    })();
+  </script>
+</body>
+</html>

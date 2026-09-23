@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Products</title><link rel="stylesheet" href="assets/figma.css"></head>
+<body>
+<header class="header"><div class="header-row"><a class="logo" href="home.html">Ajeeb</a><div class="delivery-mini">Delivery to: <span id="masterDeliveryLabel">Select Address</span> <button type="button" aria-label="Delivery">▼</button></div><input class="search" placeholder="Search something here"><div class="icons"><div class="dot">🛒</div><div class="dot">❤</div><div class="dot">🔔</div><div class="dot">⚙</div><div class="dot">👤</div></div></div><nav class="menu"><div class="menu-links"><a href="home.html">Home</a><a href="about.html">About Us</a><a class="active" href="products.html">Products</a><a href="cart.html">Cart</a><a href="products.html">Categories</a><a href="home.html#contact">Contact</a></div><div class="menu-auth"><a class="menu-btn" href="home.html">Login</a><a class="menu-btn" href="home.html">Register</a><a class="menu-btn" href="vendor-auth.html">Vendor</a><a class="menu-btn" href="admin-auth.html">Admin</a></div></nav></header>
+<div class="page">
+<section class="hero-banner" style="min-height:120px;"><h2>Alwaleed Store Banner</h2></section>
+<div class="grid" style="grid-template-columns: 1fr 180px; align-items:start;">
+  <main>
+    <section class="grid cols-4">
+      <article class="product"><div class="img">Lemon</div><div class="body"><h4>Mushroom salad</h4><p>By Ad Damery Riyade</p><div class="price">$550</div><div class="off">50% off</div></div></article>
+      <article class="product"><div class="img">Cherry</div><div class="body"><h4>Mushroom salad</h4><p>By Ad Damery Riyade</p><div class="price">$550</div><div class="off">50% off</div></div></article>
+      <article class="product"><div class="img">Orange</div><div class="body"><h4>Mushroom salad</h4><p>By Ad Damery Riyade</p><div class="price">$550</div><div class="off">50% off</div></div></article>
+      <article class="product"><div class="img">Mango</div><div class="body"><h4>Mushroom salad</h4><p>By Ad Damery Riyade</p><div class="price">$550</div><div class="off">50% off</div></div></article>
+      <article class="product"><div class="img">Lemon</div><div class="body"><h4>Mushroom salad</h4><p>By Ad Damery Riyade</p><div class="price">$550</div><div class="off">50% off</div></div></article>
+      <article class="product"><div class="img">Cherry</div><div class="body"><h4>Mushroom salad</h4><p>By Ad Damery Riyade</p><div class="price">$550</div><div class="off">50% off</div></div></article>
+      <article class="product"><div class="img">Orange</div><div class="body"><h4>Mushroom salad</h4><p>By Ad Damery Riyade</p><div class="price">$550</div><div class="off">50% off</div></div></article>
+      <article class="product"><div class="img">Mango</div><div class="body"><h4>Mushroom salad</h4><p>By Ad Damery Riyade</p><div class="price">$550</div><div class="off">50% off</div></div></article>
+    </section>
+  </main>
+  <aside class="side-list"><div class="side-item">Fruit</div><div class="side-item">Cafe</div><div class="side-item">Nuts</div><div class="side-item">Bread</div><div class="side-item">Juice</div><div class="side-item">Fruit</div></aside>
+</div>
+</div>
+<footer class="footer"><div class="footer-inner"><div><h3>AJEEB</h3><p>Our vision is to provide convenience and help increase your sales business.</p></div><div><h4>Pages</h4><a>Home</a><a>About us</a><a>Products</a><a>Cart</a></div><div><h4>Community</h4><a>Favorite</a><a>Offers</a><a>My order</a><a>Setting</a></div><div><h4>Socials</h4><a>Discord</a><a>Instagram</a><a>Twitter</a><a>Facebook</a></div></div><div class="footer-bottom">Ajeebexample@gmail.com</div></footer>
+<script>(function(){try{const raw=localStorage.getItem("ajeeb_delivery_location");if(!raw)return;const data=JSON.parse(raw||"{}");const el=document.getElementById("masterDeliveryLabel");if(el&&data&&data.address)el.textContent=String(data.address).slice(0,28)+(String(data.address).length>28?"...":"");}catch(e){}})();</script>
+</body></html>

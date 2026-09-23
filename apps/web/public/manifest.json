@@ -1,0 +1,22 @@
+{
+  "name": "Ajeeb — عجيب",
+  "short_name": "Ajeeb",
+  "description": "Order from neighborhood super markets and local stores in Saudi Arabia",
+  "start_url": "/ar",
+  "display": "standalone",
+  "background_color": "#EFEDF4",
+  "theme_color": "#570DA4",
+  "orientation": "portrait-primary",
+  "lang": "ar",
+  "dir": "rtl",
+  "icons": [
+    {
+      "src": "/icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": ["shopping", "food"],
+  "scope": "/"
+}

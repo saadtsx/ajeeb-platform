@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<orders>
+  <order>
+    <orderId>AJB-2026-VND00003-001</orderId>
+    <customerName>Aisha Khan</customerName>
+    <customerPhone>+966512345678</customerPhone>
+    <customerAddress>Riyadh - Al Olaya</customerAddress>
+    <cod>Yes</cod>
+    <total>92</total>
+    <status>accepted</status>
+    <vendorNote></vendorNote>
+    <dateTime>2026-02-13T20:48:07.946Z</dateTime>
+    <items>
+      <item>
+        <productId>MP1001</productId>
+        <productName>Rice 5kg</productName>
+        <qty>2</qty>
+        <price>38</price>
+      </item>
+      <item>
+        <productId>MP1003</productId>
+        <productName>Brown Bread</productName>
+        <qty>2</qty>
+        <price>8</price>
+      </item>
+    </items>
+  </order>
+  <order>
+    <orderId>AJB-2026-VND00003-002</orderId>
+    <customerName>Fahad Ali</customerName>
+    <customerPhone>+966598765432</customerPhone>
+    <customerAddress>Riyadh - Al Malaz</customerAddress>
+    <cod>Yes</cod>
+    <total>64</total>
+    <status>delivered</status>
+    <vendorNote></vendorNote>
+    <dateTime>2026-02-12T20:48:07.946Z</dateTime>
+    <items>
+      <item>
+        <productId>MP1002</productId>
+        <productName>Sunflower Oil 1L</productName>
+        <qty>4</qty>
+        <price>16</price>
+      </item>
+    </items>
+  </order>
+</orders>

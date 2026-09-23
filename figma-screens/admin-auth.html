@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ajeeb Admin Login</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root { --purple:#5b0fb0; --bg:#f3eef9; --ink:#1f1d2d; --line:#ddd6ea; }
+    *{box-sizing:border-box} body{margin:0;min-height:100vh;font-family:Poppins,sans-serif;background:linear-gradient(135deg,rgba(91,15,176,.1),rgba(91,15,176,.03)),url('assets/images/hero_grocery.png') center/cover no-repeat fixed;display:grid;place-items:center;padding:20px}
+    .card{width:min(480px,96vw);background:#fff;border:1px solid var(--line);border-radius:16px;padding:28px;box-shadow:0 20px 40px rgba(28,15,56,.2)}
+    h1{margin:0;color:var(--purple);font-size:52px;line-height:1}
+    h2{margin:10px 0 18px;font-size:38px;color:var(--ink)}
+    label{display:block;margin:10px 0 6px;font-weight:700;color:#374761}
+    input{width:100%;border:1px solid #d8d2e5;border-radius:10px;padding:12px 12px;font:inherit}
+    .row{display:flex;align-items:center;justify-content:space-between;margin-top:10px;color:#746d88}
+    .btn{margin-top:16px;width:100%;border:0;border-radius:10px;padding:12px;background:var(--purple);color:#fff;font-weight:800;font-size:22px;cursor:pointer}
+    .btn-light{margin-top:8px;background:#e9def7;color:var(--purple);font-size:18px}
+    .msg{margin-top:10px;border-radius:10px;padding:10px 12px;font-size:13px;display:none}
+    .msg.error{display:block;background:#fdecec;color:#ab2323;border:1px solid #f3c2c2}
+    .msg.ok{display:block;background:#e9f8ec;color:#1f7a32;border:1px solid #b8e2c2}
+  </style>
+</head>
+<body>
+  <main class="card">
+    <h1>Ajeeb</h1>
+    <h2>Admin Login</h2>
+    <label for="adminUsername">Username</label>
+    <input id="adminUsername" placeholder="Enter admin username" value="admin">
+    <label for="adminPassword">Password</label>
+    <input id="adminPassword" type="password" placeholder="Enter password" value="Admin@123">
+    <div class="row">
+      <label style="display:flex;gap:8px;align-items:center;margin:0"><input id="rememberAdmin" type="checkbox" style="width:16px;height:16px">Remember me</label>
+      <a href="home.html" style="text-decoration:none;color:var(--purple);font-weight:600">Back to Home</a>
+    </div>
+    <button id="adminLoginBtn" class="btn">Login</button>
+    <button class="btn btn-light" onclick="window.location.href='vendor-auth.html'">Vendor Login</button>
+    <p style="margin:10px 0 0;color:#746d88;font-size:12px;">Default admin: <strong>admin</strong> / <strong>Admin@123</strong></p>
+    <div id="loginMsg" class="msg"></div>
+  </main>
+
+  <script>
+    const API_BASE = window.location.port === '8080' ? '' : 'http://localhost:8080';
+    const KEY_SESSION = 'ajeebAdminSession';
+    const KEY_PERSIST = 'ajeebAdminPersist';
+    const KEY_PREF = 'ajeebAdminRemember';
+    const username = document.getElementById('adminUsername');
+    const password = document.getElementById('adminPassword');
+    const remember = document.getElementById('rememberAdmin');
+    const msg = document.getElementById('loginMsg');
+
+    const pref = localStorage.getItem(KEY_PREF);
+    remember.checked = pref === '1';
+
+    const existing = localStorage.getItem(KEY_PERSIST) || sessionStorage.getItem(KEY_SESSION);
+    if (existing) {
+      window.location.replace('admin-dashboard.html');
+    }
+
+    function show(message, ok) {
+      msg.textContent = message;
+      msg.className = 'msg ' + (ok ? 'ok' : 'error');
+    }
+
+    function saveAdminSession(admin) {
+      const payload = JSON.stringify(admin || {});
+      if (remember.checked) {
+        localStorage.setItem(KEY_PERSIST, payload);
+        sessionStorage.removeItem(KEY_SESSION);
+      } else {
+        sessionStorage.setItem(KEY_SESSION, payload);
+        localStorage.removeItem(KEY_PERSIST);
+      }
+      localStorage.setItem(KEY_PREF, remember.checked ? '1' : '0');
+    }
+
+    document.getElementById('adminLoginBtn').addEventListener('click', async function () {
+      msg.className = 'msg';
+      const u = username.value.trim();
+      const p = password.value;
+      if (!u || !p) return show('Username and password are required.', false);
+
+      try {
+        const res = await fetch(API_BASE + '/api/admin/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ username: u, password: p })
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) return show(data.error || ('Login failed (HTTP ' + res.status + ').'), false);
+        saveAdminSession(data.admin);
+        show('Login successful. Redirecting...', true);
+        setTimeout(() => { window.location.href = 'admin-dashboard.html'; }, 300);
+      } catch (e) {
+        show('Unable to connect. Ensure server is running on localhost:8080.', false);
+      }
+    });
+  </script>
+</body>
+</html>

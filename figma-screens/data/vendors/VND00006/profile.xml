@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<vendorProfile>
+  <vendorId>VND00006</vendorId>
+  <fullName>mohammed</fullName>
+  <businessName>mohammed</businessName>
+  <shopName>mohammed</shopName>
+  <email>mohammed@gmail.com</email>
+  <phone>+9669898989898</phone>
+  <city>Riyadh</city>
+  <address>Riyadh</address>
+  <location>25.905975, 45.345005</location>
+  <coordinates>
+    <latitude>25.905975</latitude>
+    <longitude>45.345005</longitude>
+  </coordinates>
+  <documents>
+    <nationalIdPath>data/vendors/VND00006/documents/national_id.jpg</nationalIdPath>
+    <shopRegistrationPath>data/vendors/VND00006/documents/shop_registration.jpeg</shopRegistrationPath>
+    <verificationStatus>pending</verificationStatus>
+    <adminNote></adminNote>
+  </documents>
+  <logoPath>data/vendors/VND00006/images/hq720.jpg</logoPath>
+  <status>pending</status>
+  <createdAt>2026-02-14T15:45:01.661Z</createdAt>
+  <lastUpdated>2026-02-14T15:45:01.661Z</lastUpdated>
+</vendorProfile>

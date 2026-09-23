@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Cart</title><link rel="stylesheet" href="assets/figma.css"></head>
+<body>
+<header class="header"><div class="header-row"><a class="logo" href="home.html">Ajeeb</a><div class="delivery-mini">Delivery to: <span id="masterDeliveryLabel">Select Address</span> <button type="button" aria-label="Delivery">▼</button></div><input class="search" placeholder="Search something here"><div class="icons"><div class="dot">🛒</div><div class="dot">❤</div><div class="dot">🔔</div><div class="dot">⚙</div><div class="dot">👤</div></div></div><nav class="menu"><div class="menu-links"><a href="home.html">Home</a><a href="about.html">About Us</a><a href="products.html">Products</a><a class="active" href="cart.html">Cart</a><a href="products.html">Categories</a><a href="home.html#contact">Contact</a></div><div class="menu-auth"><a class="menu-btn" href="home.html">Login</a><a class="menu-btn" href="home.html">Register</a><a class="menu-btn" href="vendor-auth.html">Vendor</a><a class="menu-btn" href="admin-auth.html">Admin</a></div></nav></header>
+<div class="page" style="padding-top:20px;">
+  <div class="panel" style="padding:16px;">
+    <table class="table"><thead><tr><th>Product</th><th>Price</th><th>Quantity</th><th>Subtotal</th></tr></thead><tbody>
+      <tr><td>fuel shell Helix</td><td>$650</td><td><input value="1" style="width:70px;"></td><td>$650</td></tr>
+      <tr><td>fuel shell Helix</td><td>$650</td><td><input value="1" style="width:70px;"></td><td>$650</td></tr>
+    </tbody></table>
+    <div class="actions"><button class="btn-light btn">Return To Shop</button><button class="btn-light btn" style="margin-left:auto;">Update Cart</button></div>
+  </div>
+  <div class="grid cols-2" style="margin-top:20px; align-items:start;"><div class="actions"><input placeholder="Coupon Code"><button class="btn">Apply Coupon</button></div><div class="panel" style="padding:16px;"><h3 style="margin:0 0 10px;">Cart Total</h3><p>Subtotal: $1750</p><p>Shipping: Free</p><p><strong>Total: $1750</strong></p><button class="btn" style="width:130px;">Apply</button></div></div>
+</div>
+<footer class="footer"><div class="footer-inner"><div><h3>AJEEB</h3><p>Our vision is to provide convenience and help increase your sales business.</p></div><div><h4>Pages</h4><a>Home</a><a>About us</a><a>Products</a><a>Cart</a></div><div><h4>Community</h4><a>Favorite</a><a>Offers</a><a>My order</a><a>Setting</a></div><div><h4>Socials</h4><a>Discord</a><a>Instagram</a><a>Twitter</a><a>Facebook</a></div></div><div class="footer-bottom">Ajeebexample@gmail.com</div></footer>
+<script>(function(){try{const raw=localStorage.getItem("ajeeb_delivery_location");if(!raw)return;const data=JSON.parse(raw||"{}");const el=document.getElementById("masterDeliveryLabel");if(el&&data&&data.address)el.textContent=String(data.address).slice(0,28)+(String(data.address).length>28?"...":"");}catch(e){}})();</script>
+</body></html>

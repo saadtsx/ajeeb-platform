@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<products>
+  <product>
+    <productId>MP1001</productId>
+    <name>Rice 5kg</name>
+    <description>Premium long grain rice 5kg bag</description>
+    <price>90</price>
+    <discount>4</discount>
+    <stock>3</stock>
+    <availability>In Stock</availability>
+    <imagePath>data/master/product_images/brown_bread.png</imagePath>
+    <category>Groceries</category>
+    <source>master_catalog</source>
+    <createdAt>2026-02-26T23:25:54.728Z</createdAt>
+    <updatedAt>2026-05-16T13:54:19.615Z</updatedAt>
+  </product>
+  <product>
+    <productId>MP1002</productId>
+    <name>Sunflower Oil 1L</name>
+    <description>Refined sunflower oil</description>
+    <price>90</price>
+    <discount>9</discount>
+    <stock>9</stock>
+    <availability>In Stock</availability>
+    <imagePath>data/master/product_images/brown_bread.png</imagePath>
+    <category>Groceries</category>
+    <source>master_catalog</source>
+    <createdAt>2026-02-27T23:42:43.827Z</createdAt>
+    <updatedAt>2026-05-18T13:31:26.453Z</updatedAt>
+  </product>
+</products>

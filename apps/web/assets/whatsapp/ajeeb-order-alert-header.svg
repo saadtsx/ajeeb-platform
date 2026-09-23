@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="418" viewBox="0 0 800 418" fill="none">
+  <rect width="800" height="418" fill="#570DA4"/>
+  <rect x="48" y="109" width="200" height="200" rx="40" fill="#6B1DB8"/>
+  <path d="M96 269V149h67.2c54.4 0 89.6 28.8 89.6 75.2 0 33.6-17.6 57.6-46.4 68.8L320 269h-54.4l-60.8-83.2H153.6V269H96zm57.6-134.4h8c25.6 0 40-12.8 40-33.6S187.2 67.2 161.6 67.2h-8v67.2z" fill="#fff"/>
+  <text x="280" y="190" fill="#FFFFFF" font-family="Arial, Helvetica, sans-serif" font-size="72" font-weight="800">AJEEB</text>
+  <text x="280" y="250" fill="#E9D5FF" font-family="Arial, Helvetica, sans-serif" font-size="34" font-weight="600">New order alert</text>
+</svg>

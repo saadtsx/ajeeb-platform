@@ -1,0 +1,186 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Legacy design tokens — aligned with figma-screens/home.html :root.
+   figma-home.css loads after this file and is the source of truth for
+   shared vars (--bg, --purple, --text, ...). Extra tokens only here. */
+:root {
+  --lavender-soft: #f2e8ff;
+  --lavender-menu: #ecdefb;
+  --purple-display: #7e30c4;
+  --product-bg: #f7eefe;
+  --product-border: #ead9fb;
+  --search-border: #d4cfdf;
+  --shadow-legacy: 0 10px 28px rgba(54, 13, 105, 0.12);
+}
+
+html {
+  -webkit-tap-highlight-color: transparent;
+  overflow-x: hidden;
+}
+
+/* Removes the ~300ms tap delay mobile browsers impose while waiting to see
+   if a tap becomes a double-tap-to-zoom gesture. Every link/button opts out
+   of that gesture by default now, instead of relying on a manually-applied
+   .touch-manipulation class per component. */
+a,
+button {
+  touch-action: manipulation;
+}
+
+body.ajeeb-app {
+  min-height: 100dvh;
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* Legacy component patterns */
+@layer components {
+  .legacy-hero {
+    @apply rounded-panel text-white;
+    background: linear-gradient(110deg, #2e104f, #4d118f 60%, #7124c8);
+    box-shadow: var(--shadow-legacy);
+  }
+
+  .legacy-menu-bar {
+    @apply border-t border-b border-line;
+    background: var(--lavender-soft);
+  }
+
+  .legacy-product-card {
+    @apply rounded-panel border overflow-hidden;
+    background: var(--product-bg);
+    border-color: var(--product-border);
+  }
+
+  .legacy-product-img {
+    @apply flex items-center justify-center text-xs text-ink-muted;
+    height: 138px;
+    background: linear-gradient(150deg, #fff 20%, #f4ecff);
+  }
+
+  .legacy-section-title {
+    @apply font-extrabold text-brand;
+    font-size: clamp(1.75rem, 4vw, 2.625rem);
+    line-height: 1.15;
+  }
+
+  .legacy-search {
+    @apply w-full rounded-pill border-2 bg-surface px-4 py-2.5 text-sm outline-none transition-colors;
+    border-color: var(--search-border);
+  }
+
+  .legacy-search:focus {
+    @apply border-brand ring-2 ring-brand-light;
+  }
+}
+
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* iOS fixed layers + momentum scroll inside sheets */
+.ajeeb-fixed-layer {
+  transform: translateZ(0);
+}
+
+.ajeeb-scroll {
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+}
+
+@layer utilities {
+  .skeleton-shimmer {
+    background: linear-gradient(
+      90deg,
+      rgb(247 242 255) 0%,
+      rgb(234 215 246 / 0.55) 50%,
+      rgb(247 242 255) 100%
+    );
+    background-size: 200% 100%;
+    @apply animate-shimmer;
+  }
+
+  .touch-manipulation {
+    touch-action: manipulation;
+  }
+
+  .data-table-scroll {
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
+    scrollbar-width: thin;
+  }
+
+  /* Ajeeb's own glass material — plain CSS backdrop-filter we control
+   * directly, not a third-party runtime that can silently fall back to a
+   * flat color. Two tones (light for cards on bright surfaces, dark for
+   * overlays on busy content), each with a real prefers-reduced-transparency
+   * fallback we author ourselves so it degrades to an on-brand solid color
+   * instead of a mismatched default. */
+  .ajeeb-glass-light {
+    background: linear-gradient(
+      165deg,
+      rgba(255, 255, 255, 0.78),
+      rgba(255, 255, 255, 0.48)
+    );
+    backdrop-filter: blur(18px) saturate(1.6);
+    -webkit-backdrop-filter: blur(18px) saturate(1.6);
+    border: 1px solid rgba(255, 255, 255, 0.75);
+    box-shadow:
+      0 10px 28px rgba(84, 7, 168, 0.14),
+      inset 0 1px 0 rgba(255, 255, 255, 0.7);
+  }
+
+  .ajeeb-glass-dark {
+    background: rgba(30, 26, 40, 0.72);
+    backdrop-filter: blur(20px) saturate(1.4);
+    -webkit-backdrop-filter: blur(20px) saturate(1.4);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    box-shadow:
+      0 8px 24px rgba(0, 0, 0, 0.28),
+      inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .ajeeb-glass-light {
+    background: #ffffff;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+
+  .ajeeb-glass-dark {
+    background: #1e1a28;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton-shimmer {
+    animation: none !important;
+    background: rgb(247 242 255);
+  }
+
+  .animate-fade-in-backdrop,
+  .animate-slide-up-sheet,
+  .animate-toast-in,
+  .animate-toast-out,
+  .animate-shimmer,
+  .animate-qty-pop,
+  .animate-cart-bar-in,
+  .animate-order-confirm-pop,
+  .animate-order-confirm-ring,
+  .animate-order-confirm-check-draw,
+  .animate-order-confirm-fade-up,
+  .animate-order-confirm-sequence,
+  .animate-empty-cart-float,
+  .animate-empty-cart-glow,
+  .animate-empty-cart-shadow,
+  .animate-empty-cart-spark,
+  .animate-empty-cart-enter {
+    animation: none !important;
+  }
+}

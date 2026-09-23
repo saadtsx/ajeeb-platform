@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<vendorProfile>
+  <vendorId>VND00003</vendorId>
+  <fullName>akbar</fullName>
+  <businessName>akbar-bakala</businessName>
+  <shopName>akbar-bakala</shopName>
+  <email>akbar@gmail.com</email>
+  <phone>+9664444444444</phone>
+  <city>Riyadh</city>
+  <address>Riyadh</address>
+  <location>25.906170, 45.345347</location>
+  <coordinates>
+    <latitude>25.906170</latitude>
+    <longitude>45.345347</longitude>
+  </coordinates>
+  <documents>
+    <nationalIdPath>data/vendors/VND00003/documents/national_id.jpg</nationalIdPath>
+    <shopRegistrationPath>data/vendors/VND00003/documents/shop_registration.jpeg</shopRegistrationPath>
+    <verificationStatus>pending</verificationStatus>
+    <adminNote></adminNote>
+  </documents>
+  <logoPath>data/vendors/VND00003/images/hq720.jpg</logoPath>
+  <status>pending</status>
+  <createdAt>2026-02-13T20:47:58.049Z</createdAt>
+  <lastUpdated>2026-02-13T20:47:58.049Z</lastUpdated>
+</vendorProfile>

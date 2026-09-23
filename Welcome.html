@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ajeeb | Welcome</title>
+  <style>
+    :root {
+      --bg: #f6f1e7;
+      --surface: #fffaf0;
+      --ink: #152238;
+      --brand: #e86a33;
+      --brand-dark: #c14e21;
+      --accent: #1f7a8c;
+      --muted: #596275;
+      --ring: rgba(232, 106, 51, 0.25);
+      --shadow: 0 18px 42px rgba(21, 34, 56, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 15% 15%, rgba(232, 106, 51, 0.18), transparent 42%),
+        radial-gradient(circle at 85% 5%, rgba(31, 122, 140, 0.2), transparent 35%),
+        linear-gradient(135deg, var(--bg), #f3f8fb 55%, #fff5e2);
+      display: grid;
+      place-items: center;
+      padding: 24px;
+    }
+
+    .card {
+      width: min(980px, 100%);
+      background: var(--surface);
+      border: 1px solid rgba(21, 34, 56, 0.08);
+      border-radius: 24px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+    }
+
+    .left {
+      padding: 52px;
+      animation: slideUp 650ms ease both;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      border: 1px solid rgba(31, 122, 140, 0.25);
+      border-radius: 999px;
+      padding: 8px 14px;
+      margin-bottom: 18px;
+      background: rgba(31, 122, 140, 0.06);
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(34px, 5vw, 56px);
+      line-height: 1.05;
+    }
+
+    .lead {
+      margin: 18px 0 28px;
+      font-size: clamp(16px, 2vw, 19px);
+      line-height: 1.6;
+      color: var(--muted);
+      max-width: 48ch;
+    }
+
+    .actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      border: 0;
+      border-radius: 12px;
+      padding: 14px 20px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 180ms ease, box-shadow 180ms ease, background-color 180ms ease;
+    }
+
+    .btn-primary {
+      background: var(--brand);
+      color: #fff;
+      box-shadow: 0 10px 24px var(--ring);
+    }
+
+    .btn-primary:hover {
+      background: var(--brand-dark);
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--ink);
+      border: 1px solid rgba(21, 34, 56, 0.2);
+    }
+
+    .btn-outline:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(21, 34, 56, 0.12);
+    }
+
+    .right {
+      background:
+        linear-gradient(160deg, rgba(31, 122, 140, 0.15), rgba(232, 106, 51, 0.18)),
+        #f4f8fc;
+      padding: 42px 28px;
+      display: grid;
+      align-content: center;
+      gap: 14px;
+      animation: fadeIn 700ms ease both 120ms;
+    }
+
+    .stat {
+      background: #ffffffcc;
+      border-radius: 14px;
+      padding: 16px 14px;
+      border: 1px solid rgba(21, 34, 56, 0.08);
+      backdrop-filter: blur(4px);
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 22px;
+      margin-bottom: 4px;
+    }
+
+    .stat span {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    @keyframes slideUp {
+      from {
+        opacity: 0;
+        transform: translateY(16px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @media (max-width: 860px) {
+      .card {
+        grid-template-columns: 1fr;
+      }
+
+      .left {
+        padding: 40px 28px;
+      }
+
+      .right {
+        padding: 22px;
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 540px) {
+      .right {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="card" aria-label="Ajeeb welcome page">
+    <section class="left">
+      <span class="badge">Ajeeb E-Commerce</span>
+      <h1>Welcome to Ajeeb</h1>
+      <p class="lead">
+        Discover products that feel handpicked for your life. From daily essentials to unique finds,
+        Ajeeb brings trusted sellers, fast checkout, and doorstep delivery into one simple shopping experience.
+      </p>
+      <div class="actions">
+        <button class="btn btn-primary" type="button">Start Shopping</button>
+        <button class="btn btn-outline" type="button">Explore Categories</button>
+      </div>
+    </section>
+
+    <aside class="right" aria-label="Ajeeb highlights">
+      <article class="stat">
+        <strong>10,000+</strong>
+        <span>Products across curated categories</span>
+      </article>
+      <article class="stat">
+        <strong>24/7</strong>
+        <span>Support ready to help any time</span>
+      </article>
+      <article class="stat">
+        <strong>Fast</strong>
+        <span>Checkout with secure payment options</span>
+      </article>
+    </aside>
+  </main>
+</body>
+</html>

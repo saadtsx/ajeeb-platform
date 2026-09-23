@@ -1,0 +1,123 @@
+/* Asset path fixes + fallbacks when figma-screens images are not bundled */
+
+/* In figma-screens/home.html the hero is a sibling of main.content
+   (content has padding: 98px 46px 0 to leave room for the hanging stats).
+   In Next.js the hero renders inside main.content, so cancel the padding
+   around it to reproduce the exact full-bleed legacy layout. */
+main.content > .hero:first-child {
+  margin: -98px -46px 98px;
+}
+
+@media (max-width: 980px) {
+  main.content > .hero:first-child {
+    margin: -160px -18px 160px;
+  }
+}
+
+.hero {
+  background:
+    linear-gradient(
+      90deg,
+      rgba(14, 10, 22, 0.72) 0%,
+      rgba(14, 10, 22, 0.28) 45%,
+      rgba(14, 10, 22, 0.38) 100%
+    ),
+    linear-gradient(135deg, #2e104f 0%, #4d118f 55%, #7124c8 100%) !important;
+}
+
+.contact-img {
+  background: linear-gradient(140deg, #ead7f6, #c9b0e8) !important;
+}
+
+.auth-visual {
+  background: linear-gradient(160deg, #6a1bb8, #4f049c) !important;
+}
+
+/* Keep Next.js app shell above figma body reset */
+body.ajeeb-app {
+  margin: 0;
+  min-height: 100dvh;
+}
+
+.auth a.btn,
+.avatar-menu a {
+  text-decoration: none;
+  display: block;
+}
+
+/* `.auth` is both the login split-screen (figma.css) and the nav buttons
+   (home.html styles). home.css loads last, so restore the login layout. */
+main.auth {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 0;
+}
+
+@media (max-width: 960px) {
+  main.auth {
+    grid-template-columns: 1fr;
+  }
+}
+
+.figma-page {
+  padding-bottom: 5rem;
+}
+
+@media (min-width: 768px) {
+  .figma-page {
+    padding-bottom: 1rem;
+  }
+}
+
+.vertical-chip {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* Legacy chips use inline background images that aren't bundled */
+.vertical-chip .thumb {
+  background: linear-gradient(140deg, #ead7f6, #c9b0e8);
+}
+
+.nearby-vendor-card {
+  text-decoration: none;
+  color: inherit;
+  display: block;
+}
+
+.delivery-menu a.delivery-btn {
+  text-decoration: none;
+  display: inline-block;
+  text-align: center;
+}
+
+.panel .table {
+  width: 100%;
+}
+
+@media (max-width: 640px) {
+  .panel .table thead {
+    display: none;
+  }
+
+  .panel .table tr {
+    display: block;
+    margin-bottom: 12px;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 8px;
+  }
+
+  .panel .table td {
+    display: block;
+    padding: 4px 0;
+  }
+
+  .panel .table td::before {
+    content: attr(data-label);
+    font-weight: 600;
+    display: block;
+    font-size: 11px;
+    color: #888;
+  }
+}

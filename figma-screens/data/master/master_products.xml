@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<masterProducts>
+  <product>
+    <productId>MP1001</productId>
+    <name>Rice 5kg</name>
+    <description>Premium long grain rice 5kg bag</description>
+    <category>Groceries</category>
+    <basePrice>38</basePrice>
+    <imagePath>data/master/product_images/rice_5kg.png</imagePath>
+  </product>
+  <product>
+    <productId>MP1002</productId>
+    <name>Sunflower Oil 1L</name>
+    <description>Refined sunflower oil</description>
+    <category>Groceries</category>
+    <basePrice>16</basePrice>
+    <imagePath>data/master/product_images/sunflower_oil_1l.png</imagePath>
+  </product>
+  <product>
+    <productId>MP1003</productId>
+    <name>Brown Bread</name>
+    <description>Whole wheat sliced bread</description>
+    <category>Bakery</category>
+    <basePrice>5</basePrice>
+    <imagePath>data/master/product_images/brown_bread.png</imagePath>
+  </product>
+</masterProducts>

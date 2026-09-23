@@ -1,0 +1,1340 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ajeeb Vendor Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f3eef9;
+      --panel: #ffffff;
+      --ink: #1f1d2d;
+      --muted: #6f6881;
+      --line: #ddd7ea;
+      --brand: #5b0fb0;
+      --brand-dark: #48108c;
+      --danger: #bc2d2d;
+      --ok: #1e8a3b;
+      --warn: #ba7a10;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Poppins", sans-serif;
+      background: linear-gradient(155deg, #f4effa, #ece6f6);
+      color: var(--ink);
+    }
+
+    .shell {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 300px 1fr;
+    }
+
+    .sidebar {
+      border-right: 1px solid var(--line);
+      background: #fff;
+      padding: 18px 14px;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow: auto;
+    }
+
+    .brand {
+      margin: 0 0 14px;
+      color: var(--brand);
+      font-size: 34px;
+      font-weight: 800;
+    }
+
+    .vendor-meta {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 10px;
+      margin-bottom: 12px;
+      background: #faf8ff;
+      font-size: 13px;
+      color: #4e4563;
+    }
+
+    .menu-btn {
+      width: 100%;
+      text-align: left;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: #fff;
+      color: #3f3655;
+      padding: 10px 12px;
+      font: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-bottom: 8px;
+    }
+
+    .menu-btn.active {
+      background: var(--brand);
+      border-color: var(--brand);
+      color: #fff;
+    }
+
+    .menu-btn.logout {
+      background: #fff2f2;
+      border-color: #f0caca;
+      color: var(--danger);
+    }
+
+    .content {
+      padding: 18px;
+    }
+
+    .panel {
+      display: none;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--panel);
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 8px 20px rgba(44, 22, 82, 0.08);
+    }
+
+    .panel.active { display: block; }
+
+    h2 {
+      margin: 0 0 8px;
+      font-size: 22px;
+      color: var(--brand-dark);
+    }
+
+    h3 {
+      margin: 0 0 8px;
+      font-size: 16px;
+      color: #4b3b69;
+    }
+
+    .muted {
+      color: var(--muted);
+      font-size: 13px;
+      margin: 0 0 12px;
+    }
+
+    .grid {
+      display: grid;
+      gap: 10px;
+    }
+
+    .g2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .g3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .g4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+    .card {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 10px;
+      background: #fbf9ff;
+    }
+
+    .kpi strong {
+      font-size: 20px;
+      color: var(--brand);
+    }
+
+    .notice {
+      border-left: 4px solid var(--warn);
+      background: #fff7e8;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 13px;
+      color: #6e5a2a;
+      margin-top: 12px;
+    }
+
+    .btn {
+      border: 0;
+      border-radius: 9px;
+      padding: 8px 12px;
+      font: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      background: #ece4fa;
+      color: var(--brand);
+    }
+
+    .btn.primary {
+      background: var(--brand);
+      color: #fff;
+    }
+
+    .btn.danger {
+      background: #ffecec;
+      color: var(--danger);
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 8px;
+      font-size: 12px;
+    }
+
+    th, td {
+      text-align: left;
+      border-bottom: 1px solid var(--line);
+      padding: 7px 6px;
+      vertical-align: top;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      border: 1px solid #d8d2e5;
+      border-radius: 9px;
+      padding: 8px 10px;
+      font: inherit;
+      font-size: 13px;
+      color: #2f2a3c;
+      background: #fff;
+    }
+
+    textarea { min-height: 74px; resize: vertical; }
+
+    .pill {
+      display: inline-block;
+      border-radius: 999px;
+      padding: 3px 8px;
+      font-size: 11px;
+      font-weight: 700;
+      background: #ece6fb;
+      color: #512d86;
+    }
+
+    .pill.ok { background: #e7f7ed; color: var(--ok); }
+    .pill.warn { background: #fff5df; color: var(--warn); }
+    .pill.bad { background: #ffe7e7; color: var(--danger); }
+
+    .feedback {
+      margin-top: 8px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      display: none;
+      background: #e9f8ec;
+      color: var(--ok);
+      border: 1px solid #b8e2c2;
+    }
+
+    .feedback.error {
+      background: #fdecec;
+      color: var(--danger);
+      border-color: #f3c2c2;
+    }
+
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(12, 8, 20, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 30;
+      padding: 14px;
+    }
+
+    .modal.open { display: flex; }
+
+    .modal-box {
+      width: min(980px, 96vw);
+      max-height: 88vh;
+      overflow: auto;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: #fff;
+      padding: 12px;
+    }
+
+    .row-actions {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .doc-preview {
+      font-size: 12px;
+      color: #5c5372;
+      word-break: break-all;
+      margin-top: 4px;
+    }
+
+    @media (max-width: 1080px) {
+      .shell { grid-template-columns: 1fr; }
+      .sidebar { height: auto; position: static; }
+      .g2, .g3, .g4 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <h1 class="brand">Ajeeb</h1>
+      <div class="vendor-meta" id="vendorMeta">Vendor: -</div>
+
+      <button class="menu-btn active" data-panel="dashboardPanel">1. Dashboard (Overview)</button>
+      <button class="menu-btn" data-panel="productsPanel">2. Product Management (Add/Edit/Delete)</button>
+      <button class="menu-btn" id="openCatalogModalBtn">3. Select Products from Admin Catalog</button>
+      <button class="menu-btn" data-panel="ordersPanel">4. Order Management</button>
+      <button class="menu-btn" data-panel="dailyReportPanel">5. Daily Sales Report</button>
+      <button class="menu-btn" data-panel="totalSummaryPanel">6. Total Sales Summary</button>
+      <button class="menu-btn" data-panel="historyPanel">7. Order History</button>
+      <button class="menu-btn" data-panel="analyticsPanel">8. Sales Analytics (Daily / Weekly / Monthly)</button>
+      <button class="menu-btn" data-panel="profilePanel">9. Profile & Settings (Document Status)</button>
+      <button class="menu-btn logout" id="logoutBtn">10. Logout</button>
+    </aside>
+
+    <main class="content">
+      <section class="panel active" id="dashboardPanel">
+        <h2>Dashboard</h2>
+        <p class="muted">Overview with date filters, KPIs, recent orders and document verification notice.</p>
+        <div class="grid g4">
+          <label><span>Filter</span>
+            <select id="dashboardRange">
+              <option value="today">Today</option>
+              <option value="last7">Last 7 Days</option>
+              <option value="month">This Month</option>
+            </select>
+          </label>
+          <div></div><div></div><div></div>
+        </div>
+        <div class="grid g4" id="dashboardKpis" style="margin-top:10px;"></div>
+        <div class="btn-row">
+          <button class="btn primary" id="dashboardAddProductBtn">Add Product</button>
+          <button class="btn" id="dashboardCatalogBtn">Select from Admin Catalog</button>
+          <button class="btn" id="dashboardViewOrdersBtn">View New Orders</button>
+        </div>
+        <div class="notice" id="dashboardNotice">Documents: Pending Verification</div>
+        <h3 style="margin-top:14px;">Recent Orders</h3>
+        <table>
+          <thead><tr><th>Order ID</th><th>Customer Name</th><th>Total</th><th>Status</th><th>Date/Time</th></tr></thead>
+          <tbody id="dashboardRecentOrders"></tbody>
+        </table>
+      </section>
+
+      <section class="panel" id="productsPanel">
+        <h2>Product Management</h2>
+        <p class="muted">Add product, search/filter, edit, delete, and toggle availability.</p>
+
+        <div class="card">
+          <h3>Add Product</h3>
+          <div class="grid g3">
+            <label>Product ID *<input id="pProductId" type="text" required></label>
+            <label>Product Name *<input id="pName" type="text" required></label>
+            <label>Category<input id="pCategory" type="text" placeholder="Optional"></label>
+            <label>Product Price *<input id="pPrice" type="number" min="0" step="0.01"></label>
+            <label>Product Discount<input id="pDiscount" type="number" min="0" step="0.01"></label>
+            <label>Stock Quantity *<input id="pStock" type="number" min="0" step="1"></label>
+            <label>Availability Status *
+              <select id="pAvailability">
+                <option>In Stock</option>
+                <option>Out of Stock</option>
+              </select>
+            </label>
+            <label>Image Source *
+              <select id="pImageMode">
+                <option value="master">Select from master images</option>
+                <option value="upload">Upload new image</option>
+              </select>
+            </label>
+            <label id="pMasterImageWrap">Master Image *
+              <select id="pMasterImage"></select>
+            </label>
+            <label id="pUploadImageWrap" style="display:none;">Upload New Image *
+              <input id="pUploadImage" type="file" accept=".jpg,.jpeg,.png,.pdf">
+            </label>
+          </div>
+          <label style="margin-top:8px;">Product Description *<textarea id="pDescription"></textarea></label>
+          <div class="btn-row">
+            <button class="btn primary" id="addProductBtn">Add Product</button>
+            <button class="btn" id="clearProductFormBtn">Clear</button>
+          </div>
+          <div class="feedback" id="productFormFeedback"></div>
+        </div>
+
+        <div class="card" style="margin-top:12px;">
+          <h3>View / Edit / Delete Products</h3>
+          <div class="grid g4">
+            <label>Search by Product ID / Name<input id="productsSearch" type="text"></label>
+            <label>Stock Filter
+              <select id="productsStockFilter">
+                <option value="">All</option>
+                <option value="in">In stock</option>
+                <option value="out">Out of stock</option>
+              </select>
+            </label>
+            <label>Discounted
+              <select id="productsDiscountFilter">
+                <option value="">All</option>
+                <option value="yes">Discounted only</option>
+              </select>
+            </label>
+            <label>Category<input id="productsCategoryFilter" type="text" placeholder="Optional"></label>
+          </div>
+          <div class="btn-row">
+            <button class="btn" id="productsApplyFilterBtn">Apply Filters</button>
+            <button class="btn" id="productsResetFilterBtn">Reset</button>
+          </div>
+          <table>
+            <thead><tr><th>Product ID</th><th>Image</th><th>Name</th><th>Price</th><th>Stock</th><th>Discount</th><th>Status</th><th>Actions</th></tr></thead>
+            <tbody id="productsTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="panel" id="ordersPanel">
+        <h2>Order Management</h2>
+        <p class="muted">New orders + details with status updates and optional vendor notes.</p>
+        <div class="btn-row">
+          <button class="btn" id="reloadOrdersBtn">Reload Orders</button>
+        </div>
+        <table>
+          <thead><tr><th>Order ID</th><th>Customer</th><th>Total</th><th>Date</th><th>Time</th><th>Status</th><th>View</th></tr></thead>
+          <tbody id="ordersTableBody"></tbody>
+        </table>
+        <div class="card" style="margin-top:10px;" id="orderDetailsCard">
+          <h3>Order Details</h3>
+          <div id="orderDetailsContent" class="muted">Select an order to view details.</div>
+          <div class="grid g3" style="margin-top:10px;">
+            <label>Status Update
+              <select id="orderStatusSelect">
+                <option>Accept</option>
+                <option>Reject</option>
+                <option>Preparing</option>
+                <option>Out for Delivery</option>
+                <option>Delivered</option>
+                <option>Cancelled</option>
+              </select>
+            </label>
+            <label style="grid-column: span 2;">Vendor Note (optional)
+              <input id="orderVendorNote" type="text">
+            </label>
+          </div>
+          <div class="btn-row">
+            <button class="btn primary" id="updateOrderStatusBtn">Update Status</button>
+          </div>
+          <div class="feedback" id="orderStatusFeedback"></div>
+        </div>
+      </section>
+
+      <section class="panel" id="dailyReportPanel">
+        <h2>Daily Sales Report</h2>
+        <p class="muted">Date selector, totals, product-wise breakdown, optional XML report save.</p>
+        <div class="grid g3">
+          <label>Date selector<input id="dailyReportDate" type="date"></label>
+          <label>&nbsp;
+            <button class="btn" id="dailyReportLoadBtn" style="width:100%;">Load Report</button>
+          </label>
+          <label>&nbsp;
+            <button class="btn primary" id="dailyReportSaveBtn" style="width:100%;">Save report to XML</button>
+          </label>
+        </div>
+        <div class="grid g3" id="dailyReportKpi" style="margin-top:10px;"></div>
+        <h3 style="margin-top:10px;">Product-wise Breakdown</h3>
+        <table>
+          <thead><tr><th>Product</th><th>Units</th><th>Sales</th></tr></thead>
+          <tbody id="dailyReportProductsBody"></tbody>
+        </table>
+        <div class="feedback" id="dailyReportFeedback"></div>
+      </section>
+
+      <section class="panel" id="totalSummaryPanel">
+        <h2>Total Sales Summary</h2>
+        <p class="muted">Total revenue, total orders, best seller, and total units sold in date range.</p>
+        <div class="grid g3">
+          <label>From<input id="summaryFrom" type="date"></label>
+          <label>To<input id="summaryTo" type="date"></label>
+          <label>&nbsp;
+            <button class="btn" id="loadSummaryBtn" style="width:100%;">Load Summary</button>
+          </label>
+        </div>
+        <div class="grid g4" id="summaryKpis" style="margin-top:10px;"></div>
+      </section>
+
+      <section class="panel" id="historyPanel">
+        <h2>Order History</h2>
+        <p class="muted">Filter by date range, status, and search by order ID.</p>
+        <div class="grid g4">
+          <label>From<input id="historyFrom" type="date"></label>
+          <label>To<input id="historyTo" type="date"></label>
+          <label>Status
+            <select id="historyStatus">
+              <option value="">All</option>
+              <option value="pending">Pending</option>
+              <option value="accepted">Accepted</option>
+              <option value="preparing">Preparing</option>
+              <option value="out_for_delivery">Out for Delivery</option>
+              <option value="delivered">Delivered</option>
+              <option value="cancelled">Cancelled</option>
+              <option value="rejected">Rejected</option>
+            </select>
+          </label>
+          <label>Search Order ID<input id="historyOrderId" type="text"></label>
+        </div>
+        <div class="btn-row">
+          <button class="btn" id="historyLoadBtn">Load History</button>
+        </div>
+        <table>
+          <thead><tr><th>Order ID</th><th>Customer</th><th>Total</th><th>Status</th><th>Date/Time</th><th>View</th></tr></thead>
+          <tbody id="historyTableBody"></tbody>
+        </table>
+      </section>
+
+      <section class="panel" id="analyticsPanel">
+        <h2>Sales Analytics</h2>
+        <p class="muted">Daily / Weekly / Monthly tabs with trend, top products and order trend.</p>
+        <div class="grid g3">
+          <label>Tab selection
+            <select id="analyticsTab">
+              <option value="daily">Daily</option>
+              <option value="weekly">Weekly</option>
+              <option value="monthly">Monthly</option>
+            </select>
+          </label>
+          <label>Date control<input id="analyticsDate" type="date"></label>
+          <label>&nbsp;
+            <button class="btn" id="loadAnalyticsBtn" style="width:100%;">Load Analytics</button>
+          </label>
+        </div>
+        <div class="grid g2" style="margin-top:10px;">
+          <div class="card">
+            <h3>Sales Trend</h3>
+            <table>
+              <thead><tr><th>Period</th><th>Sales</th><th>Orders</th></tr></thead>
+              <tbody id="analyticsSalesTrendBody"></tbody>
+            </table>
+          </div>
+          <div class="card">
+            <h3>Top Products</h3>
+            <table>
+              <thead><tr><th>Product</th><th>Units</th></tr></thead>
+              <tbody id="analyticsTopProductsBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="profilePanel">
+        <h2>Vendor Profile & Settings</h2>
+        <p class="muted">Edit profile, update logo, view document status and re-upload rejected documents.</p>
+        <div class="grid g2">
+          <label>Shop Name<input id="profileShopName" type="text"></label>
+          <label>Phone<input id="profilePhone" type="text"></label>
+          <label>Address<input id="profileAddress" type="text"></label>
+          <label>Location<input id="profileLocation" type="text"></label>
+          <label>Logo Update<input id="profileLogo" type="file" accept=".jpg,.jpeg,.png,.pdf"></label>
+        </div>
+        <div class="btn-row">
+          <button class="btn primary" id="saveProfileBtn">Save Profile</button>
+        </div>
+        <div class="feedback" id="profileFeedback"></div>
+
+        <div class="card" style="margin-top:12px;">
+          <h3>Document Section</h3>
+          <div class="grid g2">
+            <div>
+              <div>National ID</div>
+              <div class="doc-preview" id="docNationalPath">-</div>
+              <label>Re-upload (if rejected)
+                <input id="docNationalFile" type="file" accept=".pdf,.jpg,.jpeg,.png">
+              </label>
+              <div class="btn-row"><button class="btn" id="reuploadNationalBtn">Re-upload National ID</button></div>
+            </div>
+            <div>
+              <div>Shop Registration Document</div>
+              <div class="doc-preview" id="docShopPath">-</div>
+              <label>Re-upload (if rejected)
+                <input id="docShopFile" type="file" accept=".pdf,.jpg,.jpeg,.png">
+              </label>
+              <div class="btn-row"><button class="btn" id="reuploadShopBtn">Re-upload Shop Registration</button></div>
+            </div>
+          </div>
+          <div style="margin-top:10px;">
+            Document Status: <span class="pill warn" id="profileDocStatus">Pending</span>
+            <div class="muted" id="profileAdminNote" style="margin-top:6px;"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal" id="catalogModal">
+    <div class="modal-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;">
+        <h2 style="margin:0;">Admin Catalog (Popup)</h2>
+        <button class="btn" id="closeCatalogModalBtn">Close</button>
+      </div>
+      <p class="muted">Select one or more products, add vendor-specific details, choose master image or upload new.</p>
+      <table>
+        <thead><tr><th>Select</th><th>Product ID</th><th>Name</th><th>Category</th><th>Base Price</th><th>Image</th></tr></thead>
+        <tbody id="catalogTableBody"></tbody>
+      </table>
+      <div class="card" style="margin-top:10px;">
+        <h3>Vendor-Specific Details (Applied to selected rows)</h3>
+        <div class="grid g3">
+          <label>Vendor Price *<input id="catalogVendorPrice" type="number" min="0" step="0.01"></label>
+          <label>Stock *<input id="catalogStock" type="number" min="0" step="1"></label>
+          <label>Discount<input id="catalogDiscount" type="number" min="0" step="0.01"></label>
+          <label>Availability *
+            <select id="catalogAvailability"><option>In Stock</option><option>Out of Stock</option></select>
+          </label>
+          <label>Image Mode *
+            <select id="catalogImageMode"><option value="master">Use Master Image</option><option value="upload">Upload New Image</option></select>
+          </label>
+          <label id="catalogMasterImageWrap">Master Image
+            <select id="catalogMasterImage"></select>
+          </label>
+          <label id="catalogUploadImageWrap" style="display:none;">Upload Image
+            <input id="catalogUploadImage" type="file" accept=".jpg,.jpeg,.png,.pdf">
+          </label>
+        </div>
+        <div class="btn-row">
+          <button class="btn primary" id="catalogAddSelectedBtn">Add Selected to Store</button>
+        </div>
+        <div class="feedback" id="catalogFeedback"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const VENDOR_SESSION_ID_KEY = 'ajeebVendorId';
+    const VENDOR_SESSION_SHOP_KEY = 'ajeebVendorShopName';
+    const VENDOR_PERSIST_ID_KEY = 'ajeebVendorId_persist';
+    const VENDOR_PERSIST_SHOP_KEY = 'ajeebVendorShopName_persist';
+
+    const state = {
+      vendorId: '',
+      vendorShopName: '',
+      selectedOrderId: '',
+      masterProducts: [],
+      masterImages: [],
+      currentProducts: [],
+      orders: []
+    };
+
+    function qs(id) { return document.getElementById(id); }
+
+    function showFeedback(id, message, isError) {
+      const el = qs(id);
+      el.textContent = message;
+      el.classList.toggle('error', Boolean(isError));
+      el.style.display = 'block';
+    }
+
+    function hideFeedback(id) {
+      const el = qs(id);
+      el.style.display = 'none';
+      el.textContent = '';
+      el.classList.remove('error');
+    }
+
+    function currency(value) {
+      return 'SAR ' + Number(value || 0).toFixed(2);
+    }
+
+    function fmtDateTime(iso) {
+      const d = new Date(iso);
+      if (Number.isNaN(d.getTime())) return '-';
+      return d.toLocaleString();
+    }
+
+    async function api(path, options) {
+      const response = await fetch(path, options || {});
+      const data = await response.json().catch(function () { return {}; });
+      if (!response.ok) {
+        throw new Error(data.error || 'Request failed');
+      }
+      return data;
+    }
+
+    async function fileToBase64(file) {
+      return new Promise(function (resolve, reject) {
+        const r = new FileReader();
+        r.onload = function () {
+          const full = String(r.result || '');
+          resolve(full.includes(',') ? full.split(',')[1] : '');
+        };
+        r.onerror = function () { reject(new Error('Unable to read file')); };
+        r.readAsDataURL(file);
+      });
+    }
+
+    function statusPillClass(status) {
+      const s = String(status || '').toLowerCase();
+      if (s.includes('deliver')) return 'ok';
+      if (s.includes('reject') || s.includes('cancel')) return 'bad';
+      return 'warn';
+    }
+
+    function setActivePanel(panelId) {
+      document.querySelectorAll('.panel').forEach(panel => panel.classList.toggle('active', panel.id === panelId));
+      document.querySelectorAll('.menu-btn[data-panel]').forEach(btn => btn.classList.toggle('active', btn.dataset.panel === panelId));
+    }
+
+    async function loadMasterCatalog() {
+      const data = await api('/api/vendor/master-products');
+      state.masterProducts = data.products || [];
+      state.masterImages = data.images || [];
+
+      const masterImageOptions = state.masterImages.length
+        ? state.masterImages.map(path => '<option value="' + path + '">' + path + '</option>').join('')
+        : '<option value="">No master images found in data/master/product_images/</option>';
+
+      qs('pMasterImage').innerHTML = masterImageOptions;
+      qs('catalogMasterImage').innerHTML = masterImageOptions;
+
+      const rows = state.masterProducts.map(product => {
+        return '<tr>' +
+          '<td><input type="checkbox" class="catalog-select" value="' + product.productId + '"></td>' +
+          '<td>' + product.productId + '</td>' +
+          '<td>' + product.name + '</td>' +
+          '<td>' + (product.category || '-') + '</td>' +
+          '<td>' + currency(product.basePrice || 0) + '</td>' +
+          '<td>' + (product.imagePath || '-') + '</td>' +
+          '</tr>';
+      }).join('');
+      qs('catalogTableBody').innerHTML = rows || '<tr><td colspan="6">No master catalog products found.</td></tr>';
+    }
+
+    async function loadDashboard() {
+      const range = qs('dashboardRange').value;
+      const data = await api('/api/vendor/dashboard-data?vendorId=' + encodeURIComponent(state.vendorId) + '&range=' + encodeURIComponent(range));
+
+      const kpis = [
+        ['Today\'s Orders', data.summary.todaysOrders],
+        ['Today\'s Sales', currency(data.summary.todaysSales)],
+        ['Pending Orders', data.summary.pendingOrders],
+        ['Delivered Orders', data.summary.deliveredOrders]
+      ];
+
+      qs('dashboardKpis').innerHTML = kpis.map(item => {
+        return '<div class="card kpi"><div class="muted" style="margin:0;">' + item[0] + '</div><strong>' + item[1] + '</strong></div>';
+      }).join('');
+
+      const rows = (data.recentOrders || []).map(order => {
+        return '<tr>' +
+          '<td>' + order.orderId + '</td>' +
+          '<td>' + order.customerName + '</td>' +
+          '<td>' + currency(order.total) + '</td>' +
+          '<td><span class="pill ' + statusPillClass(order.status) + '">' + order.status + '</span></td>' +
+          '<td>' + fmtDateTime(order.dateTime) + '</td>' +
+          '</tr>';
+      }).join('');
+      qs('dashboardRecentOrders').innerHTML = rows || '<tr><td colspan="5">No recent orders found.</td></tr>';
+
+      qs('dashboardNotice').textContent = data.notice.message || 'Documents: Pending Verification';
+    }
+
+    function currentProductFiltersToQuery() {
+      const q = qs('productsSearch').value.trim();
+      const stock = qs('productsStockFilter').value;
+      const discounted = qs('productsDiscountFilter').value;
+      const category = qs('productsCategoryFilter').value.trim();
+      const params = new URLSearchParams({ vendorId: state.vendorId });
+      if (q) params.set('q', q);
+      if (stock) params.set('stock', stock);
+      if (discounted) params.set('discounted', discounted);
+      if (category) params.set('category', category);
+      return params.toString();
+    }
+
+    async function loadProducts() {
+      const data = await api('/api/vendor/products?' + currentProductFiltersToQuery());
+      state.currentProducts = data.products || [];
+      const rows = state.currentProducts.map(item => {
+        return '<tr>' +
+          '<td>' + item.productId + '</td>' +
+          '<td>' + (item.imagePath || '-') + '</td>' +
+          '<td>' + item.name + '</td>' +
+          '<td>' + currency(item.price) + '</td>' +
+          '<td>' + item.stock + '</td>' +
+          '<td>' + (item.discount || 0) + '%</td>' +
+          '<td><span class="pill ' + (String(item.availability).toLowerCase() === 'in stock' ? 'ok' : 'bad') + '">' + item.availability + '</span></td>' +
+          '<td><div class="row-actions">' +
+          '<button class="btn" onclick="editProduct(\'' + item.productId + '\')">Edit</button>' +
+          '<button class="btn danger" onclick="deleteProduct(\'' + item.productId + '\')">Delete</button>' +
+          '<button class="btn" onclick="toggleAvailability(\'' + item.productId + '\')">Toggle</button>' +
+          '</div></td>' +
+          '</tr>';
+      }).join('');
+      qs('productsTableBody').innerHTML = rows || '<tr><td colspan="8">No products found.</td></tr>';
+    }
+
+    async function addProduct() {
+      hideFeedback('productFormFeedback');
+      const productId = qs('pProductId').value.trim();
+      const name = qs('pName').value.trim();
+      const description = qs('pDescription').value.trim();
+      const category = qs('pCategory').value.trim() || 'General';
+      const price = Number(qs('pPrice').value || 0);
+      const discount = Number(qs('pDiscount').value || 0);
+      const stock = Number(qs('pStock').value || 0);
+      const availability = qs('pAvailability').value;
+      const imageMode = qs('pImageMode').value;
+      const selectedMasterImage = qs('pMasterImage').value;
+      const uploadFile = qs('pUploadImage').files[0];
+
+      if (!productId || !name || !description || price <= 0 || stock < 0) {
+        showFeedback('productFormFeedback', 'Please fill all mandatory fields correctly.', true);
+        return;
+      }
+
+      const payload = {
+        vendorId: state.vendorId,
+        productId,
+        name,
+        description,
+        category,
+        price,
+        discount,
+        stock,
+        availability,
+        imageMode,
+        selectedMasterImage,
+        source: 'custom'
+      };
+
+      if (imageMode === 'upload') {
+        if (!uploadFile) {
+          showFeedback('productFormFeedback', 'Please upload a product image.', true);
+          return;
+        }
+        payload.uploadImageBase64 = await fileToBase64(uploadFile);
+        payload.uploadImageName = uploadFile.name;
+      }
+
+      try {
+        const data = await api('/api/vendor/products', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        showFeedback('productFormFeedback', data.message || 'Product added successfully.', false);
+        await loadProducts();
+      } catch (err) {
+        showFeedback('productFormFeedback', err.message, true);
+      }
+    }
+
+    window.editProduct = function (productId) {
+      const product = state.currentProducts.find(item => item.productId === productId);
+      if (!product) return;
+      qs('pProductId').value = product.productId;
+      qs('pName').value = product.name;
+      qs('pDescription').value = product.description;
+      qs('pCategory').value = product.category || '';
+      qs('pPrice').value = product.price;
+      qs('pDiscount').value = product.discount || 0;
+      qs('pStock').value = product.stock;
+      qs('pAvailability').value = product.availability || 'In Stock';
+      setActivePanel('productsPanel');
+      showFeedback('productFormFeedback', 'Loaded product in form. Click "Save as Edit" to update.', false);
+
+      const saveBtn = qs('addProductBtn');
+      saveBtn.textContent = 'Save as Edit';
+      saveBtn.onclick = async function () {
+        hideFeedback('productFormFeedback');
+        try {
+          const payload = {
+            vendorId: state.vendorId,
+            productId,
+            name: qs('pName').value.trim(),
+            description: qs('pDescription').value.trim(),
+            category: qs('pCategory').value.trim() || 'General',
+            price: Number(qs('pPrice').value || 0),
+            discount: Number(qs('pDiscount').value || 0),
+            stock: Number(qs('pStock').value || 0),
+            availability: qs('pAvailability').value
+          };
+
+          const imageMode = qs('pImageMode').value;
+          payload.imageMode = imageMode;
+          if (imageMode === 'master') {
+            payload.selectedMasterImage = qs('pMasterImage').value;
+          } else {
+            const file = qs('pUploadImage').files[0];
+            if (file) {
+              payload.uploadImageBase64 = await fileToBase64(file);
+              payload.uploadImageName = file.name;
+            }
+          }
+
+          const data = await api('/api/vendor/products', {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+          showFeedback('productFormFeedback', data.message || 'Product updated successfully.', false);
+          saveBtn.textContent = 'Add Product';
+          saveBtn.onclick = addProduct;
+          await loadProducts();
+          await loadDashboard();
+        } catch (err) {
+          showFeedback('productFormFeedback', err.message, true);
+        }
+      };
+    };
+
+    window.deleteProduct = async function (productId) {
+      if (!confirm('Delete product ' + productId + '?')) return;
+      try {
+        await api('/api/vendor/products?vendorId=' + encodeURIComponent(state.vendorId) + '&productId=' + encodeURIComponent(productId), {
+          method: 'DELETE'
+        });
+        await loadProducts();
+        await loadDashboard();
+      } catch (err) {
+        alert(err.message);
+      }
+    };
+
+    window.toggleAvailability = async function (productId) {
+      try {
+        await api('/api/vendor/products/toggle', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ vendorId: state.vendorId, productId: productId })
+        });
+        await loadProducts();
+      } catch (err) {
+        alert(err.message);
+      }
+    };
+
+    async function loadOrders(mode) {
+      const m = mode || 'new';
+      const data = await api('/api/vendor/orders?vendorId=' + encodeURIComponent(state.vendorId) + '&mode=' + encodeURIComponent(m));
+      state.orders = data.orders || [];
+      const rows = state.orders.map(order => {
+        return '<tr>' +
+          '<td>' + order.orderId + '</td>' +
+          '<td>' + order.customerName + '</td>' +
+          '<td>' + currency(order.total) + '</td>' +
+          '<td>' + order.date + '</td>' +
+          '<td>' + order.time + '</td>' +
+          '<td><span class="pill ' + statusPillClass(order.statusLabel) + '">' + order.statusLabel + '</span></td>' +
+          '<td><button class="btn" onclick="viewOrder(\'' + order.orderId + '\')">View</button></td>' +
+          '</tr>';
+      }).join('');
+      qs('ordersTableBody').innerHTML = rows || '<tr><td colspan="7">No orders found.</td></tr>';
+    }
+
+    window.viewOrder = function (orderId) {
+      const order = state.orders.find(item => item.orderId === orderId);
+      if (!order) return;
+      state.selectedOrderId = orderId;
+      const itemsHtml = (order.items || []).map(item => '<li>' + item.productName + ' x ' + item.qty + ' = ' + currency(item.qty * item.price) + '</li>').join('');
+      qs('orderDetailsContent').innerHTML =
+        '<div><strong>Order ID:</strong> ' + order.orderId + '</div>' +
+        '<div><strong>Customer:</strong> ' + order.customerName + ' (' + order.customerPhone + ')</div>' +
+        '<div><strong>Address:</strong> ' + order.customerAddress + '</div>' +
+        '<div><strong>COD:</strong> ' + order.cod + '</div>' +
+        '<div><strong>Date/Time:</strong> ' + fmtDateTime(order.dateTime) + '</div>' +
+        '<div><strong>Total:</strong> ' + currency(order.total) + '</div>' +
+        '<div><strong>Items:</strong><ul>' + itemsHtml + '</ul></div>';
+    };
+
+    async function updateOrderStatus() {
+      hideFeedback('orderStatusFeedback');
+      if (!state.selectedOrderId) {
+        showFeedback('orderStatusFeedback', 'Select an order first.', true);
+        return;
+      }
+      const selected = qs('orderStatusSelect').value;
+      const statusMap = {
+        'Accept': 'accepted',
+        'Reject': 'rejected',
+        'Preparing': 'preparing',
+        'Out for Delivery': 'out_for_delivery',
+        'Delivered': 'delivered',
+        'Cancelled': 'cancelled'
+      };
+      try {
+        const data = await api('/api/vendor/order-status', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            vendorId: state.vendorId,
+            orderId: state.selectedOrderId,
+            status: statusMap[selected] || 'pending',
+            note: qs('orderVendorNote').value.trim()
+          })
+        });
+        showFeedback('orderStatusFeedback', data.message || 'Order updated.', false);
+        await loadOrders('new');
+        await loadHistory();
+        await loadDashboard();
+      } catch (err) {
+        showFeedback('orderStatusFeedback', err.message, true);
+      }
+    }
+
+    async function loadDailyReport(saveFlag) {
+      hideFeedback('dailyReportFeedback');
+      const date = qs('dailyReportDate').value;
+      if (!date) {
+        showFeedback('dailyReportFeedback', 'Please select a date.', true);
+        return;
+      }
+      const data = await api('/api/vendor/report/daily?vendorId=' + encodeURIComponent(state.vendorId) + '&date=' + encodeURIComponent(date) + (saveFlag ? '&save=1' : ''));
+      const kpis = [
+        ['Total Sales', currency(data.totalSales)],
+        ['Total Orders', data.totalOrders],
+        ['Date', data.date]
+      ];
+      qs('dailyReportKpi').innerHTML = kpis.map(item => '<div class="card kpi"><div class="muted" style="margin:0;">' + item[0] + '</div><strong>' + item[1] + '</strong></div>').join('');
+      qs('dailyReportProductsBody').innerHTML = (data.productWise || []).map(item => '<tr><td>' + item.productName + '</td><td>' + item.qty + '</td><td>' + currency(item.sales) + '</td></tr>').join('') || '<tr><td colspan="3">No product data for selected date.</td></tr>';
+      if (saveFlag) showFeedback('dailyReportFeedback', 'Report saved to data/vendors/<vendorId>/reports/daily_<yyyymmdd>.xml', false);
+    }
+
+    async function loadSummary() {
+      const from = qs('summaryFrom').value;
+      const to = qs('summaryTo').value;
+      const data = await api('/api/vendor/report/summary?vendorId=' + encodeURIComponent(state.vendorId) + '&from=' + encodeURIComponent(from) + '&to=' + encodeURIComponent(to));
+      const kpis = [
+        ['Total Revenue', currency(data.totalRevenue)],
+        ['Total Orders', data.totalOrders],
+        ['Best Selling Product', data.bestSellingProduct],
+        ['Total Units Sold', data.totalUnitsSold]
+      ];
+      qs('summaryKpis').innerHTML = kpis.map(item => '<div class="card kpi"><div class="muted" style="margin:0;">' + item[0] + '</div><strong>' + item[1] + '</strong></div>').join('');
+    }
+
+    async function loadHistory() {
+      const params = new URLSearchParams({ vendorId: state.vendorId, mode: 'all' });
+      const from = qs('historyFrom').value;
+      const to = qs('historyTo').value;
+      const status = qs('historyStatus').value;
+      const orderId = qs('historyOrderId').value.trim();
+      if (from) params.set('from', from);
+      if (to) params.set('to', to);
+      if (status) params.set('status', status);
+      if (orderId) params.set('orderId', orderId);
+
+      const data = await api('/api/vendor/orders?' + params.toString());
+      qs('historyTableBody').innerHTML = (data.orders || []).map(order => {
+        return '<tr>' +
+          '<td>' + order.orderId + '</td>' +
+          '<td>' + order.customerName + '</td>' +
+          '<td>' + currency(order.total) + '</td>' +
+          '<td><span class="pill ' + statusPillClass(order.statusLabel) + '">' + order.statusLabel + '</span></td>' +
+          '<td>' + fmtDateTime(order.dateTime) + '</td>' +
+          '<td><button class="btn" onclick="viewOrder(\'' + order.orderId + '\')">View</button></td>' +
+          '</tr>';
+      }).join('') || '<tr><td colspan="6">No order history found.</td></tr>';
+    }
+
+    async function loadAnalytics() {
+      const tab = qs('analyticsTab').value;
+      const date = qs('analyticsDate').value;
+      const data = await api('/api/vendor/analytics?vendorId=' + encodeURIComponent(state.vendorId) + '&tab=' + encodeURIComponent(tab) + '&date=' + encodeURIComponent(date));
+
+      qs('analyticsSalesTrendBody').innerHTML = (data.salesTrend || []).map(item => '<tr><td>' + item.period + '</td><td>' + currency(item.sales) + '</td><td>' + item.orders + '</td></tr>').join('') || '<tr><td colspan="3">No trend data.</td></tr>';
+      qs('analyticsTopProductsBody').innerHTML = (data.topProducts || []).map(item => '<tr><td>' + item.name + '</td><td>' + item.units + '</td></tr>').join('') || '<tr><td colspan="2">No top products data.</td></tr>';
+    }
+
+    async function loadProfile() {
+      const data = await api('/api/vendor/profile?vendorId=' + encodeURIComponent(state.vendorId));
+      const p = data.profile || {};
+      qs('profileShopName').value = p.shopName || '';
+      qs('profilePhone').value = p.phone || '';
+      qs('profileAddress').value = p.address || '';
+      qs('profileLocation').value = p.location || '';
+      qs('docNationalPath').textContent = p.documents?.nationalIdPath || '-';
+      qs('docShopPath').textContent = p.documents?.shopRegistrationPath || '-';
+
+      const status = (p.documents?.verificationStatus || 'pending').toLowerCase();
+      const statusEl = qs('profileDocStatus');
+      statusEl.textContent = status.charAt(0).toUpperCase() + status.slice(1);
+      statusEl.className = 'pill ' + (status === 'verified' ? 'ok' : status === 'rejected' ? 'bad' : 'warn');
+
+      qs('profileAdminNote').textContent = p.documents?.adminNote
+        ? 'Admin note: ' + p.documents.adminNote
+        : (status === 'rejected' ? 'Document unclear, please upload a clearer copy.' : '');
+    }
+
+    async function saveProfile() {
+      hideFeedback('profileFeedback');
+      const logoFile = qs('profileLogo').files[0];
+      const payload = {
+        vendorId: state.vendorId,
+        shopName: qs('profileShopName').value.trim(),
+        phone: qs('profilePhone').value.trim(),
+        address: qs('profileAddress').value.trim(),
+        location: qs('profileLocation').value.trim()
+      };
+
+      if (logoFile) {
+        payload.logoBase64 = await fileToBase64(logoFile);
+        payload.logoFileName = logoFile.name;
+      }
+
+      try {
+        const data = await api('/api/vendor/profile/update', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        showFeedback('profileFeedback', data.message || 'Profile updated.', false);
+        await loadProfile();
+      } catch (err) {
+        showFeedback('profileFeedback', err.message, true);
+      }
+    }
+
+    async function reuploadDocument(documentType, fileInputId) {
+      hideFeedback('profileFeedback');
+      const file = qs(fileInputId).files[0];
+      if (!file) {
+        showFeedback('profileFeedback', 'Select a file to re-upload.', true);
+        return;
+      }
+      try {
+        const data = await api('/api/vendor/profile/reupload', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            vendorId: state.vendorId,
+            documentType: documentType,
+            fileName: file.name,
+            fileBase64: await fileToBase64(file)
+          })
+        });
+        showFeedback('profileFeedback', data.message || 'Document re-uploaded.', false);
+        await loadProfile();
+        await loadDashboard();
+      } catch (err) {
+        showFeedback('profileFeedback', err.message, true);
+      }
+    }
+
+    async function addSelectedCatalogProducts() {
+      hideFeedback('catalogFeedback');
+      const selectedIds = Array.from(document.querySelectorAll('.catalog-select:checked')).map(el => el.value);
+      if (!selectedIds.length) {
+        showFeedback('catalogFeedback', 'Select at least one product.', true);
+        return;
+      }
+
+      const vendorPrice = Number(qs('catalogVendorPrice').value || 0);
+      const stock = Number(qs('catalogStock').value || 0);
+      const discount = Number(qs('catalogDiscount').value || 0);
+      const availability = qs('catalogAvailability').value;
+      const imageMode = qs('catalogImageMode').value;
+      const selectedMasterImage = qs('catalogMasterImage').value;
+      const uploadFile = qs('catalogUploadImage').files[0];
+
+      if (vendorPrice <= 0 || stock < 0) {
+        showFeedback('catalogFeedback', 'Vendor price and stock are mandatory.', true);
+        return;
+      }
+
+      let uploadImageBase64 = '';
+      let uploadImageName = '';
+      if (imageMode === 'upload') {
+        if (!uploadFile) {
+          showFeedback('catalogFeedback', 'Please upload an image for upload mode.', true);
+          return;
+        }
+        uploadImageBase64 = await fileToBase64(uploadFile);
+        uploadImageName = uploadFile.name;
+      }
+
+      const selections = selectedIds.map(productId => ({
+        productId,
+        vendorProductId: productId,
+        vendorPrice,
+        stock,
+        discount,
+        availability,
+        imageMode,
+        selectedMasterImage,
+        uploadImageBase64,
+        uploadImageName
+      }));
+
+      try {
+        const data = await api('/api/vendor/select-master-products', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ vendorId: state.vendorId, selections: selections })
+        });
+        showFeedback('catalogFeedback', data.message || 'Products added to your store.', false);
+        await loadProducts();
+        await loadDashboard();
+      } catch (err) {
+        showFeedback('catalogFeedback', err.message, true);
+      }
+    }
+
+    async function logout() {
+      await api('/api/vendor/logout', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ vendorId: state.vendorId })
+      }).catch(function () {});
+      sessionStorage.removeItem(VENDOR_SESSION_ID_KEY);
+      sessionStorage.removeItem(VENDOR_SESSION_SHOP_KEY);
+      localStorage.removeItem(VENDOR_PERSIST_ID_KEY);
+      localStorage.removeItem(VENDOR_PERSIST_SHOP_KEY);
+      window.location.href = 'vendor-auth.html';
+    }
+
+    function forceVendorReLogin() {
+      sessionStorage.removeItem(VENDOR_SESSION_ID_KEY);
+      sessionStorage.removeItem(VENDOR_SESSION_SHOP_KEY);
+      localStorage.removeItem(VENDOR_PERSIST_ID_KEY);
+      localStorage.removeItem(VENDOR_PERSIST_SHOP_KEY);
+      window.location.replace('vendor-auth.html');
+    }
+
+    function isBackForwardNavigation(event) {
+      const navEntries = performance.getEntriesByType && performance.getEntriesByType('navigation');
+      const navType = navEntries && navEntries[0] ? navEntries[0].type : '';
+      return Boolean((event && event.persisted) || navType === 'back_forward');
+    }
+
+    async function init() {
+      const params = new URLSearchParams(window.location.search);
+      const persistedVendorId = localStorage.getItem(VENDOR_PERSIST_ID_KEY) || '';
+      const persistedShopName = localStorage.getItem(VENDOR_PERSIST_SHOP_KEY) || '';
+      state.vendorId =
+        params.get('vendorId') ||
+        sessionStorage.getItem(VENDOR_SESSION_ID_KEY) ||
+        persistedVendorId ||
+        '';
+      state.vendorShopName =
+        sessionStorage.getItem(VENDOR_SESSION_SHOP_KEY) ||
+        persistedShopName ||
+        '';
+
+      if (!state.vendorId) {
+        window.location.href = 'vendor-auth.html';
+        return;
+      }
+
+      qs('vendorMeta').textContent = 'Vendor ID: ' + state.vendorId + (state.vendorShopName ? ' | ' + state.vendorShopName : '');
+
+      const today = new Date().toISOString().slice(0, 10);
+      qs('dailyReportDate').value = today;
+      qs('analyticsDate').value = today;
+      qs('summaryFrom').value = today.slice(0, 8) + '01';
+      qs('summaryTo').value = today;
+      qs('historyFrom').value = today.slice(0, 8) + '01';
+      qs('historyTo').value = today;
+
+      await loadMasterCatalog();
+      await Promise.all([
+        loadDashboard(),
+        loadProducts(),
+        loadOrders('new'),
+        loadHistory(),
+        loadDailyReport(false),
+        loadSummary(),
+        loadAnalytics(),
+        loadProfile()
+      ]);
+    }
+
+    document.querySelectorAll('.menu-btn[data-panel]').forEach(btn => {
+      btn.addEventListener('click', function () {
+        setActivePanel(btn.dataset.panel);
+      });
+    });
+
+    qs('dashboardRange').addEventListener('change', loadDashboard);
+    qs('dashboardAddProductBtn').addEventListener('click', function () { setActivePanel('productsPanel'); });
+    qs('dashboardCatalogBtn').addEventListener('click', function () { qs('catalogModal').classList.add('open'); });
+    qs('dashboardViewOrdersBtn').addEventListener('click', function () { setActivePanel('ordersPanel'); });
+
+    qs('pImageMode').addEventListener('change', function () {
+      const upload = qs('pImageMode').value === 'upload';
+      qs('pUploadImageWrap').style.display = upload ? 'block' : 'none';
+      qs('pMasterImageWrap').style.display = upload ? 'none' : 'block';
+    });
+
+    qs('catalogImageMode').addEventListener('change', function () {
+      const upload = qs('catalogImageMode').value === 'upload';
+      qs('catalogUploadImageWrap').style.display = upload ? 'block' : 'none';
+      qs('catalogMasterImageWrap').style.display = upload ? 'none' : 'block';
+    });
+
+    qs('addProductBtn').onclick = addProduct;
+    qs('clearProductFormBtn').addEventListener('click', function () {
+      ['pProductId', 'pName', 'pDescription', 'pCategory', 'pPrice', 'pDiscount', 'pStock'].forEach(id => qs(id).value = '');
+      qs('pAvailability').value = 'In Stock';
+      qs('pImageMode').value = 'master';
+      qs('pImageMode').dispatchEvent(new Event('change'));
+      hideFeedback('productFormFeedback');
+      qs('addProductBtn').textContent = 'Add Product';
+      qs('addProductBtn').onclick = addProduct;
+    });
+
+    qs('productsApplyFilterBtn').addEventListener('click', loadProducts);
+    qs('productsResetFilterBtn').addEventListener('click', async function () {
+      ['productsSearch', 'productsCategoryFilter'].forEach(id => qs(id).value = '');
+      qs('productsStockFilter').value = '';
+      qs('productsDiscountFilter').value = '';
+      await loadProducts();
+    });
+
+    qs('reloadOrdersBtn').addEventListener('click', function () { loadOrders('new'); });
+    qs('updateOrderStatusBtn').addEventListener('click', updateOrderStatus);
+
+    qs('dailyReportLoadBtn').addEventListener('click', function () { loadDailyReport(false); });
+    qs('dailyReportSaveBtn').addEventListener('click', function () { loadDailyReport(true); });
+
+    qs('loadSummaryBtn').addEventListener('click', loadSummary);
+    qs('historyLoadBtn').addEventListener('click', loadHistory);
+    qs('loadAnalyticsBtn').addEventListener('click', loadAnalytics);
+
+    qs('saveProfileBtn').addEventListener('click', saveProfile);
+    qs('reuploadNationalBtn').addEventListener('click', function () { reuploadDocument('nationalId', 'docNationalFile'); });
+    qs('reuploadShopBtn').addEventListener('click', function () { reuploadDocument('shopRegistration', 'docShopFile'); });
+
+    qs('openCatalogModalBtn').addEventListener('click', function () { qs('catalogModal').classList.add('open'); });
+    qs('closeCatalogModalBtn').addEventListener('click', function () { qs('catalogModal').classList.remove('open'); });
+    qs('catalogAddSelectedBtn').addEventListener('click', addSelectedCatalogProducts);
+
+    qs('logoutBtn').addEventListener('click', logout);
+
+    window.addEventListener('pageshow', function (event) {
+      if (isBackForwardNavigation(event)) {
+        forceVendorReLogin();
+        return;
+      }
+      const hasSession = Boolean(
+        sessionStorage.getItem(VENDOR_SESSION_ID_KEY) ||
+        localStorage.getItem(VENDOR_PERSIST_ID_KEY)
+      );
+      if (!hasSession) {
+        forceVendorReLogin();
+      }
+    });
+
+    init().catch(function (err) {
+      alert(err.message || 'Unable to initialize vendor dashboard.');
+    });
+  </script>
+</body>
+</html>

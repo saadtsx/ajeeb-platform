@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<products>
+  <product>
+    <productId>MP1003</productId>
+    <name>Brown Bread</name>
+    <description>Whole wheat sliced bread</description>
+    <price>1</price>
+    <discount>1</discount>
+    <stock>20</stock>
+    <availability>In Stock</availability>
+    <imagePath>data/master/product_images/brown_bread.png</imagePath>
+    <category>Bakery</category>
+    <source>master_catalog</source>
+    <createdAt>2026-02-13T18:28:50.042Z</createdAt>
+    <updatedAt>2026-02-16T11:06:27.035Z</updatedAt>
+  </product>
+</products>

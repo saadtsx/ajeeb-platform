@@ -1,0 +1,1521 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ajeeb Admin Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f4f0fa;
+      --panel: #ffffff;
+      --panel-soft: #f7f3fd;
+      --line: #e1d9f2;
+      --ink: #1f1d2d;
+      --muted: #6f6a83;
+      --purple: #5b0fb0;
+      --purple-2: #6f20c8;
+      --danger: #c02f40;
+      --ok: #1f9f63;
+      --warn: #ba8d17;
+      --shadow: 0 20px 40px rgba(36, 15, 72, 0.1);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Poppins, sans-serif;
+      color: var(--ink);
+      background: radial-gradient(circle at top right, #e6d8ff 0%, #f4f0fa 42%, #f4f0fa 100%);
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 270px 1fr;
+      min-height: 100vh;
+    }
+
+    .sidebar {
+      background: linear-gradient(180deg, #2d0a56 0%, #4a1092 100%);
+      color: #efe7ff;
+      padding: 20px 14px;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow: auto;
+    }
+
+    .brand {
+      font-size: 42px;
+      font-weight: 800;
+      margin: 0;
+      color: #fff;
+      letter-spacing: -0.7px;
+    }
+
+    .brand-sub {
+      margin: 2px 0 18px;
+      color: #cab3f2;
+      font-size: 12px;
+    }
+
+    .menu-group {
+      margin-bottom: 12px;
+      border: 1px solid rgba(255,255,255,0.16);
+      background: rgba(255,255,255,0.05);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .menu-main,
+    .menu-sub {
+      width: 100%;
+      border: 0;
+      background: transparent;
+      color: inherit;
+      font: inherit;
+      text-align: left;
+      cursor: pointer;
+      transition: background 0.18s ease;
+    }
+
+    .menu-main {
+      padding: 10px 12px;
+      font-weight: 700;
+      font-size: 13px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .menu-sub-wrap {
+      display: grid;
+      gap: 4px;
+      padding: 0 7px 8px;
+    }
+
+    .menu-sub {
+      font-size: 12px;
+      color: #e8d9ff;
+      padding: 8px 10px;
+      border-radius: 8px;
+    }
+
+    .menu-main:hover,
+    .menu-sub:hover,
+    .menu-main.active,
+    .menu-sub.active {
+      background: rgba(255,255,255,0.15);
+    }
+
+    .main {
+      padding: 16px;
+      display: grid;
+      gap: 14px;
+    }
+
+    .topbar {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 10px;
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: 1.2fr repeat(4, minmax(120px, 1fr)) auto auto;
+      gap: 8px;
+      align-items: center;
+    }
+
+    input,
+    select,
+    button,
+    textarea {
+      font: inherit;
+    }
+
+    .field,
+    .btn,
+    .pill {
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      min-height: 38px;
+      padding: 8px 10px;
+      background: #fff;
+      color: var(--ink);
+    }
+
+    .btn {
+      cursor: pointer;
+      font-weight: 700;
+      background: #efe6ff;
+      color: var(--purple);
+      transition: all .18s ease;
+    }
+
+    .btn:hover { background: var(--purple); color: #fff; border-color: var(--purple); }
+    .btn.primary { background: var(--purple); color: #fff; border-color: var(--purple); }
+    .btn.primary:hover { background: #42107a; border-color: #42107a; }
+    .btn.bad { background: #ffecee; color: var(--danger); border-color: #efcad0; }
+    .btn.good { background: #ecfdf3; color: var(--ok); border-color: #b9e7ce; }
+
+    .user-chip {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--muted);
+      font-size: 12px;
+      padding: 6px 8px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: #fff;
+    }
+
+    .avatar {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: linear-gradient(140deg, #7f2fff, #3f0d7f);
+    }
+
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      box-shadow: var(--shadow);
+      padding: 14px;
+    }
+
+    .page-title {
+      margin: 0 0 4px;
+      font-size: 24px;
+      letter-spacing: -0.3px;
+    }
+
+    .page-sub {
+      margin: 0;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .kpi-grid {
+      margin-top: 10px;
+      display: grid;
+      grid-template-columns: repeat(6, minmax(110px, 1fr));
+      gap: 10px;
+    }
+
+    .kpi {
+      background: var(--panel-soft);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 10px;
+    }
+
+    .kpi h4 { margin: 0; font-size: 11px; color: var(--muted); font-weight: 600; }
+    .kpi p { margin: 4px 0 0; font-size: 24px; color: var(--purple); font-weight: 800; }
+
+    .section {
+      display: none;
+      gap: 12px;
+    }
+
+    .section.active {
+      display: grid;
+    }
+
+    .grid-2,
+    .grid-3,
+    .grid-4 {
+      display: grid;
+      gap: 10px;
+    }
+
+    .grid-2 { grid-template-columns: repeat(2, minmax(200px, 1fr)); }
+    .grid-3 { grid-template-columns: repeat(3, minmax(180px, 1fr)); }
+    .grid-4 { grid-template-columns: repeat(4, minmax(150px, 1fr)); }
+
+    .table-wrap {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      overflow: auto;
+      background: #fff;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 740px;
+    }
+
+    th, td {
+      font-size: 12px;
+      text-align: left;
+      padding: 10px;
+      border-bottom: 1px solid #eee8f7;
+      vertical-align: top;
+    }
+
+    th {
+      background: #f8f5fd;
+      font-weight: 700;
+      color: #4a3b69;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      border-radius: 999px;
+      padding: 3px 8px;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: capitalize;
+    }
+
+    .badge.active, .badge.delivered, .badge.verified, .badge.done { background: #def8e9; color: #197548; }
+    .badge.pending, .badge.preparing { background: #fff4d8; color: #9f7100; }
+    .badge.suspended, .badge.cancelled, .badge.rejected { background: #ffe2e5; color: #ac2a38; }
+
+    .pill { font-size: 12px; color: var(--muted); background: #fff; }
+
+    .muted { color: var(--muted); font-size: 12px; }
+
+    .alerts {
+      display: grid;
+      gap: 8px;
+    }
+
+    .alert {
+      border-radius: 10px;
+      padding: 10px;
+      font-size: 12px;
+      border: 1px solid;
+    }
+
+    .alert.warn { background: #fff8e9; color: #7b5a00; border-color: #f1dfb4; }
+    .alert.bad { background: #fff0f2; color: #9f2334; border-color: #f3c4cc; }
+    .alert.ok { background: #edfbf3; color: #157548; border-color: #c0e8cf; }
+
+    .actions-inline {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .form-card {
+      background: #fbf9ff;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 10px;
+      display: grid;
+      gap: 8px;
+    }
+
+    .status {
+      font-size: 12px;
+      border-radius: 10px;
+      padding: 8px 10px;
+      border: 1px solid var(--line);
+      background: #f9f7fd;
+      color: #5a4a7e;
+      display: none;
+    }
+
+    .status.show { display: block; }
+    .status.error { background: #fff0f2; color: #9f2334; border-color: #f3c4cc; }
+    .status.success { background: #edfbf3; color: #157548; border-color: #c0e8cf; }
+
+    .hidden { display: none !important; }
+
+    @media (max-width: 1200px) {
+      .layout { grid-template-columns: 1fr; }
+      .sidebar {
+        position: static;
+        height: auto;
+        border-bottom: 1px solid rgba(255,255,255,0.2);
+      }
+      .topbar { grid-template-columns: 1fr 1fr; }
+      .kpi-grid { grid-template-columns: repeat(3, minmax(110px, 1fr)); }
+      .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <h1 class="brand">Ajeeb</h1>
+      <p class="brand-sub">Admin Control Center</p>
+
+      <div class="menu-group">
+        <button class="menu-main active" data-target="dashboard-overview">1. Dashboard (Overview)</button>
+      </div>
+
+      <div class="menu-group">
+        <button class="menu-main" data-target="vendors-pending">2. Vendor Management</button>
+        <div class="menu-sub-wrap">
+          <button class="menu-sub" data-target="vendors-pending">Pending Vendor Approvals</button>
+          <button class="menu-sub" data-target="vendors-all">All Vendors</button>
+          <button class="menu-sub" data-target="vendors-profile">Vendor Profile & Documents</button>
+          <button class="menu-sub" data-target="vendors-performance">Vendor Performance</button>
+        </div>
+      </div>
+
+      <div class="menu-group">
+        <button class="menu-main" data-target="products-master">3. Master Product Management</button>
+        <div class="menu-sub-wrap">
+          <button class="menu-sub" data-target="products-master">Products</button>
+          <button class="menu-sub" data-target="products-categories">Categories</button>
+          <button class="menu-sub" data-target="products-images">Master Images Library</button>
+        </div>
+      </div>
+
+      <div class="menu-group">
+        <button class="menu-main" data-target="orders-all">4. Order Management</button>
+        <div class="menu-sub-wrap">
+          <button class="menu-sub" data-target="orders-all">All Orders</button>
+          <button class="menu-sub" data-target="orders-details">Order Details</button>
+          <button class="menu-sub" data-target="orders-monitor">Order Status Monitoring</button>
+        </div>
+      </div>
+
+      <div class="menu-group">
+        <button class="menu-main" data-target="sales-daily">5. Sales Analytics & Reports</button>
+        <div class="menu-sub-wrap">
+          <button class="menu-sub" data-target="sales-daily">Daily Sales (All Vendors)</button>
+          <button class="menu-sub" data-target="sales-vendor">Vendor Daily Sales</button>
+          <button class="menu-sub" data-target="sales-monthly">Monthly Revenue</button>
+          <button class="menu-sub" data-target="sales-compare">Vendor Comparison</button>
+          <button class="menu-sub" data-target="sales-location">Location-Based Sales</button>
+        </div>
+      </div>
+
+      <div class="menu-group">
+        <button class="menu-main" data-target="locations-management">6. Locations Management</button>
+      </div>
+
+      <div class="menu-group">
+        <button class="menu-main" data-target="system-settings">7. System Settings</button>
+      </div>
+
+      <div class="menu-group">
+        <button class="menu-main" data-target="admin-users">8. Admin Users</button>
+      </div>
+
+      <div class="menu-group">
+        <button class="menu-main" id="logoutBtn">9. Logout</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar panel">
+        <select id="globalDateFilter" class="field">
+          <option value="today">Today</option>
+          <option value="last7">Last 7 days</option>
+          <option value="month">This month</option>
+          <option value="custom">Custom range</option>
+        </select>
+        <input id="globalFrom" class="field" type="date" disabled>
+        <input id="globalTo" class="field" type="date" disabled>
+        <select id="globalLocation" class="field"><option value="">All Locations</option></select>
+        <select id="globalVendor" class="field"><option value="">All Vendors</option></select>
+        <button id="refreshBtn" class="btn primary">Refresh</button>
+        <div class="user-chip"><div class="avatar"></div><span id="adminUserChip">Admin</span></div>
+      </header>
+
+      <div id="globalStatus" class="status"></div>
+
+      <section class="section active" id="dashboard-overview">
+        <article class="panel">
+          <h2 class="page-title">Admin Dashboard → Overview</h2>
+          <p class="page-sub">Live platform KPIs, alerts, recent orders, and top vendors.</p>
+          <div class="kpi-grid" id="overviewKpiGrid"></div>
+        </article>
+
+        <div class="grid-2">
+          <article class="panel">
+            <h3 style="margin-top:0;">Quick Alerts</h3>
+            <div class="alerts" id="overviewAlerts"></div>
+          </article>
+          <article class="panel">
+            <h3 style="margin-top:0;">Orders Trend (Daily)</h3>
+            <div class="table-wrap" id="overviewTrendWrap"></div>
+          </article>
+        </div>
+
+        <div class="grid-2">
+          <article class="panel">
+            <h3 style="margin-top:0;">Recent Orders</h3>
+            <div class="table-wrap" id="overviewRecentTable"></div>
+          </article>
+          <article class="panel">
+            <h3 style="margin-top:0;">Top Vendors</h3>
+            <div class="table-wrap" id="overviewTopTable"></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" id="vendors-pending">
+        <article class="panel">
+          <h2 class="page-title">Vendor Management → Pending Approvals</h2>
+          <div class="grid-4">
+            <input class="field" id="pendingSearch" placeholder="Search vendor by name/email/phone">
+            <select class="field" id="pendingLocationFilter"><option value="">All Locations</option></select>
+            <button class="btn" id="pendingSearchBtn">Search</button>
+            <button class="btn" id="pendingResetBtn">Reset</button>
+          </div>
+        </article>
+        <article class="panel">
+          <div class="table-wrap" id="pendingVendorsTable"></div>
+        </article>
+      </section>
+
+      <section class="section" id="vendors-all">
+        <article class="panel">
+          <h2 class="page-title">Vendor Management → All Vendors</h2>
+          <div class="grid-4">
+            <select class="field" id="allVendorStatus">
+              <option value="">All Status</option>
+              <option value="active">Active</option>
+              <option value="pending">Pending</option>
+              <option value="suspended">Suspended</option>
+              <option value="rejected">Rejected</option>
+            </select>
+            <select class="field" id="allVendorLocation"><option value="">All Locations</option></select>
+            <input class="field" id="allVendorSearch" placeholder="Vendor name/shop/phone/vendor ID">
+            <button class="btn" id="allVendorApply">Apply Filters</button>
+          </div>
+        </article>
+        <article class="panel">
+          <div class="table-wrap" id="allVendorsTable"></div>
+        </article>
+      </section>
+
+      <section class="section" id="vendors-profile">
+        <article class="panel">
+          <h2 class="page-title">Vendor Management → Vendor Profile & Documents</h2>
+          <div class="grid-3">
+            <select class="field" id="profileVendorSelect"><option value="">Select Vendor</option></select>
+            <button class="btn" id="loadVendorProfileBtn">Load Profile</button>
+            <button class="btn" id="verifyDocsBtn">Mark Docs Verified</button>
+          </div>
+        </article>
+        <article class="panel" id="vendorProfilePanel">
+          <p class="muted">Select a vendor to view profile, uploaded documents, and activity summary.</p>
+        </article>
+      </section>
+
+      <section class="section" id="vendors-performance">
+        <article class="panel">
+          <h2 class="page-title">Vendor Management → Vendor Performance</h2>
+          <div class="grid-4">
+            <select class="field" id="performanceVendor"><option value="">Select Vendor</option></select>
+            <input class="field" id="performanceFrom" type="date">
+            <input class="field" id="performanceTo" type="date">
+            <button class="btn" id="loadVendorPerformanceBtn">Load Performance</button>
+          </div>
+        </article>
+        <article class="panel" id="vendorPerformancePanel">
+          <p class="muted">Choose vendor and date range to load orders, revenue trend, average order value, and cancel rate.</p>
+        </article>
+      </section>
+
+      <section class="section" id="products-master">
+        <article class="panel">
+          <h2 class="page-title">Master Product Management → Products</h2>
+          <div class="form-card">
+            <div class="grid-4">
+              <input class="field" id="productName" placeholder="Product Name *">
+              <input class="field" id="productDescription" placeholder="Product Description *">
+              <input class="field" id="productCategory" placeholder="Category *">
+              <input class="field" id="productImagePath" placeholder="Image path/url *">
+            </div>
+            <div class="grid-3">
+              <select class="field" id="productStatus">
+                <option value="active">Active</option>
+                <option value="inactive">Inactive</option>
+              </select>
+              <input class="field" id="productIdEdit" placeholder="Product ID (for edit)">
+              <button class="btn primary" id="saveProductBtn">Add / Update Product</button>
+            </div>
+          </div>
+        </article>
+        <article class="panel">
+          <div class="table-wrap" id="productsTable"></div>
+        </article>
+      </section>
+
+      <section class="section" id="products-categories">
+        <article class="panel">
+          <h2 class="page-title">Master Product Management → Categories</h2>
+          <div class="form-card">
+            <div class="grid-3">
+              <input class="field" id="categoryName" placeholder="Category Name *">
+              <input class="field" id="categoryDescription" placeholder="Category Description (optional)">
+              <input class="field" id="categoryIdEdit" placeholder="Category ID (for edit)">
+            </div>
+            <div class="grid-3">
+              <select class="field" id="categoryActive">
+                <option value="1">Active</option>
+                <option value="0">Inactive</option>
+              </select>
+              <button class="btn primary" id="saveCategoryBtn">Add / Update Category</button>
+              <div class="pill">Category ID is auto-generated when not provided.</div>
+            </div>
+          </div>
+        </article>
+        <article class="panel">
+          <div class="table-wrap" id="categoriesTable"></div>
+        </article>
+      </section>
+
+      <section class="section" id="products-images">
+        <article class="panel">
+          <h2 class="page-title">Master Product Management → Master Images Library</h2>
+          <div class="form-card">
+            <div class="grid-2">
+              <input type="file" id="imageUploadInput" class="field" accept="image/*">
+              <div class="pill">This is a UI preview library. For persistence, add image path in product records.</div>
+            </div>
+          </div>
+        </article>
+        <article class="panel">
+          <div id="imageLibraryGrid" class="grid-4"></div>
+        </article>
+      </section>
+
+      <section class="section" id="orders-all">
+        <article class="panel">
+          <h2 class="page-title">Order Management → All Orders</h2>
+          <div class="grid-4">
+            <input class="field" type="date" id="ordersFrom">
+            <input class="field" type="date" id="ordersTo">
+            <select class="field" id="ordersVendor"><option value="">All Vendors</option></select>
+            <select class="field" id="ordersStatus">
+              <option value="">All Status</option>
+              <option value="pending">Pending</option>
+              <option value="accepted">Accepted</option>
+              <option value="preparing">Preparing</option>
+              <option value="delivered">Delivered</option>
+              <option value="cancelled">Cancelled</option>
+            </select>
+          </div>
+          <div class="grid-3" style="margin-top:8px;">
+            <input class="field" id="ordersSearch" placeholder="Order ID / customer phone / vendor name">
+            <button class="btn" id="loadOrdersBtn">Load Orders</button>
+            <div id="ordersCounters" class="pill">Status counters: -</div>
+          </div>
+        </article>
+        <article class="panel">
+          <div class="table-wrap" id="ordersTable"></div>
+        </article>
+      </section>
+
+      <section class="section" id="orders-details">
+        <article class="panel">
+          <h2 class="page-title">Order Management → Order Details</h2>
+          <p class="page-sub">Select an order in “All Orders” to inspect full details here.</p>
+        </article>
+        <article class="panel" id="orderDetailsPanel">
+          <p class="muted">No order selected.</p>
+        </article>
+      </section>
+
+      <section class="section" id="orders-monitor">
+        <article class="panel">
+          <h2 class="page-title">Order Management → Status Monitor</h2>
+          <p class="page-sub">Monitors pending/preparing delays and vendor delivery bottlenecks.</p>
+        </article>
+        <article class="panel" id="orderMonitorPanel">
+          <p class="muted">Load orders first to view monitoring insights.</p>
+        </article>
+      </section>
+
+      <section class="section" id="sales-daily">
+        <article class="panel">
+          <h2 class="page-title">Sales Analytics → Daily Sales (All Vendors)</h2>
+          <div class="grid-4">
+            <input class="field" id="salesDailyDate" type="date">
+            <select class="field" id="salesDailyVendor"><option value="">All Vendors</option></select>
+            <select class="field" id="salesDailyLocation"><option value="">All Locations</option></select>
+            <button class="btn" id="loadSalesDailyBtn">Load Daily Sales</button>
+          </div>
+        </article>
+        <article class="panel" id="salesDailyPanel"></article>
+      </section>
+
+      <section class="section" id="sales-vendor">
+        <article class="panel">
+          <h2 class="page-title">Sales Analytics → Vendor Daily Sales</h2>
+          <div class="grid-4">
+            <select class="field" id="salesVendorId"><option value="">Select Vendor</option></select>
+            <input class="field" id="salesVendorFrom" type="date">
+            <input class="field" id="salesVendorTo" type="date">
+            <button class="btn" id="loadSalesVendorBtn">Load Vendor Sales</button>
+          </div>
+        </article>
+        <article class="panel" id="salesVendorPanel"></article>
+      </section>
+
+      <section class="section" id="sales-monthly">
+        <article class="panel">
+          <h2 class="page-title">Sales Analytics → Monthly Platform Revenue</h2>
+          <div class="grid-3">
+            <input class="field" id="salesMonth" type="month">
+            <select class="field" id="salesMonthlyLocation"><option value="">All Locations</option></select>
+            <button class="btn" id="loadSalesMonthlyBtn">Load Monthly Revenue</button>
+          </div>
+        </article>
+        <article class="panel" id="salesMonthlyPanel"></article>
+      </section>
+
+      <section class="section" id="sales-compare">
+        <article class="panel">
+          <h2 class="page-title">Sales Analytics → Vendor Comparison</h2>
+          <div class="grid-4">
+            <input class="field" id="salesCompareFrom" type="date">
+            <input class="field" id="salesCompareTo" type="date">
+            <select class="field" id="salesMetric">
+              <option value="revenue">Revenue</option>
+              <option value="orders">Orders</option>
+              <option value="avgOrderValue">Avg order value</option>
+              <option value="cancelRate">Cancel rate</option>
+            </select>
+            <button class="btn" id="loadSalesCompareBtn">Load Comparison</button>
+          </div>
+        </article>
+        <article class="panel" id="salesComparePanel"></article>
+      </section>
+
+      <section class="section" id="sales-location">
+        <article class="panel">
+          <h2 class="page-title">Sales Analytics → Location-Based Sales</h2>
+          <div class="grid-4">
+            <input class="field" id="salesLocationFrom" type="date">
+            <input class="field" id="salesLocationTo" type="date">
+            <select class="field" id="salesLocationGroupBy">
+              <option value="city">Group by City</option>
+              <option value="area">Group by Area</option>
+              <option value="zone">Group by Zone</option>
+            </select>
+            <button class="btn" id="loadSalesLocationBtn">Load Location Sales</button>
+          </div>
+        </article>
+        <article class="panel" id="salesLocationPanel"></article>
+      </section>
+
+      <section class="section" id="locations-management">
+        <article class="panel">
+          <h2 class="page-title">Locations Management</h2>
+          <div class="form-card">
+            <div class="grid-3">
+              <input class="field" id="locationName" placeholder="Location Name *">
+              <select class="field" id="locationStatus">
+                <option value="active">Active</option>
+                <option value="inactive">Inactive</option>
+              </select>
+              <input class="field" id="locationIdEdit" placeholder="Location ID (for edit)">
+            </div>
+            <button class="btn primary" id="saveLocationBtn">Add / Update Location</button>
+          </div>
+        </article>
+        <article class="panel">
+          <div class="table-wrap" id="locationsTable"></div>
+        </article>
+      </section>
+
+      <section class="section" id="system-settings">
+        <article class="panel">
+          <h2 class="page-title">System Settings</h2>
+          <div class="grid-3">
+            <label class="pill"><input id="settingCod" type="checkbox" checked> COD enabled</label>
+            <input id="settingDelivery" class="field" type="number" min="0" step="1" placeholder="Delivery fee">
+            <input id="settingTax" class="field" type="number" min="0" step="0.01" placeholder="Tax %">
+          </div>
+          <div class="grid-3" style="margin-top:8px;">
+            <input id="settingPendingLabel" class="field" placeholder="Pending label" value="Pending">
+            <input id="settingPreparingLabel" class="field" placeholder="Preparing label" value="Preparing">
+            <button id="saveSettingsBtn" class="btn primary">Save Settings</button>
+          </div>
+          <p class="muted" style="margin-bottom:0;">These settings are stored in browser localStorage until backend settings APIs are added.</p>
+        </article>
+      </section>
+
+      <section class="section" id="admin-users">
+        <article class="panel">
+          <h2 class="page-title">Admin Users</h2>
+          <p class="page-sub">Current backend supports admin login from <code>admin_users</code>. CRUD UI for admin users can be added once APIs are exposed.</p>
+          <div id="adminUsersPanel" class="table-wrap"></div>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const API_BASE = window.location.port === '8080' ? '' : 'http://localhost:8080';
+    const KEY_SESSION = 'ajeebAdminSession';
+    const KEY_PERSIST = 'ajeebAdminPersist';
+
+    const state = {
+      admin: null,
+      vendors: [],
+      locations: [],
+      orders: [],
+      selectedOrder: null,
+      selectedVendorProfile: null,
+      tempImages: []
+    };
+
+    const qs = (id) => document.getElementById(id);
+
+    function fmtMoney(value) {
+      const n = Number(value || 0);
+      return `SAR ${n.toLocaleString(undefined, { maximumFractionDigits: 2 })}`;
+    }
+
+    function esc(s) {
+      return String(s == null ? '' : s)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    function badgeClass(s) {
+      const x = String(s || '').toLowerCase();
+      return x || 'pending';
+    }
+
+    function getAdminSession() {
+      const raw = localStorage.getItem(KEY_PERSIST) || sessionStorage.getItem(KEY_SESSION);
+      if (!raw) return null;
+      try { return JSON.parse(raw); } catch { return null; }
+    }
+
+    function clearAdminSession() {
+      localStorage.removeItem(KEY_PERSIST);
+      sessionStorage.removeItem(KEY_SESSION);
+    }
+
+    function showStatus(message, isError = false) {
+      const el = qs('globalStatus');
+      el.textContent = message;
+      el.className = 'status show ' + (isError ? 'error' : 'success');
+      setTimeout(() => el.className = 'status', 2500);
+    }
+
+    async function api(path, options) {
+      const res = await fetch(API_BASE + path, options || {});
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
+      return data;
+    }
+
+    function buildTable(headers, rowsHtml) {
+      return `<table><thead><tr>${headers.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${rowsHtml || '<tr><td colspan="99" class="muted">No data found.</td></tr>'}</tbody></table>`;
+    }
+
+    function setDateDefaults() {
+      const now = new Date();
+      const today = now.toISOString().slice(0, 10);
+      const before7 = new Date(now.getTime() - 6 * 24 * 60 * 60 * 1000).toISOString().slice(0, 10);
+      qs('globalFrom').value = before7;
+      qs('globalTo').value = today;
+      qs('performanceFrom').value = before7;
+      qs('performanceTo').value = today;
+      qs('ordersFrom').value = before7;
+      qs('ordersTo').value = today;
+      qs('salesDailyDate').value = today;
+      qs('salesVendorFrom').value = before7;
+      qs('salesVendorTo').value = today;
+      qs('salesCompareFrom').value = before7;
+      qs('salesCompareTo').value = today;
+      qs('salesLocationFrom').value = before7;
+      qs('salesLocationTo').value = today;
+      qs('salesMonth').value = today.slice(0, 7);
+    }
+
+    function populateVendorSelects() {
+      const options = ['<option value="">All Vendors</option>'].concat(
+        state.vendors.map(v => `<option value="${esc(v.vendorId)}">${esc(v.vendorId)} - ${esc(v.businessName || v.vendorName || '')}</option>`)
+      ).join('');
+
+      ['globalVendor','profileVendorSelect','performanceVendor','salesDailyVendor','salesVendorId','ordersVendor'].forEach(id => {
+        const el = qs(id);
+        if (!el) return;
+        const prev = el.value;
+        if (id === 'profileVendorSelect' || id === 'performanceVendor' || id === 'salesVendorId') {
+          el.innerHTML = '<option value="">Select Vendor</option>' + options.replace('<option value="">All Vendors</option>', '');
+        } else {
+          el.innerHTML = options;
+        }
+        el.value = prev;
+      });
+    }
+
+    function populateLocationSelects() {
+      const options = ['<option value="">All Locations</option>'].concat(
+        state.locations.map(l => `<option value="${esc(l.locationName)}">${esc(l.locationName)}</option>`)
+      ).join('');
+
+      ['globalLocation','pendingLocationFilter','allVendorLocation','salesDailyLocation','salesMonthlyLocation'].forEach(id => {
+        const el = qs(id);
+        if (!el) return;
+        const prev = el.value;
+        el.innerHTML = options;
+        el.value = prev;
+      });
+    }
+
+    function switchSection(id) {
+      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+      document.querySelectorAll('.menu-main, .menu-sub').forEach(b => b.classList.remove('active'));
+      const activeSection = document.getElementById(id);
+      if (activeSection) activeSection.classList.add('active');
+      document.querySelectorAll(`[data-target="${id}"]`).forEach(b => b.classList.add('active'));
+    }
+
+    async function loadOverview() {
+      const filter = qs('globalDateFilter').value;
+      const from = qs('globalFrom').value;
+      const to = qs('globalTo').value;
+      const location = qs('globalLocation').value;
+      const vendorId = qs('globalVendor').value;
+      const url = new URL(API_BASE + '/api/admin/overview', window.location.origin);
+      url.searchParams.set('filter', filter);
+      if (from) url.searchParams.set('from', from);
+      if (to) url.searchParams.set('to', to);
+      if (location) url.searchParams.set('location', location);
+      if (vendorId) url.searchParams.set('vendorId', vendorId);
+
+      const data = await fetch(url.toString()).then(r => r.json());
+      if (!data.ok) throw new Error(data.error || 'Unable to load overview');
+
+      const k = data.kpis || {};
+      qs('overviewKpiGrid').innerHTML = [
+        ['Total Vendors', k.totalVendors],
+        ['Active Vendors', k.activeVendors],
+        ['Pending Vendors', k.pendingVendors],
+        ['Suspended Vendors', k.suspendedVendors],
+        ['Orders (Today)', k.totalOrdersToday],
+        ['Revenue (Today)', fmtMoney(k.totalRevenueToday)]
+      ].map(item => `<div class="kpi"><h4>${item[0]}</h4><p>${item[1] ?? 0}</p></div>`).join('');
+
+      const alerts = [];
+      if ((k.pendingVendors || 0) > 0) alerts.push(`<div class="alert warn">${k.pendingVendors} vendor(s) pending approval.</div>`);
+      if ((k.pendingOrders || 0) > 0) alerts.push(`<div class="alert bad">${k.pendingOrders} order(s) currently in pending state.</div>`);
+      if (!alerts.length) alerts.push('<div class="alert ok">No urgent alerts. Operations are healthy.</div>');
+      qs('overviewAlerts').innerHTML = alerts.join('');
+
+      const recentRows = (data.recentOrders || []).map(r =>
+        `<tr><td>${esc(r.orderId)}</td><td>${esc(r.vendor)}</td><td>${fmtMoney(r.total)}</td><td><span class="badge ${badgeClass(r.status)}">${esc(r.status)}</span></td><td>${esc(r.dateTime)}</td></tr>`
+      ).join('');
+      qs('overviewRecentTable').innerHTML = buildTable(['Order ID', 'Vendor', 'Total', 'Status', 'Date/Time'], recentRows);
+
+      const topRows = (data.topVendors || []).map(r =>
+        `<tr><td>${esc(r.vendorId)}</td><td>${esc(r.vendor)}</td><td>${r.orders}</td><td>${fmtMoney(r.revenue)}</td></tr>`
+      ).join('');
+      qs('overviewTopTable').innerHTML = buildTable(['Vendor ID', 'Vendor', 'Orders', 'Revenue'], topRows);
+
+      const trendRows = (data.recentOrders || []).slice(0, 12).map(r =>
+        `<tr><td>${esc((r.dateTime || '').slice(0, 10))}</td><td>1</td><td>${fmtMoney(r.total)}</td></tr>`
+      ).join('');
+      qs('overviewTrendWrap').innerHTML = buildTable(['Date', 'Orders', 'Revenue'], trendRows);
+    }
+
+    async function loadVendorsTable(opts) {
+      const query = new URLSearchParams();
+      if (opts.status) query.set('status', opts.status);
+      if (opts.location) query.set('location', opts.location);
+      if (opts.search) query.set('search', opts.search);
+      const data = await api('/api/admin/vendors?' + query.toString());
+      return data.vendors || [];
+    }
+
+    async function renderPendingVendors() {
+      const vendors = await loadVendorsTable({
+        status: 'pending',
+        location: qs('pendingLocationFilter').value,
+        search: qs('pendingSearch').value.trim()
+      });
+
+      const rows = vendors.map(v => `
+        <tr>
+          <td>${esc(v.vendorId)}</td>
+          <td>${esc(v.businessName)}</td>
+          <td>${esc(v.city || '-')}</td>
+          <td>${esc(v.createdAt || '-')}</td>
+          <td><span class="badge ${badgeClass(v.documentStatus)}">${esc(v.documentStatus || 'pending')}</span></td>
+          <td>
+            <div class="actions-inline">
+              <button class="btn" data-action="viewVendor" data-id="${esc(v.vendorId)}">View Profile</button>
+              <button class="btn good" data-action="approveVendor" data-id="${esc(v.vendorId)}">Approve</button>
+              <button class="btn bad" data-action="rejectVendor" data-id="${esc(v.vendorId)}">Reject</button>
+            </div>
+          </td>
+        </tr>
+      `).join('');
+
+      qs('pendingVendorsTable').innerHTML = buildTable(
+        ['Vendor ID', 'Shop Name', 'Location', 'Registration Date', 'Document Status', 'Actions'],
+        rows
+      );
+    }
+
+    async function renderAllVendors() {
+      const vendors = await loadVendorsTable({
+        status: qs('allVendorStatus').value,
+        location: qs('allVendorLocation').value,
+        search: qs('allVendorSearch').value.trim()
+      });
+      state.vendors = vendors;
+      populateVendorSelects();
+
+      const rows = vendors.map(v => `
+        <tr>
+          <td>${esc(v.vendorId)}</td>
+          <td>${esc(v.businessName)}</td>
+          <td>${esc(v.city || '-')}</td>
+          <td><span class="badge ${badgeClass(v.status)}">${esc(v.status)}</span></td>
+          <td>${v.totalProducts || 0}</td>
+          <td>${v.totalOrders || 0}</td>
+          <td>${fmtMoney(v.totalRevenue || 0)}</td>
+          <td>
+            <div class="actions-inline">
+              <button class="btn" data-action="viewVendor" data-id="${esc(v.vendorId)}">View</button>
+              <button class="btn bad" data-action="suspendVendor" data-id="${esc(v.vendorId)}">Suspend</button>
+              <button class="btn good" data-action="activateVendor" data-id="${esc(v.vendorId)}">Activate</button>
+            </div>
+          </td>
+        </tr>
+      `).join('');
+
+      qs('allVendorsTable').innerHTML = buildTable(
+        ['Vendor ID', 'Shop Name', 'City', 'Status', 'Products', 'Orders', 'Revenue', 'Actions'],
+        rows
+      );
+    }
+
+    async function setVendorStatus(vendorId, status, documentStatus, reason) {
+      await api('/api/admin/vendors/status', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ vendorId, status, documentStatus, adminNote: reason || '' })
+      });
+      await Promise.all([renderPendingVendors(), renderAllVendors()]);
+    }
+
+    async function loadVendorProfile(vendorId) {
+      if (!vendorId) return;
+      const data = await api('/api/admin/vendor/profile?vendorId=' + encodeURIComponent(vendorId));
+      state.selectedVendorProfile = data;
+      const v = data.vendor || {};
+      const p = data.profile || {};
+      const a = data.activity || {};
+
+      qs('vendorProfilePanel').innerHTML = `
+        <div class="grid-2">
+          <div>
+            <h3 style="margin-top:0;">Vendor Profile</h3>
+            <p class="muted">Vendor Name: <strong>${esc(v.vendorName || '-')}</strong></p>
+            <p class="muted">Shop Name: <strong>${esc(v.businessName || '-')}</strong></p>
+            <p class="muted">Phone: <strong>${esc(v.phone || '-')}</strong></p>
+            <p class="muted">Email: <strong>${esc(v.email || '-')}</strong></p>
+            <p class="muted">Location: <strong>${esc(v.city || v.locationAddress || '-')}</strong></p>
+            <p class="muted">Address: <strong>${esc(v.address || '-')}</strong></p>
+            <p class="muted">Status: <span class="badge ${badgeClass(v.status)}">${esc(v.status || 'pending')}</span></p>
+          </div>
+          <div>
+            <h3 style="margin-top:0;">Documents</h3>
+            <p class="muted">National ID: ${p.national_id_path ? `<a href="${esc(p.national_id_path)}" target="_blank">View/Download</a>` : 'Not uploaded'}</p>
+            <p class="muted">Shop Registration: ${p.shop_registration_path ? `<a href="${esc(p.shop_registration_path)}" target="_blank">View/Download</a>` : 'Not uploaded'}</p>
+            <p class="muted">Document Verification Status: <span class="badge ${badgeClass(v.documentStatus)}">${esc(v.documentStatus || 'pending')}</span></p>
+            <p class="muted">Admin Note: ${esc(p.admin_note || '-')}</p>
+          </div>
+        </div>
+        <div class="grid-3">
+          <div class="pill">Products: <strong>${a.products || 0}</strong></div>
+          <div class="pill">Orders: <strong>${a.orders || 0}</strong></div>
+          <div class="pill">Revenue: <strong>${fmtMoney(a.revenue || 0)}</strong></div>
+        </div>
+      `;
+
+      qs('profileVendorSelect').value = vendorId;
+    }
+
+    async function loadVendorPerformance() {
+      const vendorId = qs('performanceVendor').value;
+      const from = qs('performanceFrom').value;
+      const to = qs('performanceTo').value;
+      if (!vendorId || !from || !to) throw new Error('Vendor and date range are required.');
+
+      const [daily, orders] = await Promise.all([
+        api(`/api/admin/sales/vendor-daily?vendorId=${encodeURIComponent(vendorId)}&from=${from}&to=${to}`),
+        api(`/api/admin/orders?vendorId=${encodeURIComponent(vendorId)}&from=${from}&to=${to}`)
+      ]);
+
+      const rows = daily.rows || [];
+      const orderRows = orders.orders || [];
+      const totalOrders = rows.reduce((sum, r) => sum + Number(r.orders || 0), 0);
+      const totalRevenue = rows.reduce((sum, r) => sum + Number(r.revenue || 0), 0);
+      const cancelled = orderRows.filter(o => String(o.status || '').toLowerCase() === 'cancelled').length;
+      const avgOrderValue = totalOrders ? totalRevenue / totalOrders : 0;
+      const cancelRate = totalOrders ? (cancelled / totalOrders) * 100 : 0;
+
+      const dailyRows = rows.map(r => `<tr><td>${esc(r.date)}</td><td>${r.orders}</td><td>${fmtMoney(r.revenue)}</td></tr>`).join('');
+      const recentRows = orderRows.slice(0, 8).map(o => `<tr><td>${esc(o.orderId)}</td><td>${fmtMoney(o.total)}</td><td><span class="badge ${badgeClass(o.status)}">${esc(o.status)}</span></td><td>${esc((o.dateTime || '').slice(0, 16))}</td></tr>`).join('');
+
+      qs('vendorPerformancePanel').innerHTML = `
+        <div class="grid-4">
+          <div class="pill">Orders: <strong>${totalOrders}</strong></div>
+          <div class="pill">Revenue: <strong>${fmtMoney(totalRevenue)}</strong></div>
+          <div class="pill">Avg order value: <strong>${fmtMoney(avgOrderValue)}</strong></div>
+          <div class="pill">Cancel rate: <strong>${cancelRate.toFixed(2)}%</strong></div>
+        </div>
+        <div class="grid-2" style="margin-top:10px;">
+          <div class="table-wrap">${buildTable(['Date', 'Orders', 'Revenue'], dailyRows)}</div>
+          <div class="table-wrap">${buildTable(['Order ID', 'Total', 'Status', 'Date/Time'], recentRows)}</div>
+        </div>
+      `;
+    }
+
+    async function renderProducts() {
+      const data = await api('/api/admin/master-products');
+      const rows = (data.products || []).map(p => `
+        <tr>
+          <td>${p.id}</td>
+          <td><img src="${esc(p.imagePath)}" alt="${esc(p.productName)}" style="width:40px;height:40px;object-fit:cover;border-radius:8px"></td>
+          <td>${esc(p.productName)}</td>
+          <td>${esc(p.categoryName)}</td>
+          <td><span class="badge ${badgeClass(p.status)}">${esc(p.status)}</span></td>
+          <td>${esc(String(p.createdAt || '').slice(0, 10))}</td>
+        </tr>`
+      ).join('');
+      qs('productsTable').innerHTML = buildTable(['Product ID', 'Image', 'Name', 'Category', 'Status', 'Created Date'], rows);
+
+      const fromProducts = (data.products || []).slice(0, 24).map(p => p.imagePath).filter(Boolean);
+      state.tempImages = Array.from(new Set(state.tempImages.concat(fromProducts)));
+      renderImageLibrary();
+    }
+
+    async function saveProduct() {
+      await api('/api/admin/master-products', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          id: Number(qs('productIdEdit').value || 0),
+          productName: qs('productName').value.trim(),
+          productDescription: qs('productDescription').value.trim(),
+          categoryName: qs('productCategory').value.trim(),
+          imagePath: qs('productImagePath').value.trim(),
+          status: qs('productStatus').value
+        })
+      });
+      showStatus('Product saved successfully.');
+      await renderProducts();
+    }
+
+    async function renderCategories() {
+      const data = await api('/api/admin/categories');
+      const rows = (data.categories || []).map(c => `
+        <tr>
+          <td>${c.id}</td>
+          <td>${esc(c.categoryName)}</td>
+          <td>${esc(c.categoryDescription || '-')}</td>
+          <td>${c.isActive ? 'Active' : 'Inactive'}</td>
+        </tr>`
+      ).join('');
+      qs('categoriesTable').innerHTML = buildTable(['Category ID', 'Category Name', 'Description', 'Status'], rows);
+    }
+
+    async function saveCategory() {
+      await api('/api/admin/categories', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          id: Number(qs('categoryIdEdit').value || 0),
+          categoryName: qs('categoryName').value.trim(),
+          categoryDescription: qs('categoryDescription').value.trim(),
+          isActive: Number(qs('categoryActive').value)
+        })
+      });
+      showStatus('Category saved successfully.');
+      await renderCategories();
+    }
+
+    function renderImageLibrary() {
+      const imgs = state.tempImages.slice(-30);
+      qs('imageLibraryGrid').innerHTML = imgs.length ? imgs.map(src =>
+        `<article class="panel" style="padding:8px;"><img src="${esc(src)}" alt="Image" style="width:100%;height:120px;object-fit:cover;border-radius:8px;"><p class="muted" style="margin:6px 0 0;word-break:break-all;">${esc(src)}</p></article>`
+      ).join('') : '<p class="muted">No images in library.</p>';
+    }
+
+    async function loadOrders() {
+      const from = qs('ordersFrom').value;
+      const to = qs('ordersTo').value;
+      const vendorId = qs('ordersVendor').value;
+      const status = qs('ordersStatus').value;
+      const search = qs('ordersSearch').value.trim();
+      const query = new URLSearchParams({ from, to });
+      if (vendorId) query.set('vendorId', vendorId);
+      if (status) query.set('status', status);
+      if (search) query.set('search', search);
+
+      const data = await api('/api/admin/orders?' + query.toString());
+      state.orders = data.orders || [];
+      const counters = data.counters || {};
+      qs('ordersCounters').textContent = `Status counters: New ${counters.new || 0} | Accepted ${counters.accepted || 0} | Preparing ${counters.preparing || 0} | Delivered ${counters.delivered || 0} | Cancelled ${counters.cancelled || 0}`;
+
+      const rows = state.orders.map(o => `
+        <tr>
+          <td>${esc(o.orderId)}</td>
+          <td>${esc(o.vendorName || '-')}</td>
+          <td>${esc(o.customerPhone || '-')}</td>
+          <td>${esc(o.location || '-')}</td>
+          <td>${fmtMoney(o.total)}</td>
+          <td><span class="badge ${badgeClass(o.status)}">${esc(o.status)}</span></td>
+          <td>${esc((o.dateTime || '').slice(0, 16))}</td>
+          <td><button class="btn" data-action="viewOrder" data-id="${esc(o.orderId)}">View</button></td>
+        </tr>`
+      ).join('');
+      qs('ordersTable').innerHTML = buildTable(['Order ID', 'Vendor', 'Customer', 'Location', 'Total', 'Status', 'Date/Time', 'View'], rows);
+
+      renderOrderMonitor();
+    }
+
+    function renderOrderDetails(orderId) {
+      const order = state.orders.find(o => String(o.orderId) === String(orderId));
+      if (!order) return;
+      state.selectedOrder = order;
+      qs('orderDetailsPanel').innerHTML = `
+        <div class="grid-2">
+          <div>
+            <p class="muted">Order ID: <strong>${esc(order.orderId)}</strong></p>
+            <p class="muted">Vendor: <strong>${esc(order.vendorName)}</strong></p>
+            <p class="muted">Customer Phone: <strong>${esc(order.customerPhone || '-')}</strong></p>
+            <p class="muted">Delivery Address: <strong>${esc(order.customerAddress || '-')}</strong></p>
+            <p class="muted">Location: <strong>${esc(order.location || '-')}</strong></p>
+          </div>
+          <div>
+            <p class="muted">Total: <strong>${fmtMoney(order.total)}</strong></p>
+            <p class="muted">Status: <span class="badge ${badgeClass(order.status)}">${esc(order.status)}</span></p>
+            <p class="muted">Date/Time: <strong>${esc(order.dateTime || '-')}</strong></p>
+            <p class="muted">Status History: <strong>${esc(order.status || '-')} at ${esc(order.dateTime || '-')}</strong></p>
+          </div>
+        </div>
+        <div class="pill">Admin actions placeholder: force cancel / reassign vendor / add note (API not exposed yet).</div>
+      `;
+    }
+
+    function renderOrderMonitor() {
+      const now = Date.now();
+      const delayed = state.orders.filter(o => {
+        const s = String(o.status || '').toLowerCase();
+        if (!['pending', 'preparing'].includes(s)) return false;
+        const t = new Date(o.dateTime || '').getTime();
+        if (!t) return false;
+        return now - t > 2 * 60 * 60 * 1000;
+      });
+      const grouped = state.orders.reduce((acc, o) => {
+        const s = String(o.status || 'unknown').toLowerCase();
+        acc[s] = (acc[s] || 0) + 1;
+        return acc;
+      }, {});
+
+      const statusList = Object.entries(grouped).map(([k, v]) => `<div class="pill">${esc(k)}: <strong>${v}</strong></div>`).join('');
+      const delayedRows = delayed.map(o => `<tr><td>${esc(o.orderId)}</td><td>${esc(o.vendorName)}</td><td>${esc(o.status)}</td><td>${esc((o.dateTime || '').slice(0,16))}</td></tr>`).join('');
+      qs('orderMonitorPanel').innerHTML = `
+        <div class="grid-3">${statusList || '<div class="pill">No orders loaded.</div>'}</div>
+        <h4>Orders pending/preparing > 2 hours</h4>
+        <div class="table-wrap">${buildTable(['Order ID','Vendor','Status','Date/Time'], delayedRows)}</div>
+      `;
+    }
+
+    async function loadSalesDaily() {
+      const date = qs('salesDailyDate').value;
+      const vendorId = qs('salesDailyVendor').value;
+      const location = qs('salesDailyLocation').value;
+      const query = new URLSearchParams({ date });
+      if (vendorId) query.set('vendorId', vendorId);
+      if (location) query.set('location', location);
+
+      const data = await api('/api/admin/sales/daily?' + query.toString());
+      const rows = (data.perVendor || []).map(v => `<tr><td>${esc(v.vendorId)}</td><td>${esc(v.vendor)}</td><td>${v.orders}</td><td>${fmtMoney(v.revenue)}</td><td>${fmtMoney(v.avgOrderValue)}</td></tr>`).join('');
+      qs('salesDailyPanel').innerHTML = `
+        <div class="grid-3">
+          <div class="pill">Date: <strong>${esc(data.date)}</strong></div>
+          <div class="pill">Total Orders: <strong>${data.totalOrders || 0}</strong></div>
+          <div class="pill">Total Revenue: <strong>${fmtMoney(data.totalRevenue || 0)}</strong></div>
+        </div>
+        <div class="table-wrap" style="margin-top:10px;">${buildTable(['Vendor ID','Vendor','Orders','Revenue','Avg Order Value'], rows)}</div>
+      `;
+    }
+
+    async function loadSalesVendor() {
+      const vendorId = qs('salesVendorId').value;
+      const from = qs('salesVendorFrom').value;
+      const to = qs('salesVendorTo').value;
+      if (!vendorId || !from || !to) throw new Error('Vendor and date range are required.');
+
+      const data = await api(`/api/admin/sales/vendor-daily?vendorId=${encodeURIComponent(vendorId)}&from=${from}&to=${to}`);
+      const rows = (data.rows || []).map(r => `<tr><td>${esc(r.date)}</td><td>${r.orders}</td><td>${fmtMoney(r.revenue)}</td></tr>`).join('');
+      qs('salesVendorPanel').innerHTML = `<div class="table-wrap">${buildTable(['Date', 'Orders', 'Revenue'], rows)}</div>`;
+    }
+
+    async function loadSalesMonthly() {
+      const month = qs('salesMonth').value;
+      const location = qs('salesMonthlyLocation').value;
+      if (!month) throw new Error('Month is required.');
+      const query = new URLSearchParams({ month });
+      if (location) query.set('location', location);
+
+      const data = await api('/api/admin/sales/monthly?' + query.toString());
+      qs('salesMonthlyPanel').innerHTML = `
+        <div class="grid-3">
+          <div class="pill">Month: <strong>${esc(data.month)}</strong></div>
+          <div class="pill">Orders: <strong>${data.orders || 0}</strong></div>
+          <div class="pill">Revenue: <strong>${fmtMoney(data.revenue || 0)}</strong></div>
+        </div>
+      `;
+    }
+
+    async function loadSalesComparison() {
+      const from = qs('salesCompareFrom').value;
+      const to = qs('salesCompareTo').value;
+      const metric = qs('salesMetric').value;
+      if (!from || !to) throw new Error('Date range is required.');
+      const data = await api(`/api/admin/sales/comparison?from=${from}&to=${to}`);
+      const sorted = [...(data.ranking || [])].sort((a, b) => Number(b[metric] || 0) - Number(a[metric] || 0));
+      const rows = sorted.map(r => `
+        <tr>
+          <td>${r.rank}</td>
+          <td>${esc(r.vendorId)}</td>
+          <td>${esc(r.vendor)}</td>
+          <td>${fmtMoney(r.revenue)}</td>
+          <td>${r.orders}</td>
+          <td>${fmtMoney(r.avgOrderValue)}</td>
+          <td>${Number(r.cancelRate || 0).toFixed(2)}%</td>
+        </tr>
+      `).join('');
+      qs('salesComparePanel').innerHTML = `<div class="table-wrap">${buildTable(['Rank','Vendor ID','Vendor','Revenue','Orders','Avg Order Value','Cancel Rate'], rows)}</div>`;
+    }
+
+    async function loadSalesLocation() {
+      const from = qs('salesLocationFrom').value;
+      const to = qs('salesLocationTo').value;
+      if (!from || !to) throw new Error('Date range is required.');
+      const data = await api(`/api/admin/sales/location?from=${from}&to=${to}`);
+      const rows = (data.rows || []).map(r => `<tr><td>${esc(r.location)}</td><td>${r.orders}</td><td>${fmtMoney(r.revenue)}</td></tr>`).join('');
+      qs('salesLocationPanel').innerHTML = `<div class="table-wrap">${buildTable(['Location','Orders','Revenue'], rows)}</div>`;
+    }
+
+    async function renderLocations() {
+      const data = await api('/api/admin/locations');
+      state.locations = data.locations || [];
+      populateLocationSelects();
+      const rows = state.locations.map(l => `
+        <tr>
+          <td>${l.id}</td>
+          <td>${esc(l.locationCode)}</td>
+          <td>${esc(l.locationName)}</td>
+          <td><span class="badge ${badgeClass(l.status)}">${esc(l.status)}</span></td>
+        </tr>
+      `).join('');
+      qs('locationsTable').innerHTML = buildTable(['ID', 'Location Code', 'Location Name', 'Status'], rows);
+    }
+
+    async function saveLocation() {
+      await api('/api/admin/locations', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          id: Number(qs('locationIdEdit').value || 0),
+          locationName: qs('locationName').value.trim(),
+          status: qs('locationStatus').value
+        })
+      });
+      showStatus('Location saved successfully.');
+      await renderLocations();
+    }
+
+    function loadSettings() {
+      const s = JSON.parse(localStorage.getItem('ajeebAdminSettings') || '{}');
+      qs('settingCod').checked = s.cod !== false;
+      qs('settingDelivery').value = s.delivery || '';
+      qs('settingTax').value = s.tax || '';
+      qs('settingPendingLabel').value = s.pendingLabel || 'Pending';
+      qs('settingPreparingLabel').value = s.preparingLabel || 'Preparing';
+    }
+
+    function saveSettings() {
+      const payload = {
+        cod: qs('settingCod').checked,
+        delivery: Number(qs('settingDelivery').value || 0),
+        tax: Number(qs('settingTax').value || 0),
+        pendingLabel: qs('settingPendingLabel').value.trim() || 'Pending',
+        preparingLabel: qs('settingPreparingLabel').value.trim() || 'Preparing'
+      };
+      localStorage.setItem('ajeebAdminSettings', JSON.stringify(payload));
+      showStatus('Settings saved.');
+    }
+
+    function renderAdminUsers() {
+      const row = state.admin || {};
+      qs('adminUsersPanel').innerHTML = buildTable(
+        ['Username', 'Role', 'Status'],
+        `<tr><td>${esc(row.username || 'admin')}</td><td>${esc(row.role || 'super_admin')}</td><td><span class="badge active">active</span></td></tr>`
+      );
+    }
+
+    function bindMenu() {
+      document.querySelectorAll('[data-target]').forEach(btn => {
+        btn.addEventListener('click', () => switchSection(btn.dataset.target));
+      });
+    }
+
+    function bindEvents() {
+      qs('globalDateFilter').addEventListener('change', () => {
+        const custom = qs('globalDateFilter').value === 'custom';
+        qs('globalFrom').disabled = !custom;
+        qs('globalTo').disabled = !custom;
+      });
+      qs('refreshBtn').addEventListener('click', async () => {
+        try {
+          await Promise.all([loadOverview(), renderPendingVendors(), renderAllVendors(), renderLocations(), renderProducts(), renderCategories()]);
+          showStatus('Dashboard refreshed.');
+        } catch (e) {
+          showStatus(e.message || 'Failed to refresh.', true);
+        }
+      });
+
+      qs('pendingSearchBtn').addEventListener('click', () => renderPendingVendors().catch(e => showStatus(e.message, true)));
+      qs('pendingResetBtn').addEventListener('click', () => {
+        qs('pendingSearch').value = '';
+        qs('pendingLocationFilter').value = '';
+        renderPendingVendors().catch(e => showStatus(e.message, true));
+      });
+
+      qs('allVendorApply').addEventListener('click', () => renderAllVendors().catch(e => showStatus(e.message, true)));
+      qs('loadVendorProfileBtn').addEventListener('click', () => loadVendorProfile(qs('profileVendorSelect').value).catch(e => showStatus(e.message, true)));
+      qs('verifyDocsBtn').addEventListener('click', async () => {
+        try {
+          const vendorId = qs('profileVendorSelect').value;
+          if (!vendorId) throw new Error('Select vendor first.');
+          await setVendorStatus(vendorId, 'active', 'verified', 'Documents verified by admin.');
+          await loadVendorProfile(vendorId);
+          showStatus('Documents marked verified and vendor activated.');
+        } catch (e) {
+          showStatus(e.message, true);
+        }
+      });
+
+      qs('loadVendorPerformanceBtn').addEventListener('click', () => loadVendorPerformance().catch(e => showStatus(e.message, true)));
+      qs('saveProductBtn').addEventListener('click', () => saveProduct().catch(e => showStatus(e.message, true)));
+      qs('saveCategoryBtn').addEventListener('click', () => saveCategory().catch(e => showStatus(e.message, true)));
+      qs('loadOrdersBtn').addEventListener('click', () => loadOrders().catch(e => showStatus(e.message, true)));
+      qs('loadSalesDailyBtn').addEventListener('click', () => loadSalesDaily().catch(e => showStatus(e.message, true)));
+      qs('loadSalesVendorBtn').addEventListener('click', () => loadSalesVendor().catch(e => showStatus(e.message, true)));
+      qs('loadSalesMonthlyBtn').addEventListener('click', () => loadSalesMonthly().catch(e => showStatus(e.message, true)));
+      qs('loadSalesCompareBtn').addEventListener('click', () => loadSalesComparison().catch(e => showStatus(e.message, true)));
+      qs('loadSalesLocationBtn').addEventListener('click', () => loadSalesLocation().catch(e => showStatus(e.message, true)));
+      qs('saveLocationBtn').addEventListener('click', () => saveLocation().catch(e => showStatus(e.message, true)));
+      qs('saveSettingsBtn').addEventListener('click', saveSettings);
+
+      qs('imageUploadInput').addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const url = URL.createObjectURL(file);
+        state.tempImages.push(url);
+        renderImageLibrary();
+      });
+
+      document.body.addEventListener('click', async (e) => {
+        const btn = e.target.closest('[data-action]');
+        if (!btn) return;
+        const action = btn.dataset.action;
+        const vendorId = btn.dataset.id;
+
+        try {
+          if (action === 'viewVendor') {
+            switchSection('vendors-profile');
+            await loadVendorProfile(vendorId);
+          }
+          if (action === 'approveVendor') {
+            await setVendorStatus(vendorId, 'active', 'verified', 'Approved by admin.');
+            showStatus('Vendor approved.');
+          }
+          if (action === 'rejectVendor') {
+            const reason = prompt('Reason for rejection (mandatory):');
+            if (!reason || !reason.trim()) throw new Error('Rejection reason is mandatory.');
+            await setVendorStatus(vendorId, 'rejected', 'rejected', reason.trim());
+            showStatus('Vendor rejected.');
+          }
+          if (action === 'suspendVendor') {
+            await setVendorStatus(vendorId, 'suspended', '', 'Suspended by admin.');
+            showStatus('Vendor suspended.');
+          }
+          if (action === 'activateVendor') {
+            await setVendorStatus(vendorId, 'active', '', 'Activated by admin.');
+            showStatus('Vendor activated.');
+          }
+          if (action === 'viewOrder') {
+            switchSection('orders-details');
+            renderOrderDetails(btn.dataset.id);
+          }
+        } catch (err) {
+          showStatus(err.message || 'Action failed.', true);
+        }
+      });
+
+      qs('logoutBtn').addEventListener('click', () => {
+        clearAdminSession();
+        window.location.href = 'admin-auth.html';
+      });
+
+      window.addEventListener('pageshow', (e) => {
+        if (e.persisted) {
+          clearAdminSession();
+          window.location.replace('admin-auth.html');
+        }
+      });
+
+      window.addEventListener('popstate', () => {
+        clearAdminSession();
+        window.location.replace('admin-auth.html');
+      });
+    }
+
+    async function init() {
+      state.admin = getAdminSession();
+      if (!state.admin) {
+        window.location.replace('admin-auth.html');
+        return;
+      }
+      qs('adminUserChip').textContent = `${state.admin.username || 'Admin'} (${state.admin.role || 'admin'})`;
+      setDateDefaults();
+      bindMenu();
+      bindEvents();
+      loadSettings();
+      renderAdminUsers();
+
+      try {
+        await Promise.all([
+          renderLocations(),
+          renderAllVendors(),
+          renderPendingVendors(),
+          loadOverview(),
+          renderProducts(),
+          renderCategories()
+        ]);
+        await loadOrders();
+        await loadSalesDaily();
+      } catch (e) {
+        showStatus(e.message || 'Failed to load admin data.', true);
+      }
+    }
+
+    init();
+  </script>
+</body>
+</html>

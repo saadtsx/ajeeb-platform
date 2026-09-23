@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<dailySalesReport>
+  <date>2026-02-13</date>
+  <totalSales>92</totalSales>
+  <totalOrders>1</totalOrders>
+  <products>
+    <product>
+      <productName>Rice 5kg</productName>
+      <quantity>2</quantity>
+      <sales>76</sales>
+    </product>
+    <product>
+      <productName>Brown Bread</productName>
+      <quantity>2</quantity>
+      <sales>16</sales>
+    </product>
+  </products>
+</dailySalesReport>

@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Ajeeb | Vendor Store</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root { --purple:#6213b9; --line:#dfd3ee; --bg:#f3edf9; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:Poppins,system-ui,sans-serif; background:var(--bg); color:#241d35; }
+    .wrap { max-width:1300px; margin:0 auto; padding:20px; }
+    .top { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:14px; }
+    .top h1 { margin:0; color:var(--purple); font-size:38px; }
+    .btn { border:0; border-radius:10px; background:#eadcfb; color:var(--purple); font-weight:700; padding:9px 14px; cursor:pointer; }
+    .hero { border:1px solid var(--line); border-radius:16px; background:#fff; padding:18px; display:grid; grid-template-columns:120px 1fr; gap:14px; align-items:center; }
+    .logo { width:120px; height:120px; border-radius:14px; background:url('assets/images/category_grocery.png') center/cover no-repeat; }
+    .name { margin:0; font-size:32px; font-weight:800; }
+    .meta { margin:6px 0 0; color:#665f7d; font-size:14px; }
+    .products { margin-top:18px; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; }
+    .item { border:1px solid var(--line); border-radius:12px; overflow:hidden; background:#fff; }
+    .item-photo { height:150px; background:url('assets/images/product_grid.png') center/cover no-repeat; }
+    .item-body { padding:10px 12px 12px; }
+    .item-body h4 { margin:0; font-size:17px; }
+    .muted { margin:4px 0 0; color:#736c88; font-size:12px; }
+    .price { margin-top:8px; color:var(--purple); font-weight:800; }
+    @media (max-width:1050px){ .products{grid-template-columns:repeat(2,minmax(0,1fr));} }
+    @media (max-width:700px){ .hero{grid-template-columns:1fr; text-align:center;} .logo{margin:0 auto;} .products{grid-template-columns:1fr;} }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top">
+      <h1 id="pageTitle">Vendor Store</h1>
+      <div>
+        <button class="btn" type="button" onclick="history.back()">Back</button>
+      </div>
+    </div>
+    <section class="hero">
+      <div class="logo" id="vendorLogo"></div>
+      <div>
+        <h2 class="name" id="vendorName">Loading...</h2>
+        <p class="meta" id="vendorMeta"></p>
+      </div>
+    </section>
+    <section class="products" id="productGrid"></section>
+  </div>
+  <script>
+    (function () {
+      const title = document.getElementById("pageTitle");
+      const vendorName = document.getElementById("vendorName");
+      const vendorMeta = document.getElementById("vendorMeta");
+      const vendorLogo = document.getElementById("vendorLogo");
+      const productGrid = document.getElementById("productGrid");
+
+      function getVendorIdFromPath() {
+        const path = window.location.pathname;
+        const match = path.match(/\/vendor\/vendor-webpage-([^/?#]+)/i);
+        return match ? decodeURIComponent(match[1]) : "";
+      }
+
+      function renderProducts(items) {
+        if (!items.length) {
+          productGrid.innerHTML = '<article class="item"><div class="item-body"><h4>No products available</h4><p class="muted">This vendor has not added products yet.</p></div></article>';
+          return;
+        }
+        productGrid.innerHTML = items.map(function (item) {
+          const imagePath = item.imagePath ? String(item.imagePath).replace(/'/g, "\\'") : "assets/images/product_grid.png";
+          return `
+            <article class="item">
+              <div class="item-photo" style="background-image:url('${imagePath}');"></div>
+              <div class="item-body">
+                <h4>${item.name || "Product"}</h4>
+                <p class="muted">${item.description || ""}</p>
+                <div class="price">SAR ${Number(item.price || 0).toFixed(2)}</div>
+              </div>
+            </article>
+          `;
+        }).join("");
+      }
+
+      async function loadVendorStore() {
+        const vendorId = getVendorIdFromPath();
+        if (!vendorId) {
+          vendorName.textContent = "Vendor not found";
+          vendorMeta.textContent = "Invalid vendor URL.";
+          return;
+        }
+        const response = await fetch("/api/vendor/public?vendorId=" + encodeURIComponent(vendorId));
+        const data = await response.json().catch(function () { return {}; });
+        if (!response.ok || !data.vendor) {
+          vendorName.textContent = "Vendor not found";
+          vendorMeta.textContent = "Unable to load vendor details.";
+          return;
+        }
+        const vendor = data.vendor;
+        title.textContent = vendor.businessName || vendor.vendorId;
+        vendorName.textContent = vendor.businessName || vendor.vendorId;
+        vendorMeta.textContent = (vendor.city || "") + " • " + (vendor.locationAddress || "");
+        if (vendor.logoPath) {
+          vendorLogo.style.backgroundImage = "url('" + String(vendor.logoPath).replace(/'/g, "\\'") + "')";
+        }
+        renderProducts(Array.isArray(data.products) ? data.products : []);
+      }
+
+      loadVendorStore();
+    })();
+  </script>
+</body>
+</html>

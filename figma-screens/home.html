@@ -1,0 +1,4112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ajeeb | Home</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f2edf7;
+      --panel: #ffffff;
+      --purple: #5607a8;
+      --purple-dark: #3e0a7b;
+      --text: #1e1a28;
+      --muted: #655f73;
+      --line: #e1ddea;
+      --lavender: #ecddf8;
+      --pink: #f06c8f;
+      --shadow: 0 10px 28px rgba(54, 13, 105, 0.12);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Poppins", sans-serif;
+    }
+
+    .shell {
+      width: min(1552px, 100%);
+      margin: 0 auto;
+      background: var(--bg);
+    }
+
+    .top {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-top: 0;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .icon-btn {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: #f8f7fb;
+      display: grid;
+      place-items: center;
+      color: #65718c;
+      font-size: 22px;
+    }
+
+    .logo {
+      font-size: 44px;
+      font-weight: 800;
+      color: #7e30c4;
+      text-decoration: none;
+      line-height: 1;
+      margin-left: 0;
+    }
+
+    .brand-block {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 360px;
+      position: relative;
+    }
+
+    .delivery-block {
+      display: flex;
+      align-items: center;
+      margin-left: 10px;
+    }
+
+    .delivery-trigger {
+      border: 0;
+      background: transparent;
+      border-radius: 8px;
+      padding: 0;
+      cursor: pointer;
+      font: inherit;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .delivery-inline {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 6px;
+      font-size: 16px;
+      white-space: nowrap;
+      line-height: 1;
+      transform: translateY(1px);
+    }
+
+    .delivery-prefix {
+      color: #6c6a74;
+      font-weight: 700;
+      font-size: 16px;
+    }
+
+    .delivery-flip {
+      color: var(--purple);
+      font-weight: 800;
+      font-size: 16px;
+      min-width: 54px;
+      display: inline-block;
+      animation: flipFade 0.35s ease;
+    }
+
+    .delivery-value {
+      color: #2a2630;
+      font-weight: 700;
+      font-size: 14px;
+      max-width: 170px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .delivery-arrow {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: #e9dcf7;
+      color: var(--purple);
+      border: 1px solid #d9cdee;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 700;
+      flex: 0 0 auto;
+      transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+    }
+
+    .delivery-trigger:hover .delivery-arrow {
+      background: var(--purple);
+      border-color: var(--purple);
+      color: #fff;
+    }
+
+    .delivery-trigger:hover .delivery-value,
+    .delivery-trigger:hover .delivery-prefix,
+    .delivery-trigger:hover .delivery-flip {
+      color: var(--purple);
+    }
+
+    .delivery-menu {
+      position: absolute;
+      top: calc(100% + 8px);
+      left: 0;
+      width: min(360px, 96vw);
+      border: 1px solid #dbd0ef;
+      border-radius: 12px;
+      background: #fff;
+      box-shadow: 0 16px 36px rgba(30, 16, 56, 0.18);
+      padding: 10px;
+      z-index: 75;
+      display: none;
+    }
+
+    .delivery-menu.open {
+      display: block;
+    }
+
+    .delivery-menu p {
+      margin: 0 0 8px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #3b3158;
+    }
+
+    .delivery-saved {
+      margin-top: 10px;
+      border-top: 1px solid #ede5f9;
+      padding-top: 8px;
+      display: grid;
+      gap: 6px;
+    }
+
+    .delivery-saved h5 {
+      margin: 0;
+      font-size: 12px;
+      color: #5b5171;
+      font-weight: 700;
+    }
+
+    .delivery-saved-list {
+      display: grid;
+      gap: 6px;
+      max-height: 150px;
+      overflow: auto;
+      padding-right: 2px;
+    }
+
+    .delivery-saved-btn {
+      border: 1px solid #e2d7f1;
+      background: #faf7ff;
+      color: #382f55;
+      border-radius: 8px;
+      padding: 8px;
+      font: inherit;
+      font-size: 12px;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .delivery-saved-btn:hover {
+      background: #eee3fb;
+      border-color: #d2c0ec;
+      color: var(--purple);
+    }
+
+    .delivery-saved-btn strong {
+      display: block;
+      font-size: 12px;
+      margin-bottom: 2px;
+    }
+
+    .delivery-saved-empty {
+      font-size: 12px;
+      color: #756b89;
+      margin: 0;
+    }
+
+    @keyframes flipFade {
+      from { opacity: 0; transform: translateY(-4px) rotateX(45deg); }
+      to { opacity: 1; transform: translateY(0) rotateX(0); }
+    }
+
+    .delivery-actions {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .delivery-btn {
+      border: 0;
+      border-radius: 8px;
+      padding: 8px 10px;
+      font: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      background: #eee3fb;
+      color: var(--purple);
+    }
+
+    .delivery-btn.primary {
+      background: var(--purple);
+      color: #fff;
+    }
+
+    .delivery-current {
+      border: 1px solid #e8def7;
+      border-radius: 8px;
+      background: #faf7ff;
+      padding: 8px 10px;
+      font-size: 12px;
+      color: #5e5373;
+      word-break: break-word;
+    }
+
+    .search-wrap {
+      margin: 0 auto;
+      width: min(560px, 46vw);
+      border: 2px solid #d8d7e0;
+      border-radius: 999px;
+      height: 44px;
+      padding: 0 18px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #66718f;
+    }
+
+    .search-wrap input {
+      border: 0;
+      outline: 0;
+      width: 100%;
+      background: transparent;
+      font: inherit;
+      color: #697184;
+      font-size: 15px;
+    }
+
+    .search-shell {
+      margin: 0 auto;
+      width: min(560px, 46vw);
+      position: relative;
+      z-index: 30;
+    }
+
+    .search-shell .search-wrap {
+      width: 100%;
+      margin: 0;
+    }
+
+    .search-dropdown {
+      display: none;
+      position: absolute;
+      top: calc(100% + 8px);
+      left: 0;
+      width: min(860px, 92vw);
+      background: #fff;
+      border: 1px solid #ddd8e7;
+      border-radius: 12px;
+      box-shadow: 0 16px 30px rgba(21, 14, 38, 0.2);
+      padding: 14px;
+    }
+
+    .search-dropdown.open {
+      display: block;
+    }
+
+    .search-title {
+      margin: 4px 4px 10px;
+      font-size: 18px;
+      font-weight: 700;
+      color: #2b2538;
+    }
+
+    .search-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .search-item {
+      border: 0;
+      border-radius: 10px;
+      background: #f1f1f6;
+      padding: 10px 12px;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font: inherit;
+      cursor: pointer;
+      color: #32303d;
+    }
+
+    .search-item:hover {
+      background: #e9e9f2;
+    }
+
+    .search-thumb {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      object-fit: cover;
+      background: #e4e4ee;
+      flex: 0 0 auto;
+    }
+
+    .search-item span {
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      position: relative;
+    }
+
+    .welcome-user {
+      display: none;
+      align-items: center;
+      padding: 8px 12px;
+      border-radius: 999px;
+      border: 1px solid #d7d0e6;
+      background: #f6f2fc;
+      color: #4f2d80;
+      font-size: 13px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .welcome-user.show {
+      display: inline-flex;
+    }
+
+    .flash-msg {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      z-index: 80;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      color: #fff;
+      background: #3d9a55;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.2);
+      opacity: 0;
+      transform: translateY(-8px);
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      pointer-events: none;
+    }
+
+    .flash-msg.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .flash-msg.error {
+      background: #bf3131;
+    }
+
+    .bubble {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid var(--line);
+      background: #fff;
+      display: grid;
+      place-items: center;
+      color: #4f5670;
+      position: relative;
+      font-size: 16px;
+    }
+
+    .bubble .dot {
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #ff4e6f;
+      border: 2px solid #fff;
+    }
+
+    .avatar {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 2px solid #fff;
+      box-shadow: 0 0 0 1px #d6d0e6;
+      background: radial-gradient(circle at 30% 20%, #f0d0b4, #8b5b46 62%);
+      background-size: cover;
+      background-position: center;
+    }
+
+    .avatar-btn {
+      border: 0;
+      background: transparent;
+      padding: 0;
+      cursor: pointer;
+    }
+
+    .avatar-menu {
+      position: absolute;
+      top: calc(100% + 8px);
+      right: 0;
+      min-width: 220px;
+      border-radius: 12px;
+      border: 1px solid #d9cdee;
+      background: #fff;
+      box-shadow: 0 18px 40px rgba(31, 19, 54, 0.16);
+      display: none;
+      z-index: 70;
+      overflow: hidden;
+    }
+
+    .avatar-menu.open {
+      display: block;
+    }
+
+    .avatar-menu button {
+      width: 100%;
+      border: 0;
+      background: #fff;
+      color: #2b2738;
+      text-align: left;
+      padding: 12px 14px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      border-bottom: 1px solid #eee6f7;
+    }
+
+    .avatar-menu button:last-child {
+      border-bottom: 0;
+    }
+
+    .avatar-menu button:hover {
+      background: #f3ecff;
+      color: var(--purple);
+    }
+
+    .avatar-menu .danger {
+      color: #b82935;
+    }
+
+    .menu {
+      background: #f4ecfb;
+      border-left: 1px solid var(--line);
+      border-right: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      padding: 18px 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .links {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-family: "Poppins", sans-serif;
+    }
+
+    .links a {
+      color: var(--purple);
+      text-decoration: none;
+      background: #e9dcf7;
+      border-radius: 8px;
+      padding: 10px 16px;
+      font-size: 18px;
+      font-weight: 700;
+      transition: background 0.18s ease, color 0.18s ease;
+    }
+
+    .links a.active {
+      color: var(--purple);
+      background: #e9dcf7;
+    }
+
+    .links a:hover,
+    .links a:focus-visible {
+      background: var(--purple);
+      color: #fff;
+      outline: none;
+    }
+
+    .auth {
+      display: flex;
+      gap: 16px;
+    }
+
+    .btn {
+      border: 0;
+      border-radius: 8px;
+      padding: 10px 20px;
+      font-size: 18px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: "Poppins", sans-serif;
+    }
+
+    .btn-ghost {
+      color: var(--purple);
+      background: #e9dcf7;
+    }
+
+    .btn-solid {
+      color: var(--purple);
+      background: #e9dcf7;
+      box-shadow: none;
+    }
+
+    .auth .btn:hover,
+    .auth .btn:focus-visible {
+      background: var(--purple);
+      color: #fff;
+      outline: none;
+    }
+
+    .auth-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(11, 8, 18, 0.54);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 60;
+    }
+
+    .auth-modal.open {
+      display: flex;
+    }
+
+    .auth-dialog {
+      width: min(1060px, 96vw);
+      min-height: min(680px, 90vh);
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      background: #f2edf8;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 24px 42px rgba(18, 9, 34, 0.4);
+      position: relative;
+    }
+
+    .auth-close {
+      position: absolute;
+      top: 10px;
+      right: 12px;
+      border: 0;
+      background: rgba(255, 255, 255, 0.85);
+      color: #2e1f45;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      font-size: 24px;
+      line-height: 1;
+      cursor: pointer;
+      z-index: 4;
+    }
+
+    .auth-left {
+      padding: 34px 56px 40px;
+      background: #f2edf8;
+    }
+
+    .auth-logo {
+      display: inline-block;
+      color: var(--purple);
+      text-decoration: none;
+      font-size: 56px;
+      font-weight: 800;
+      margin-bottom: 24px;
+      line-height: 1;
+    }
+
+    .auth-note {
+      margin: 0 0 8px;
+      font-size: 20px;
+    }
+
+    .auth-title {
+      margin: 0 0 28px;
+      font-size: 66px;
+      line-height: 1.02;
+    }
+
+    .auth-form label {
+      display: block;
+      margin: 14px 0 8px;
+      font-size: 18px;
+      color: #324257;
+      font-weight: 600;
+    }
+
+    .auth-form input {
+      width: 100%;
+      border: 1px solid #d0cfdb;
+      border-radius: 8px;
+      background: #fff;
+      font: inherit;
+      font-size: 16px;
+      padding: 14px 14px;
+    }
+
+    .phone-field {
+      display: flex;
+      align-items: center;
+      border: 1px solid #d0cfdb;
+      border-radius: 8px;
+      background: #fff;
+      overflow: hidden;
+    }
+
+    .phone-prefix {
+      background: #f4f2f9;
+      border-right: 1px solid #dcd8e6;
+      color: #47405b;
+      font-size: 16px;
+      font-weight: 600;
+      padding: 14px 12px;
+      line-height: 1;
+      white-space: nowrap;
+    }
+
+    .phone-field input {
+      border: 0;
+      border-radius: 0;
+      background: transparent;
+    }
+
+    .location-wrap {
+      margin-top: 14px;
+    }
+
+    .location-display {
+      width: 100%;
+      border: 1px solid #d0cfdb;
+      border-radius: 8px;
+      background: #fff;
+      padding: 10px 12px;
+      font-size: 14px;
+      color: #68617d;
+      min-height: 42px;
+      display: flex;
+      align-items: center;
+    }
+
+    .location-actions {
+      margin-top: 8px;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .location-btn {
+      border: 0;
+      border-radius: 7px;
+      background: #ece1fb;
+      color: var(--purple);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 8px 10px;
+      cursor: pointer;
+    }
+
+    .location-btn.primary {
+      background: var(--purple);
+      color: #fff;
+    }
+
+    .auth-form .focus-line {
+      border-bottom: 3px solid var(--purple);
+      border-radius: 0 0 8px 8px;
+    }
+
+    .auth-meta {
+      margin-top: 12px;
+      display: flex;
+      justify-content: space-between;
+      color: #9b97a7;
+      font-size: 14px;
+    }
+
+    .captcha-wrap {
+      margin-top: 12px;
+    }
+
+    .captcha-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .captcha-q {
+      min-width: 120px;
+      text-align: center;
+      border: 1px solid #d8d2e5;
+      border-radius: 10px;
+      background: #f2eef8;
+      color: #3a3152;
+      font-size: 18px;
+      font-weight: 700;
+      padding: 10px 8px;
+      letter-spacing: 0.03em;
+    }
+
+    .captcha-refresh {
+      border: 0;
+      border-radius: 8px;
+      background: #e9def7;
+      color: var(--purple);
+      font-size: 14px;
+      font-weight: 700;
+      padding: 10px 12px;
+      cursor: pointer;
+    }
+
+    .remember-check {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .remember-check input[type="checkbox"] {
+      width: 15px;
+      height: 15px;
+      margin: 0;
+      accent-color: var(--purple);
+      cursor: pointer;
+    }
+
+    .auth-submit {
+      margin-top: 26px;
+      width: 100%;
+      border: 0;
+      border-radius: 8px;
+      background: var(--purple);
+      color: #fff;
+      font-size: 32px;
+      font-weight: 700;
+      padding: 12px 16px;
+      cursor: pointer;
+    }
+
+    .login-feedback {
+      display: none;
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      line-height: 1.35;
+      border: 1px solid #e6d7d7;
+      background: #fff3f3;
+      color: #9a2d2d;
+    }
+
+    .login-feedback.show {
+      display: block;
+    }
+
+    .login-feedback .register-link-btn {
+      margin-top: 8px;
+      border: 0;
+      border-radius: 7px;
+      background: var(--purple);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 8px 10px;
+      cursor: pointer;
+    }
+
+    .auth-step {
+      display: none;
+    }
+
+    .auth-step.active {
+      display: block;
+    }
+
+    .otp-back {
+      width: 46px;
+      height: 46px;
+      border: 0;
+      border-radius: 12px;
+      background: #ece9f1;
+      color: #2d2638;
+      font-size: 30px;
+      line-height: 1;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+
+    .otp-wrap {
+      margin-top: 54px;
+      max-width: 540px;
+      text-align: center;
+    }
+
+    .otp-title {
+      margin: 0;
+      font-size: 48px;
+      font-weight: 600;
+      color: #23202e;
+    }
+
+    .otp-sub {
+      margin: 16px 0 28px;
+      color: #7e778f;
+      font-size: 22px;
+      line-height: 1.4;
+    }
+
+    .otp-label {
+      text-align: left;
+      font-size: 18px;
+      color: #2e2a3a;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .otp-inputs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .otp-inputs input {
+      width: 100%;
+      height: 76px;
+      border: 1px solid #d8d3e3;
+      border-radius: 12px;
+      text-align: center;
+      font-size: 38px;
+      color: #22202d;
+      background: #fff;
+    }
+
+    .otp-meta {
+      margin-top: 18px;
+      display: flex;
+      justify-content: space-between;
+      color: #8e889d;
+      font-size: 15px;
+    }
+
+    .auth-right {
+      background:
+        radial-gradient(circle at 26% 12%, rgba(255,255,255,0.24) 0 2px, transparent 3px),
+        radial-gradient(circle at 88% 18%, rgba(255,255,255,0.22) 0 2px, transparent 3px),
+        radial-gradient(circle at 20% 84%, rgba(255,255,255,0.22) 0 2px, transparent 3px),
+        radial-gradient(circle at 74% 89%, rgba(255,255,255,0.22) 0 2px, transparent 3px),
+        #5a08a8;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .auth-visual {
+      position: absolute;
+      inset: 0;
+      background: url('assets/images/product_c.png') center/cover no-repeat;
+      mix-blend-mode: screen;
+      opacity: 0.92;
+    }
+
+    .map-modal {
+      position: fixed;
+      inset: 0;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      background: rgba(11, 8, 18, 0.56);
+      z-index: 90;
+    }
+
+    .map-modal.open {
+      display: flex;
+    }
+
+    .map-dialog {
+      width: min(980px, 96vw);
+      background: #fff;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 24px 42px rgba(19, 12, 37, 0.35);
+    }
+
+    .map-head {
+      background: var(--purple);
+      color: #fff;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .map-head h3 {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 700;
+    }
+
+    .map-close {
+      border: 0;
+      background: transparent;
+      color: #fff;
+      font-size: 30px;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .map-toolbar {
+      background: var(--purple);
+      padding: 0 14px 10px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px;
+    }
+
+    .map-mode-badge {
+      background: #f4f0ff;
+      color: #4f1c9c;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-top: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .map-mode-badge.fallback {
+      background: #fff4f4;
+      color: #b42318;
+    }
+
+    .map-toolbar input {
+      border: 0;
+      border-radius: 999px;
+      padding: 10px 14px;
+      font-size: 15px;
+    }
+
+    .map-toolbar button {
+      border: 0;
+      border-radius: 999px;
+      background: #fff;
+      color: var(--purple);
+      font-weight: 700;
+      padding: 9px 12px;
+      cursor: pointer;
+    }
+
+    .map-frame {
+      width: 100%;
+      height: 430px;
+      border: 0;
+      background: #ececf2;
+      display: block;
+    }
+
+    .map-footer {
+      padding: 12px 14px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      background: #fff;
+    }
+
+    .map-coords {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: #635b79;
+      font-size: 13px;
+      flex-wrap: wrap;
+    }
+
+    .map-coords input {
+      width: 130px;
+      border: 1px solid #d9d3e6;
+      border-radius: 7px;
+      padding: 8px 10px;
+      font-size: 13px;
+    }
+
+    .hero {
+      position: relative;
+      margin-top: 0;
+      min-height: 560px;
+      background:
+        linear-gradient(90deg, rgba(14, 10, 22, 0.7) 0%, rgba(14, 10, 22, 0.25) 45%, rgba(14, 10, 22, 0.35) 100%),
+        url('assets/images/hero_grocery.png') center/cover no-repeat;
+      border-left: 1px solid var(--line);
+      border-right: 1px solid var(--line);
+      overflow: visible;
+    }
+
+    .hero-content {
+      padding: 86px 46px 180px;
+      max-width: 860px;
+      color: #fff;
+    }
+
+    .hero h1 {
+      font-family: "Playfair Display", serif;
+      font-size: clamp(38px, 4.4vw, 62px);
+      line-height: 1.05;
+      margin: 0 0 20px;
+      font-weight: 700;
+    }
+
+    .hero p {
+      font-size: 19px;
+      line-height: 1.35;
+      margin: 0 0 28px;
+      max-width: 980px;
+    }
+
+    .hero-cta {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .hero-cta button {
+      font-size: 20px;
+      border-radius: 10px;
+      padding: 11px 20px;
+      font-weight: 700;
+      cursor: pointer;
+      border: 0;
+    }
+
+    .hero-cta .light {
+      background: #fff;
+      color: var(--purple);
+    }
+
+    .hero-cta .dark {
+      background: var(--purple);
+      color: #fff;
+    }
+
+    .stats {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      bottom: -58px;
+      width: min(1160px, calc(100% - 60px));
+      background: var(--purple);
+      color: #fff;
+      border-radius: 16px;
+      border: 3px solid #ffffff;
+      box-shadow: 0 12px 30px rgba(54, 9, 110, 0.35);
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      text-align: center;
+      padding: 18px 10px 16px;
+      z-index: 4;
+    }
+
+    .stats strong {
+      display: block;
+      font-size: clamp(28px, 3vw, 40px);
+      margin-bottom: 2px;
+      font-weight: 800;
+    }
+
+    .stats span {
+      font-size: clamp(14px, 1.2vw, 18px);
+      opacity: 0.95;
+    }
+
+    .content {
+      padding: 98px 46px 0;
+    }
+
+    .block-title {
+      font-size: clamp(30px, 3.4vw, 44px);
+      text-align: center;
+      margin: 0;
+      font-weight: 800;
+      color: #1a1523;
+    }
+
+    .row-head {
+      margin-top: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 70px;
+      color: var(--purple);
+      font-size: clamp(16px, 1.6vw, 24px);
+      font-weight: 600;
+    }
+
+    .verticals-wrap {
+      margin-top: 18px;
+      display: grid;
+      grid-template-columns: 42px 1fr 42px;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .verticals-scroll {
+      display: grid;
+      grid-template-columns: repeat(10, minmax(130px, 1fr));
+      gap: 16px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      scrollbar-width: thin;
+    }
+
+    .vertical-chip {
+      border: 0;
+      background: transparent;
+      cursor: pointer;
+      padding: 0;
+      text-align: center;
+      color: #2f2941;
+      min-width: 130px;
+    }
+
+    .vertical-chip .thumb {
+      width: 108px;
+      height: 108px;
+      border-radius: 50%;
+      margin: 0 auto 9px;
+      border: 3px solid #efe4ff;
+      box-shadow: 0 8px 18px rgba(53, 26, 92, 0.14);
+      background-size: cover;
+      background-position: center;
+    }
+
+    .vertical-chip span {
+      display: block;
+      font-size: 18px;
+      font-weight: 600;
+      line-height: 1.2;
+    }
+
+    .vertical-chip:hover .thumb {
+      transform: translateY(-2px);
+      transition: transform .2s ease;
+      border-color: #d1b5ff;
+    }
+
+    .nearby-vendors {
+      margin: 24px 0 26px;
+      border: 1px solid #dfd3ee;
+      border-radius: 14px;
+      background: #f7f1ff;
+      padding: 14px;
+    }
+
+    .nearby-vendors-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .nearby-vendors-head h3 {
+      margin: 0;
+      color: var(--purple);
+      font-size: 20px;
+    }
+
+    .nearby-vendors-status {
+      font-size: 13px;
+      color: #5d5672;
+    }
+
+    .nearby-vendors-list {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .nearby-vendor-card {
+      border: 1px solid #d8cbed;
+      border-radius: 10px;
+      background: #fff;
+      padding: 10px 12px;
+    }
+
+    .nearby-vendor-card h4 {
+      margin: 0 0 5px;
+      font-size: 15px;
+      color: #241c37;
+    }
+
+    .nearby-vendor-meta {
+      margin: 0;
+      color: #675f7f;
+      font-size: 12px;
+      line-height: 1.45;
+    }
+
+    .arrow {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 0;
+      background: transparent;
+      color: var(--purple);
+      font-size: 34px;
+      display: grid;
+      place-items: center;
+      margin: 0 auto;
+    }
+
+    .cat-list {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .cat-card {
+      border-radius: 20px;
+      border: 1px solid #d6cce7;
+      padding: 12px;
+      background: #eddff9;
+      box-shadow: var(--shadow);
+    }
+
+    .cat-card .img {
+      border-radius: 18px;
+      height: 140px;
+      background:
+        linear-gradient(160deg, rgba(0,0,0,0.05), rgba(0,0,0,0.05)),
+        url('assets/images/category_grocery.png') center/cover no-repeat;
+      margin-bottom: 10px;
+    }
+
+    .cat-card p {
+      margin: 0;
+      text-align: center;
+      font-size: 18px;
+      color: #3a3251;
+    }
+
+    .features {
+      margin-top: 72px;
+    }
+
+    .features h2 {
+      margin: 0;
+      text-align: center;
+      color: var(--purple);
+      font-size: clamp(34px, 4vw, 54px);
+      font-weight: 800;
+    }
+
+    .features .sub {
+      margin: 8px 0 38px;
+      text-align: center;
+      font-size: clamp(24px, 2.4vw, 34px);
+    }
+
+    .products {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 18px;
+      margin-top: 32px;
+      margin-bottom: 18px;
+    }
+
+    .product {
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid #ded2ee;
+      background: #ecdff6;
+      box-shadow: 0 8px 18px rgba(42, 18, 77, 0.08);
+    }
+
+    .product .photo {
+      height: 190px;
+      background-size: cover;
+      background-position: center;
+    }
+
+    .lem { background-image: url('assets/images/product_d.png'); background-size: 420%; background-position: 6% 25%; }
+    .cher { background-image: url('assets/images/product_d.png'); background-size: 420%; background-position: 35% 25%; }
+    .ora { background-image: url('assets/images/product_d.png'); background-size: 420%; background-position: 64% 25%; }
+    .man { background-image: url('assets/images/product_d.png'); background-size: 420%; background-position: 92% 25%; }
+
+    .product .body {
+      padding: 12px 14px 14px;
+    }
+
+    .product h3 {
+      margin: 0;
+      font-size: 26px;
+      font-weight: 600;
+    }
+
+    .loc {
+      margin: 6px 0;
+      color: #6f6881;
+      font-size: 16px;
+    }
+
+    .rate {
+      color: #f4b200;
+      font-size: 15px;
+      margin: 4px 0;
+    }
+
+    .price {
+      margin-top: 4px;
+      font-size: 16px;
+      font-weight: 600;
+    }
+
+    .old {
+      color: #9a93a9;
+      text-decoration: line-through;
+      margin-right: 8px;
+      font-size: 14px;
+    }
+
+    .off {
+      color: #e06a86;
+      font-size: 14px;
+    }
+
+    .load-more {
+      display: block;
+      width: fit-content;
+      margin: 42px auto 58px;
+      color: var(--purple);
+      font-size: 18px;
+      text-decoration: underline;
+      font-weight: 600;
+    }
+
+    .promo {
+      position: relative;
+      background: var(--purple);
+      color: #fff;
+      border-radius: 6px;
+      padding: 34px 36px;
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+
+    .promo:after,
+    .promo:before {
+      content: "";
+      position: absolute;
+      left: 20px;
+      right: 20px;
+      height: 14px;
+      border-radius: 0 0 5px 5px;
+      background: rgba(80, 44, 155, 0.45);
+      z-index: -1;
+    }
+
+    .promo:before { bottom: -16px; }
+    .promo:after { bottom: -30px; left: 46px; right: 46px; background: rgba(119, 93, 187, 0.35); }
+
+    .promo .curves {
+      position: absolute;
+      right: 26px;
+      top: -66px;
+      width: 280px;
+      height: 210px;
+      border-radius: 50%;
+      border: 3px solid rgba(196, 170, 255, 0.35);
+      box-shadow:
+        -16px 0 0 0 rgba(196, 170, 255, 0.25),
+        -32px 0 0 0 rgba(196, 170, 255, 0.2),
+        -48px 0 0 0 rgba(196, 170, 255, 0.16),
+        -64px 0 0 0 rgba(196, 170, 255, 0.12);
+    }
+
+    .promo h3 {
+      margin: 0;
+      font-size: clamp(28px, 2.5vw, 40px);
+      line-height: 1.15;
+      max-width: 700px;
+      font-weight: 600;
+    }
+
+    .promo p {
+      margin: 16px 0 18px;
+      font-size: 18px;
+    }
+
+    .promo button {
+      font-size: 16px;
+      border: 0;
+      border-radius: 10px;
+      background: #fff;
+      color: var(--purple);
+      font-weight: 600;
+      padding: 12px 24px;
+    }
+
+    .contact {
+      display: grid;
+      grid-template-columns: 1fr 0.9fr;
+      gap: 42px;
+      align-items: center;
+      margin: 90px 0 60px;
+      padding: 0 60px;
+    }
+
+    .contact h3 {
+      margin: 0 0 16px;
+      font-size: clamp(34px, 3vw, 46px);
+      font-family: "Playfair Display", serif;
+    }
+
+    .contact p {
+      font-size: 16px;
+      line-height: 1.45;
+      margin: 0 0 22px;
+      max-width: 760px;
+    }
+
+    .fields {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .fields .full {
+      grid-column: 1 / -1;
+    }
+
+    .fields label {
+      font-size: 14px;
+      color: #272034;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .fields input,
+    .fields textarea {
+      width: 100%;
+      border: 1px solid #cecad8;
+      border-radius: 8px;
+      padding: 16px;
+      font: inherit;
+      background: #fff;
+      font-size: 14px;
+    }
+
+    .fields textarea {
+      min-height: 140px;
+      resize: vertical;
+    }
+
+    .send {
+      margin-top: 18px;
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .send button {
+      border: 0;
+      border-radius: 10px;
+      background: #4f25d2;
+      color: #fff;
+      font-size: 15px;
+      padding: 12px 22px;
+    }
+
+    .contact-img {
+      min-height: 640px;
+      border-radius: 8px;
+      background:
+        linear-gradient(140deg, rgba(0,0,0,0.06), rgba(0,0,0,0.08)),
+        url('assets/images/contact_grocery.png') center/cover no-repeat;
+    }
+
+    .footer {
+      background: #e7d6f4;
+      padding: 70px 64px 36px;
+      border-top: 1px solid #dac9ec;
+    }
+
+    .foot-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr 1fr;
+      gap: 38px;
+    }
+
+    .brand-foot {
+      color: var(--purple);
+      font-size: 56px;
+      font-weight: 800;
+      margin: 0 0 12px;
+    }
+
+    .foot-grid h4 {
+      margin: 0 0 12px;
+      font-size: 28px;
+    }
+
+    .foot-grid p,
+    .foot-grid a {
+      display: block;
+      color: #5f586f;
+      text-decoration: none;
+      margin: 0 0 10px;
+      font-size: 18px;
+    }
+
+    .mail {
+      margin-top: 24px;
+      border-top: 1px solid #d3c2e6;
+      padding-top: 16px;
+      font-size: 18px;
+      color: #3e374f;
+      font-weight: 600;
+    }
+
+    .profile-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(17, 11, 28, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 90;
+    }
+
+    .profile-modal.open {
+      display: flex;
+    }
+
+    .profile-dialog {
+      width: min(1200px, 96vw);
+      height: min(92vh, 820px);
+      border-radius: 18px;
+      background: #fff;
+      border: 1px solid #e3d8f4;
+      box-shadow: 0 24px 60px rgba(36, 15, 72, 0.24);
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      overflow: hidden;
+    }
+
+    .profile-left {
+      background: #fbf9ff;
+      border-right: 1px solid #eadff9;
+      padding: 18px;
+      overflow: auto;
+    }
+
+    .profile-right {
+      padding: 18px;
+      overflow: auto;
+      background: #fcfbff;
+    }
+
+    .profile-title {
+      margin: 0 0 10px;
+      font-size: 24px;
+      font-weight: 800;
+      color: #272131;
+    }
+
+    .profile-nav-group {
+      margin-bottom: 14px;
+    }
+
+    .profile-nav-group h4 {
+      margin: 0 0 8px;
+      font-size: 16px;
+      color: #2f2a3a;
+    }
+
+    .profile-nav-item {
+      width: 100%;
+      border: 0;
+      border-radius: 10px;
+      background: transparent;
+      color: #2f2a3a;
+      text-align: left;
+      padding: 10px 12px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-bottom: 6px;
+    }
+
+    .profile-nav-item:hover,
+    .profile-nav-item.active {
+      background: #dff8fb;
+      color: #1c2a30;
+    }
+
+    .profile-pane {
+      display: none;
+    }
+
+    .profile-pane.active {
+      display: block;
+    }
+
+    .profile-card {
+      border-radius: 14px;
+      border: 1px solid #e6dcf3;
+      background: #fff;
+      padding: 16px;
+      margin-bottom: 12px;
+    }
+
+    .profile-avatar-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .profile-avatar-preview {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      border: 2px solid #e6daf7;
+      background: radial-gradient(circle at 30% 20%, #f0d0b4, #8b5b46 62%);
+      background-size: cover;
+      background-position: center;
+    }
+
+    .profile-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(180px, 1fr));
+      gap: 10px;
+    }
+
+    .profile-field {
+      display: grid;
+      gap: 6px;
+    }
+
+    .profile-field label {
+      font-size: 13px;
+      font-weight: 600;
+      color: #47405a;
+    }
+
+    .profile-field input,
+    .profile-field textarea {
+      border-radius: 10px;
+      border: 1px solid #d8cbe9;
+      background: #fff;
+      padding: 10px 12px;
+      font: inherit;
+      font-size: 14px;
+    }
+
+    .profile-field textarea {
+      resize: vertical;
+      min-height: 86px;
+      grid-column: span 2;
+    }
+
+    .profile-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .profile-btn {
+      border: 0;
+      border-radius: 10px;
+      padding: 10px 16px;
+      font: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .profile-btn.primary {
+      background: var(--purple);
+      color: #fff;
+    }
+
+    .profile-btn.secondary {
+      background: #ece0fa;
+      color: var(--purple);
+    }
+
+    .profile-status {
+      display: none;
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 13px;
+      border: 1px solid #ddd4ec;
+      background: #f9f6ff;
+      color: #473d5d;
+    }
+
+    .profile-status.show {
+      display: block;
+    }
+
+    .profile-status.error {
+      background: #ffefef;
+      color: #a12d2d;
+      border-color: #efc7c7;
+    }
+
+    .profile-close {
+      border: 0;
+      background: #f4eafe;
+      color: var(--purple);
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      font-size: 25px;
+      line-height: 1;
+      cursor: pointer;
+      margin-left: auto;
+      display: block;
+    }
+
+    .address-item {
+      border: 1px solid #e5d8f5;
+      border-radius: 10px;
+      padding: 10px 12px;
+      background: #fff;
+      margin-bottom: 8px;
+      display: grid;
+      gap: 8px;
+    }
+
+    .address-item-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .address-item-tag {
+      font-weight: 700;
+      color: #2e253a;
+      font-size: 14px;
+    }
+
+    .address-item-text {
+      color: #655b78;
+      font-size: 13px;
+    }
+
+    .address-item-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    @media (max-width: 1300px) {
+      .logo { font-size: 34px; margin-left: 6px; }
+      .links { font-size: 18px; }
+      .btn { font-size: 16px; }
+      .hero h1 { font-size: 48px; }
+      .hero p { font-size: 18px; }
+      .hero-cta button { font-size: 16px; }
+      .stats strong { font-size: 32px; }
+      .stats span { font-size: 16px; }
+      .cat-card p { font-size: 16px; }
+      .product h3 { font-size: 20px; }
+      .loc, .rate, .price, .off, .old { font-size: 14px; }
+      .contact p { font-size: 15px; }
+      .fields label { font-size: 16px; }
+      .fields input, .fields textarea { font-size: 16px; }
+      .send button { font-size: 18px; }
+      .brand-foot { font-size: 40px; }
+      .foot-grid h4 { font-size: 22px; }
+      .foot-grid p, .foot-grid a, .mail { font-size: 16px; }
+    }
+
+    @media (max-width: 980px) {
+      .top { flex-wrap: wrap; }
+      .brand-block { width: 100%; min-width: 0; }
+      .delivery-value { max-width: 150px; }
+      .search-shell { order: 3; width: 100%; }
+      .links { font-size: 22px; gap: 12px; }
+      .auth { width: 100%; }
+      .btn { flex: 1; }
+      .hero { min-height: 520px; }
+      .hero-content { padding: 70px 26px 150px; }
+      .stats { grid-template-columns: 1fr; gap: 10px; bottom: -120px; }
+      .content { padding: 160px 18px 0; }
+      .row-head { padding: 0 10px; }
+      .categories { grid-template-columns: 1fr; }
+      .verticals-scroll { grid-template-columns: repeat(5, minmax(130px, 1fr)); }
+      .nearby-vendors-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .features { margin-top: 70px; }
+      .products { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+      .contact { grid-template-columns: 1fr; padding: 0; margin-top: 80px; }
+      .contact-img { min-height: 320px; }
+      .footer { padding: 40px 18px 20px; }
+      .foot-grid { grid-template-columns: 1fr 1fr; }
+
+      .auth-dialog {
+        grid-template-columns: 1fr;
+        min-height: auto;
+      }
+
+      .auth-right {
+        min-height: 260px;
+      }
+
+      .auth-title {
+        font-size: 42px;
+      }
+
+      .auth-logo {
+        font-size: 40px;
+      }
+
+      .auth-submit {
+        font-size: 22px;
+      }
+
+      .otp-wrap {
+        margin-top: 28px;
+      }
+
+      .otp-title {
+        font-size: 34px;
+      }
+
+      .otp-sub {
+        font-size: 17px;
+      }
+
+      .search-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .map-toolbar {
+        grid-template-columns: 1fr;
+      }
+
+      .map-frame {
+        height: 320px;
+      }
+
+      .profile-dialog {
+        grid-template-columns: 1fr;
+        height: min(94vh, 900px);
+      }
+
+      .profile-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .profile-field textarea {
+        grid-column: span 1;
+      }
+    }
+
+    @media (max-width: 620px) {
+      .links { font-size: 18px; }
+      .hero h1 { font-size: 42px; }
+      .hero p { font-size: 20px; }
+      .hero-cta button { font-size: 18px; }
+      .verticals-wrap { grid-template-columns: 1fr; }
+      .verticals-scroll, .products { grid-template-columns: 1fr; }
+      .nearby-vendors-list { grid-template-columns: 1fr; }
+      .foot-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header class="top">
+      <div class="brand-block">
+        <a class="logo" href="index.html">Ajeeb</a>
+        <div class="delivery-block">
+          <button type="button" class="delivery-trigger" id="deliveryTrigger">
+            <span class="delivery-inline">
+              <span class="delivery-prefix">Delivery to:</span>
+              <span class="delivery-flip" id="deliveryFlipText">Friend</span>
+              <span class="delivery-value" id="deliveryValueText">Select Address</span>
+            </span>
+            <span class="delivery-arrow">▼</span>
+          </button>
+        </div>
+        <div class="delivery-menu" id="deliveryMenu">
+          <p>Select delivery address</p>
+          <div class="delivery-actions">
+            <button type="button" class="delivery-btn" id="deliveryUseCurrent">Use Current Location</button>
+            <button type="button" class="delivery-btn primary" id="deliverySelectMap">Select from Google Map</button>
+          </div>
+          <div class="delivery-current" id="deliveryCurrent">No address selected</div>
+          <div class="delivery-saved" id="deliverySavedWrap">
+            <h5>Saved addresses</h5>
+            <div class="delivery-saved-list" id="deliverySavedList"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="search-shell" id="searchShell">
+        <label class="search-wrap" aria-label="Search">
+          <span>⌕</span>
+          <input type="text" id="searchInput" placeholder="Search something here">
+          <span>⚙</span>
+        </label>
+        <div class="search-dropdown" id="searchDropdown" aria-label="Popular searches">
+          <p class="search-title">Popular searches</p>
+          <div class="search-grid">
+            <button class="search-item" type="button"><img class="search-thumb" src="assets/images/product_a.png" alt="Milk"><span>Milk</span></button>
+            <button class="search-item" type="button"><img class="search-thumb" src="assets/images/product_b.png" alt="Eggs"><span>Eggs</span></button>
+            <button class="search-item" type="button"><img class="search-thumb" src="assets/images/product_c.png" alt="Bread"><span>Bread</span></button>
+            <button class="search-item" type="button"><img class="search-thumb" src="assets/images/product_d.png" alt="Bananas"><span>Bananas</span></button>
+            <button class="search-item" type="button"><img class="search-thumb" src="assets/images/product_a.png" alt="Chicken breasts"><span>Chicken breasts</span></button>
+            <button class="search-item" type="button"><img class="search-thumb" src="assets/images/product_b.png" alt="Rice"><span>Rice</span></button>
+            <button class="search-item" type="button"><img class="search-thumb" src="assets/images/product_c.png" alt="Cheddar cheese"><span>Cheddar cheese</span></button>
+            <button class="search-item" type="button"><img class="search-thumb" src="assets/images/product_d.png" alt="Pasta"><span>Pasta</span></button>
+            <button class="search-item" type="button"><img class="search-thumb" src="assets/images/product_a.png" alt="Olive oil"><span>Olive oil</span></button>
+            <button class="search-item" type="button"><img class="search-thumb" src="assets/images/product_b.png" alt="Coffee"><span>Coffee</span></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="welcome-user" id="welcomeUser">Welcome</div>
+
+      <div class="actions">
+        <div class="bubble">🛒<span class="dot"></span></div>
+        <div class="bubble">❤</div>
+        <div class="bubble">🔔<span class="dot"></span></div>
+        <div class="bubble">⚙</div>
+        <button class="avatar-btn" id="avatarButton" aria-label="Account">
+          <div class="avatar" id="topAvatar"></div>
+        </button>
+        <div class="avatar-menu" id="avatarMenu">
+          <button type="button" id="openAccountMenu">Account Management</button>
+          <button type="button" id="signOutFromAvatar" class="danger">Sign Out</button>
+        </div>
+      </div>
+    </header>
+
+    <nav class="menu">
+      <div class="links">
+        <a class="active" href="home.html">Home</a>
+        <a href="about.html">About Us</a>
+        <a href="products.html">Products</a>
+        <a href="cart.html">Cart</a>
+        <a href="products.html">Categories</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <div class="auth">
+        <button class="btn btn-ghost" id="openLoginModal">Login</button>
+        <button class="btn btn-solid" id="openRegisterModal">Register</button>
+        <button class="btn btn-ghost" onclick="window.location.href='vendor-auth.html'">Vendor</button>
+        <button class="btn btn-ghost" onclick="window.location.href='admin-auth.html'">Admin</button>
+      </div>
+    </nav>
+
+    <section class="hero">
+      <div class="hero-content">
+        <h1>The best products in our stores</h1>
+        <p>It's easy to buy widgets safely and reliably. Of course at a low price.</p>
+        <div class="hero-cta">
+          <button class="light">Learn More</button>
+          <button class="dark">Get Started</button>
+        </div>
+      </div>
+
+      <div class="stats">
+        <div><strong>1000+</strong><span>Orders</span></div>
+        <div><strong>1000+</strong><span>Users</span></div>
+        <div><strong>4.8 ★</strong><span>Rating</span></div>
+      </div>
+    </section>
+
+    <main class="content">
+      <h2 class="block-title" style="margin-bottom: 0.5em;">Order now</h2>
+      <div class="row-head" style="margin-bottom: 0.5em;">
+        <span style="color: var(--purple); font-weight: 600;">Categories</span>
+        <a href="products.html" style="color:var(--purple);text-decoration:none;font-size:13px;">View All</a>
+      </div>
+      <section class="nearby-vendors" id="nearbyVendorsSection">
+        <div class="nearby-vendors-head">
+          <h3>Vendors near your location</h3>
+          <span class="nearby-vendors-status" id="nearbyVendorsStatus">Select delivery address to load vendors.</span>
+        </div>
+        <div class="nearby-vendors-list" id="nearbyVendorsList"></div>
+      </section>
+      <section class="verticals-wrap" style="margin-bottom: 2.5em;">
+        <button class="arrow" type="button" id="verticalPrev" aria-label="previous">‹</button>
+        <div class="verticals-scroll" id="verticalsScroll">
+          <button class="vertical-chip" type="button" data-vertical-slug="grocery"><div class="thumb" style="background-image:url('assets/images/category_grocery.png');"></div><span>Supermarkets</span></button>
+          <button class="vertical-chip" type="button" data-vertical-slug="pharmacy"><div class="thumb" style="background-image:url('assets/images/product_a.png');"></div><span>Pharmacies</span></button>
+          <button class="vertical-chip" type="button" data-vertical-slug="ramadan"><div class="thumb" style="background-image:url('assets/images/product_b.png');"></div><span>Ramadan</span></button>
+          <button class="vertical-chip" type="button" data-vertical-slug="butchery-seafood"><div class="thumb" style="background-image:url('assets/images/product_c.png');"></div><span>Butchery &amp; Seafood</span></button>
+          <button class="vertical-chip" type="button" data-vertical-slug="pet-shops"><div class="thumb" style="background-image:url('assets/images/product_d.png');"></div><span>Pet Shops</span></button>
+          <button class="vertical-chip" type="button" data-vertical-slug="specialty"><div class="thumb" style="background-image:url('assets/images/category_grocery.png');"></div><span>Specialty</span></button>
+          <button class="vertical-chip" type="button" data-vertical-slug="giving-back"><div class="thumb" style="background-image:url('assets/images/product_a.png');"></div><span>Giving Back</span></button>
+          <button class="vertical-chip" type="button" data-vertical-slug="toys-baby-care"><div class="thumb" style="background-image:url('assets/images/product_b.png');"></div><span>Toys &amp; Baby Care</span></button>
+          <button class="vertical-chip" type="button" data-vertical-slug="flower-shops"><div class="thumb" style="background-image:url('assets/images/product_c.png');"></div><span>Flower Shops</span></button>
+          <button class="vertical-chip" type="button" data-vertical-slug="bakeries-cakes"><div class="thumb" style="background-image:url('assets/images/product_d.png');"></div><span>Bakeries &amp; Cakes</span></button>
+        </div>
+        <button class="arrow" type="button" id="verticalNext" aria-label="next">›</button>
+      </section>
+      <section class="features">
+        <h2 style="font-size:2.2em;margin-bottom:0.2em;">Features</h2>
+        <p class="sub" style="margin-bottom:1.5em;">All New products</p>
+        <div class="products">
+          <article class="product"><div class="photo lem"></div><div class="body"><h3>Mushroom salad</h3><div class="loc">◎ Av Damer,Ryade</div><div class="rate">★★★ 4.8</div><div class="price">$650</div><div><span class="old">$1599</span><span class="off">60% off</span></div></div></article>
+          <article class="product"><div class="photo cher"></div><div class="body"><h3>Mushroom salad</h3><div class="loc">◎ Av Damer,Ryade</div><div class="rate">★★★ 4.8</div><div class="price">$650</div><div><span class="old">$1599</span><span class="off">60% off</span></div></div></article>
+          <article class="product"><div class="photo ora"></div><div class="body"><h3>Mushroom salad</h3><div class="loc">◎ Av Damer,Ryade</div><div class="rate">★★★ 4.8</div><div class="price">$650</div><div><span class="old">$1599</span><span class="off">60% off</span></div></div></article>
+          <article class="product"><div class="photo man"></div><div class="body"><h3>Mushroom salad</h3><div class="loc">◎ Av Damer,Ryade</div><div class="rate">★★★ 4.8</div><div class="price">$650</div><div><span class="old">$1599</span><span class="off">60% off</span></div></div></article>
+          <article class="product"><div class="photo lem"></div><div class="body"><h3>Mushroom salad</h3><div class="loc">◎ Av Damer,Ryade</div><div class="rate">★★★ 4.8</div><div class="price">$650</div><div><span class="old">$1599</span><span class="off">60% off</span></div></div></article>
+          <article class="product"><div class="photo cher"></div><div class="body"><h3>Mushroom salad</h3><div class="loc">◎ Av Damer,Ryade</div><div class="rate">★★★ 4.8</div><div class="price">$650</div><div><span class="old">$1599</span><span class="off">60% off</span></div></div></article>
+          <article class="product"><div class="photo ora"></div><div class="body"><h3>Mushroom salad</h3><div class="loc">◎ Av Damer,Ryade</div><div class="rate">★★★ 4.8</div><div class="price">$650</div><div><span class="old">$1599</span><span class="off">60% off</span></div></div></article>
+          <article class="product"><div class="photo man"></div><div class="body"><h3>Mushroom salad</h3><div class="loc">◎ Av Damer,Ryade</div><div class="rate">★★★ 4.8</div><div class="price">$650</div><div><span class="old">$1599</span><span class="off">60% off</span></div></div></article>
+          <article class="product"><div class="photo lem"></div><div class="body"><h3>Mushroom salad</h3><div class="loc">◎ Av Damer,Ryade</div><div class="rate">★★★ 4.8</div><div class="price">$650</div><div><span class="old">$1599</span><span class="off">60% off</span></div></div></article>
+          <article class="product"><div class="photo cher"></div><div class="body"><h3>Mushroom salad</h3><div class="loc">◎ Av Damer,Ryade</div><div class="rate">★★★ 4.8</div><div class="price">$650</div><div><span class="old">$1599</span><span class="off">60% off</span></div></div></article>
+        </div>
+        <a class="load-more" href="products.html" style="margin:0 auto 18px;display:block;text-align:center;">LOAD MORE</a>
+      </section>
+
+      <section class="promo">
+        <div class="curves"></div>
+        <h3>We have the best offers in our stores</h3>
+        <p>Shop the best offers in stores</p>
+        <button>Shop Now</button>
+      </section>
+
+      <section class="contact" id="contact">
+        <div>
+          <h3>Contact Us</h3>
+          <p>Fill out your data and select the required service and we will respond to you as soon as possible</p>
+          <div class="fields">
+            <div>
+              <label>Email *</label>
+              <input type="email" placeholder="Email">
+            </div>
+            <div>
+              <label>Phone *</label>
+              <input type="text" placeholder="123 123 123">
+            </div>
+            <div class="full">
+              <label>your letter</label>
+              <textarea></textarea>
+            </div>
+          </div>
+          <div class="send"><button>Send message</button></div>
+        </div>
+        <div class="contact-img" aria-label="contact visual"></div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="foot-grid">
+        <div>
+          <h3 class="brand-foot">AJEEB</h3>
+          <p>Our vision is to provide convenience and help increase your sales business.</p>
+        </div>
+        <div>
+          <h4>Pages</h4>
+          <a href="home.html">Home</a>
+          <a href="about.html">About us</a>
+          <a href="products.html">products</a>
+          <a href="cart.html">cart</a>
+        </div>
+        <div>
+          <h4>Community</h4>
+          <a href="favorite.html">Favorite</a>
+          <a href="offers.html">offers</a>
+          <a href="my-order.html">my order</a>
+          <a href="#">Setting</a>
+        </div>
+        <div>
+          <h4>Socials</h4>
+          <a href="#">Discord</a>
+          <a href="#">Instagram</a>
+          <a href="#">Twitter</a>
+          <a href="#">Facebook</a>
+        </div>
+      </div>
+      <div class="mail">Ajeebexample@gmail.com</div>
+    </footer>
+  </div>
+
+  <div class="flash-msg" id="flashMsg" role="status" aria-live="polite"></div>
+
+  <div class="auth-modal" id="loginModal" aria-hidden="true">
+    <div class="auth-dialog" role="dialog" aria-modal="true" aria-label="Login">
+      <button class="auth-close" id="closeLoginModal" aria-label="Close">×</button>
+      <section class="auth-left">
+        <div class="auth-step active" id="loginStep">
+          <a class="auth-logo" href="#">Ajeeb</a>
+          <p class="auth-note">Welcome to <span style="color: var(--purple);">AJEEB</span></p>
+          <h2 class="auth-title">Sign in</h2>
+          <form class="auth-form">
+            <label for="loginPhone">Enter your Phone Number</label>
+            <div class="phone-field focus-line">
+              <span class="phone-prefix">+966</span>
+              <input id="loginPhone" type="tel" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" placeholder="Enter 10 digit number">
+            </div>
+
+            <label for="loginPassword">Enter your Password</label>
+            <input id="loginPassword" type="password" placeholder="Type your password here">
+
+            <div class="auth-meta">
+              <label class="remember-check" for="rememberLogin">
+                <input id="rememberLogin" type="checkbox">
+                <span>Remember me?</span>
+              </label>
+              <span>Forgot Password ?</span>
+            </div>
+
+            <button type="button" class="auth-submit" id="proceedLoginOtp">Login</button>
+            <div class="login-feedback" id="loginFeedback">
+              <div id="loginFeedbackText"></div>
+              <button type="button" class="register-link-btn" id="openRegisterFromLogin">Go to Registration</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="auth-step" id="loginOtpStep">
+          <a class="auth-logo" href="#">Ajeeb</a>
+          <button class="otp-back" id="loginOtpBack" aria-label="Back">‹</button>
+          <div class="otp-wrap">
+            <h3 class="otp-title">OTP Verification</h3>
+            <p class="otp-sub">Please check your SMS <span id="loginOtpPhone">+966XXXXXXXXXX</span> to see the verification code</p>
+            <p class="otp-label">OTP Code</p>
+            <div class="otp-inputs" id="loginOtpInputs">
+              <input type="text" inputmode="numeric" maxlength="1" aria-label="OTP digit 1">
+              <input type="text" inputmode="numeric" maxlength="1" aria-label="OTP digit 2">
+              <input type="text" inputmode="numeric" maxlength="1" aria-label="OTP digit 3">
+              <input type="text" inputmode="numeric" maxlength="1" aria-label="OTP digit 4">
+            </div>
+            <button type="button" class="auth-submit" id="loginOtpSubmit">Login</button>
+            <div class="otp-meta">
+              <span>Resend code to</span>
+              <span>01:26</span>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="auth-right" aria-label="Login visual">
+        <div class="auth-visual"></div>
+      </section>
+    </div>
+  </div>
+
+  <div class="auth-modal" id="registerModal" aria-hidden="true">
+    <div class="auth-dialog" role="dialog" aria-modal="true" aria-label="Register">
+      <button class="auth-close" id="closeRegisterModal" aria-label="Close">×</button>
+      <section class="auth-left">
+        <div class="auth-step active" id="registerStep">
+          <a class="auth-logo" href="#">Ajeeb</a>
+          <p class="auth-note">Welcome to <span style="color: var(--purple);">AJEEB</span></p>
+          <h2 class="auth-title">Register</h2>
+          <form class="auth-form">
+            <label for="regPhone">Enter your Phone Number</label>
+            <div class="phone-field focus-line">
+              <span class="phone-prefix">+966</span>
+              <input id="regPhone" type="tel" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" placeholder="Enter 10 digit number">
+            </div>
+
+            <label for="regPassword">Enter your Password</label>
+            <input id="regPassword" type="password" placeholder="Type your password here">
+
+            <div class="captcha-wrap">
+              <label for="regCaptchaInput">Numeric Captcha <span style="color:#bf3131;">*</span></label>
+              <div class="captcha-row">
+                <div class="captcha-q" id="regCaptchaQuestion">0 + 0</div>
+                <input id="regCaptchaInput" type="text" inputmode="numeric" maxlength="3" placeholder="Answer">
+                <button type="button" class="captcha-refresh" id="refreshRegCaptcha">Refresh</button>
+              </div>
+            </div>
+
+            <div class="location-wrap">
+              <label>Location <span style="color:#bf3131;">*</span></label>
+              <div class="location-display" id="regLocationText">No location selected</div>
+              <div class="location-actions">
+                <button type="button" class="location-btn" id="captureCurrentLocation">Use Current Location</button>
+                <button type="button" class="location-btn primary" id="openMapPicker">Select from Google Map</button>
+              </div>
+            </div>
+
+            <div class="auth-meta">
+              <label class="remember-check" for="rememberMe">
+                <input id="rememberMe" type="checkbox">
+                <span>Remember me?</span>
+              </label>
+              <span>Forgot Password ?</span>
+            </div>
+
+            <button type="button" class="auth-submit" id="proceedOtp">Register</button>
+          </form>
+        </div>
+
+        <div class="auth-step" id="otpStep">
+          <a class="auth-logo" href="#">Ajeeb</a>
+          <button class="otp-back" id="otpBack" aria-label="Back">‹</button>
+          <div class="otp-wrap">
+            <h3 class="otp-title">OTP Verification</h3>
+            <p class="otp-sub">Please check your SMS <span id="otpPhone">+966XXXXXXXXXX</span> to see the verification code</p>
+            <p class="otp-label">OTP Code</p>
+            <div class="otp-inputs" id="otpInputs">
+              <input type="text" inputmode="numeric" maxlength="1" aria-label="OTP digit 1">
+              <input type="text" inputmode="numeric" maxlength="1" aria-label="OTP digit 2">
+              <input type="text" inputmode="numeric" maxlength="1" aria-label="OTP digit 3">
+              <input type="text" inputmode="numeric" maxlength="1" aria-label="OTP digit 4">
+            </div>
+            <button type="button" class="auth-submit" id="registerOtpSubmit">Verify & Register</button>
+            <div class="otp-meta">
+              <span>Resend code to</span>
+              <span id="otpTimer">01:26</span>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="auth-right" aria-label="Registration visual">
+        <div class="auth-visual"></div>
+      </section>
+    </div>
+  </div>
+
+  <div class="map-modal" id="mapPickerModal" aria-hidden="true">
+    <div class="map-dialog" role="dialog" aria-modal="true" aria-label="Select location from map">
+      <div class="map-head">
+        <h3>Fine-tune your location</h3>
+        <button class="map-close" id="closeMapPicker" aria-label="Close">×</button>
+      </div>
+      <div class="map-toolbar">
+        <input type="text" id="mapSearchInput" placeholder="Search city, area, street">
+        <button type="button" id="applyMapSearch">Search</button>
+      </div>
+      <div class="map-mode-badge" id="mapModeBadge">Map mode: Interactive pin drop enabled.</div>
+      <div class="map-frame" id="mapFrame" role="application" aria-label="Interactive map for registration location"></div>
+      <div class="map-footer">
+        <div class="map-coords">
+          <span>Lat:</span>
+          <input type="text" id="mapLat" placeholder="24.7136">
+          <span>Lng:</span>
+          <input type="text" id="mapLng" placeholder="46.6753">
+        </div>
+        <button type="button" class="location-btn primary" id="confirmMapLocation">Confirm pin location</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="profile-modal" id="profileModal" aria-hidden="true">
+    <div class="profile-dialog" role="dialog" aria-modal="true" aria-label="Account profile">
+      <aside class="profile-left">
+        <h2 class="profile-title">Profile</h2>
+
+        <div class="profile-nav-group">
+          <h4>Account</h4>
+          <button class="profile-nav-item active" data-pane="pane-edit-account">Edit Account</button>
+          <button class="profile-nav-item" data-pane="pane-orders">My Orders</button>
+          <button class="profile-nav-item" data-pane="pane-addresses">My Addresses</button>
+          <button class="profile-nav-item" data-pane="pane-favorite">Favourite</button>
+          <button class="profile-nav-item" data-pane="pane-payments">Payment Methods</button>
+        </div>
+
+        <div class="profile-nav-group">
+          <h4>Rewards</h4>
+          <button class="profile-nav-item" data-pane="pane-vouchers">My Vouchers</button>
+          <button class="profile-nav-item" data-pane="pane-refer">Refer a Friend</button>
+        </div>
+
+        <div class="profile-nav-group">
+          <h4>Help</h4>
+          <button class="profile-nav-item" data-pane="pane-faq">FAQs</button>
+          <button class="profile-nav-item" data-pane="pane-terms">Terms & Conditions</button>
+        </div>
+      </aside>
+
+      <section class="profile-right">
+        <button class="profile-close" id="closeProfileModal" aria-label="Close">×</button>
+
+        <div class="profile-pane active" id="pane-edit-account">
+          <div class="profile-card">
+            <div class="profile-avatar-row">
+              <h3 style="margin:0;">Account Management</h3>
+              <div class="profile-avatar-preview" id="profileAvatarPreview"></div>
+            </div>
+            <div class="profile-grid">
+              <div class="profile-field">
+                <label for="profileFullName">Full Name *</label>
+                <input id="profileFullName" type="text" placeholder="Enter full name">
+              </div>
+              <div class="profile-field">
+                <label for="profilePhone">Mobile Number</label>
+                <input id="profilePhone" type="text" readonly>
+              </div>
+              <div class="profile-field">
+                <label for="profileEmail">Email</label>
+                <input id="profileEmail" type="email" placeholder="Enter email">
+              </div>
+              <div class="profile-field">
+                <label for="profileCity">City</label>
+                <input id="profileCity" type="text" placeholder="Enter city">
+              </div>
+              <div class="profile-field">
+                <label for="profileAddress">Address</label>
+                <textarea id="profileAddress" placeholder="Enter full address"></textarea>
+              </div>
+              <div class="profile-field">
+                <label for="profileAvatarUrl">Avatar URL (optional)</label>
+                <input id="profileAvatarUrl" type="url" placeholder="https://example.com/avatar.jpg">
+              </div>
+              <div class="profile-field">
+                <label for="profileAvatarFile">Upload Avatar Image</label>
+                <input id="profileAvatarFile" type="file" accept="image/*">
+              </div>
+            </div>
+            <div class="profile-actions">
+              <button class="profile-btn secondary" id="profileResetBtn" type="button">Reset</button>
+              <button class="profile-btn primary" id="profileSaveBtn" type="button">Save Profile</button>
+            </div>
+            <div class="profile-status" id="profileStatus"></div>
+          </div>
+        </div>
+
+        <div class="profile-pane" id="pane-orders">
+          <div class="profile-card">
+            <h3 style="margin-top:0;">My Orders</h3>
+            <p>You have not made any orders yet.</p>
+            <button class="profile-btn primary" type="button" onclick="window.location.href='products.html'">Start Shopping</button>
+          </div>
+        </div>
+
+        <div class="profile-pane" id="pane-addresses">
+          <div class="profile-card">
+            <h3 style="margin-top:0;">My Addresses</h3>
+            <p>Primary Address: <span id="profileAddressRead">No address saved.</span></p>
+            <div class="profile-grid">
+              <div class="profile-field">
+                <label for="addressTagInput">Address Tag *</label>
+                <input id="addressTagInput" type="text" placeholder="e.g. Mother & father address">
+              </div>
+              <div class="profile-field">
+                <label for="addressValueInput">Selected Address *</label>
+                <input id="addressValueInput" type="text" readonly placeholder="No location selected">
+              </div>
+            </div>
+            <div class="profile-actions" style="justify-content:flex-start;">
+              <button class="profile-btn secondary" type="button" id="captureAddressCurrentBtn">Use Current Location</button>
+              <button class="profile-btn primary" type="button" id="openAddressMapBtn">Select from Google Map</button>
+              <button class="profile-btn primary" type="button" id="saveAddressBtn">Add Address</button>
+            </div>
+            <div id="addressStatus" class="profile-status"></div>
+            <div id="addressListWrap" style="margin-top:12px;"></div>
+          </div>
+        </div>
+
+        <div class="profile-pane" id="pane-favorite">
+          <div class="profile-card">
+            <h3 style="margin-top:0;">Favourite</h3>
+            <p>Manage your favourite products from the favourites page.</p>
+            <button class="profile-btn primary" type="button" onclick="window.location.href='favorite.html'">Open Favourite</button>
+          </div>
+        </div>
+
+        <div class="profile-pane" id="pane-payments">
+          <div class="profile-card">
+            <h3 style="margin-top:0;">Payment Methods</h3>
+            <p>COD is currently enabled. Saved cards and wallets can be added in future release.</p>
+          </div>
+        </div>
+
+        <div class="profile-pane" id="pane-vouchers">
+          <div class="profile-card"><h3 style="margin-top:0;">My Vouchers</h3><p>No vouchers available.</p></div>
+        </div>
+        <div class="profile-pane" id="pane-refer">
+          <div class="profile-card"><h3 style="margin-top:0;">Refer a Friend</h3><p>Referral program will be available soon.</p></div>
+        </div>
+        <div class="profile-pane" id="pane-faq">
+          <div class="profile-card"><h3 style="margin-top:0;">FAQs</h3><p>For support, contact us via the form on this page.</p></div>
+        </div>
+        <div class="profile-pane" id="pane-terms">
+          <div class="profile-card">
+            <h3 style="margin-top:0;">Terms & Conditions</h3>
+            <p>By using Ajeeb platform, you agree to the current terms and policies of service and delivery.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <div class="map-modal" id="addressMapModal" aria-hidden="true">
+    <div class="map-dialog" role="dialog" aria-modal="true" aria-label="Select address from map">
+      <div class="map-head">
+        <h3>Fine-tune your location</h3>
+        <button class="map-close" id="closeAddressMap" aria-label="Close">×</button>
+      </div>
+      <div class="map-toolbar">
+        <input type="text" id="addressMapSearchInput" placeholder="Search city, area, street">
+        <button type="button" id="applyAddressMapSearch">Search</button>
+      </div>
+      <div class="map-mode-badge" id="addressMapModeBadge">Map mode: Interactive pin drop enabled.</div>
+      <div class="map-frame" id="addressMapFrame" role="application" aria-label="Interactive map for address selection"></div>
+      <div class="map-footer">
+        <div class="map-coords">
+          <span>Lat:</span>
+          <input type="text" id="addressMapLat" placeholder="24.7136">
+          <span>Lng:</span>
+          <input type="text" id="addressMapLng" placeholder="46.6753">
+        </div>
+        <button type="button" class="location-btn primary" id="confirmAddressMap">Confirm pin location</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const loginModal = document.getElementById("loginModal");
+      const flashMsg = document.getElementById("flashMsg");
+      const searchShell = document.getElementById("searchShell");
+      const searchInput = document.getElementById("searchInput");
+      const searchDropdown = document.getElementById("searchDropdown");
+      const searchItems = Array.from(document.querySelectorAll(".search-item"));
+      const verticalsScroll = document.getElementById("verticalsScroll");
+      const verticalPrev = document.getElementById("verticalPrev");
+      const verticalNext = document.getElementById("verticalNext");
+      const verticalButtons = Array.from(document.querySelectorAll(".vertical-chip"));
+      const deliveryTrigger = document.getElementById("deliveryTrigger");
+      const deliveryFlipText = document.getElementById("deliveryFlipText");
+      const deliveryValueText = document.getElementById("deliveryValueText");
+      const deliveryMenu = document.getElementById("deliveryMenu");
+      const deliveryUseCurrent = document.getElementById("deliveryUseCurrent");
+      const deliverySelectMap = document.getElementById("deliverySelectMap");
+      const deliveryCurrent = document.getElementById("deliveryCurrent");
+      const deliverySavedWrap = document.getElementById("deliverySavedWrap");
+      const deliverySavedList = document.getElementById("deliverySavedList");
+      const nearbyVendorsStatus = document.getElementById("nearbyVendorsStatus");
+      const nearbyVendorsList = document.getElementById("nearbyVendorsList");
+      const openLoginBtn = document.getElementById("openLoginModal");
+      const avatarButton = document.getElementById("avatarButton");
+      const avatarMenu = document.getElementById("avatarMenu");
+      const openAccountMenu = document.getElementById("openAccountMenu");
+      const signOutFromAvatar = document.getElementById("signOutFromAvatar");
+      const topAvatar = document.getElementById("topAvatar");
+      const closeLoginBtn = document.getElementById("closeLoginModal");
+      const loginPhoneInput = document.getElementById("loginPhone");
+      const loginPasswordInput = document.getElementById("loginPassword");
+      const rememberLogin = document.getElementById("rememberLogin");
+      const loginFeedback = document.getElementById("loginFeedback");
+      const loginFeedbackText = document.getElementById("loginFeedbackText");
+      const openRegisterFromLogin = document.getElementById("openRegisterFromLogin");
+      const welcomeUser = document.getElementById("welcomeUser");
+      const loginStep = document.getElementById("loginStep");
+      const loginOtpStep = document.getElementById("loginOtpStep");
+      const proceedLoginOtp = document.getElementById("proceedLoginOtp");
+      const loginOtpBack = document.getElementById("loginOtpBack");
+      const loginOtpPhone = document.getElementById("loginOtpPhone");
+      const loginOtpInputs = Array.from(document.querySelectorAll("#loginOtpInputs input"));
+      const loginOtpSubmit = document.getElementById("loginOtpSubmit");
+      const modal = document.getElementById("registerModal");
+      const openBtn = document.getElementById("openRegisterModal");
+      const closeBtn = document.getElementById("closeRegisterModal");
+      const phoneInput = document.getElementById("regPhone");
+      const regPasswordInput = document.getElementById("regPassword");
+      const regCaptchaQuestion = document.getElementById("regCaptchaQuestion");
+      const regCaptchaInput = document.getElementById("regCaptchaInput");
+      const refreshRegCaptcha = document.getElementById("refreshRegCaptcha");
+      const regLocationText = document.getElementById("regLocationText");
+      const captureCurrentLocation = document.getElementById("captureCurrentLocation");
+      const openMapPicker = document.getElementById("openMapPicker");
+      const mapPickerModal = document.getElementById("mapPickerModal");
+      const closeMapPicker = document.getElementById("closeMapPicker");
+      const mapSearchInput = document.getElementById("mapSearchInput");
+      const applyMapSearch = document.getElementById("applyMapSearch");
+      const mapModeBadge = document.getElementById("mapModeBadge");
+      const mapFrame = document.getElementById("mapFrame");
+      const mapLat = document.getElementById("mapLat");
+      const mapLng = document.getElementById("mapLng");
+      const confirmMapLocation = document.getElementById("confirmMapLocation");
+      const profileModal = document.getElementById("profileModal");
+      const closeProfileModal = document.getElementById("closeProfileModal");
+      const profileNavItems = Array.from(document.querySelectorAll(".profile-nav-item"));
+      const profilePanes = Array.from(document.querySelectorAll(".profile-pane"));
+      const profileFullName = document.getElementById("profileFullName");
+      const profilePhone = document.getElementById("profilePhone");
+      const profileEmail = document.getElementById("profileEmail");
+      const profileCity = document.getElementById("profileCity");
+      const profileAddress = document.getElementById("profileAddress");
+      const profileAddressRead = document.getElementById("profileAddressRead");
+      const profileAvatarUrl = document.getElementById("profileAvatarUrl");
+      const profileAvatarFile = document.getElementById("profileAvatarFile");
+      const profileAvatarPreview = document.getElementById("profileAvatarPreview");
+      const profileSaveBtn = document.getElementById("profileSaveBtn");
+      const profileResetBtn = document.getElementById("profileResetBtn");
+      const profileStatus = document.getElementById("profileStatus");
+      const addressTagInput = document.getElementById("addressTagInput");
+      const addressValueInput = document.getElementById("addressValueInput");
+      const captureAddressCurrentBtn = document.getElementById("captureAddressCurrentBtn");
+      const openAddressMapBtn = document.getElementById("openAddressMapBtn");
+      const saveAddressBtn = document.getElementById("saveAddressBtn");
+      const addressStatus = document.getElementById("addressStatus");
+      const addressListWrap = document.getElementById("addressListWrap");
+      const addressMapModal = document.getElementById("addressMapModal");
+      const closeAddressMap = document.getElementById("closeAddressMap");
+      const addressMapSearchInput = document.getElementById("addressMapSearchInput");
+      const applyAddressMapSearch = document.getElementById("applyAddressMapSearch");
+      const addressMapModeBadge = document.getElementById("addressMapModeBadge");
+      const addressMapFrame = document.getElementById("addressMapFrame");
+      const addressMapLat = document.getElementById("addressMapLat");
+      const addressMapLng = document.getElementById("addressMapLng");
+      const confirmAddressMap = document.getElementById("confirmAddressMap");
+      const registerStep = document.getElementById("registerStep");
+      const otpStep = document.getElementById("otpStep");
+      const proceedOtp = document.getElementById("proceedOtp");
+      const registerOtpSubmit = document.getElementById("registerOtpSubmit");
+      const otpBack = document.getElementById("otpBack");
+      const otpPhone = document.getElementById("otpPhone");
+      const otpInputs = Array.from(document.querySelectorAll("#otpInputs input"));
+      let selectedLocation = { address: "", latitude: "", longitude: "" };
+      const LOGIN_SESSION_KEY = "ajeeb_logged_in_mobile_session";
+      const LOGIN_PERSIST_KEY = "ajeeb_logged_in_mobile_persist";
+      const LEGACY_LOGIN_KEY = "ajeeb_logged_in_mobile";
+      const REMEMBER_PREF_KEY = "ajeeb_login_remember_pref";
+      const DELIVERY_LOCATION_KEY = "ajeeb_delivery_location";
+      let isLoggedIn = false;
+      let currentLoggedMobile = "";
+      let userProfile = null;
+      let userAddresses = [];
+      let selectedAddressLocation = { address: "", latitude: "", longitude: "" };
+      let selectedDeliveryLocation = { address: "", latitude: "", longitude: "" };
+      let addressMapMode = "profile";
+      const deliveryTags = ["Friend", "Mom", "Dad", "Uncle", "Aunt", "Brother"];
+      let deliveryTagIndex = 0;
+      let deliveryTagTimer = null;
+      let editingAddressId = 0;
+      let pendingAvatarData = "";
+      let pendingAvatarFileName = "";
+      let regCaptchaAnswer = 0;
+      let nearbyVendorsLoading = false;
+      const GOOGLE_MAPS_API_KEY = "AIzaSyCu0hpgfJEd6tCYkz2jDgm2IXbQz_uvubc";
+      const MAP_DEFAULT_CENTER = { lat: 24.7136, lng: 46.6753 };
+      let googleMapsLoader = null;
+      let mapsGeocoder = null;
+      let registerGoogleMap = null;
+      let registerGoogleMarker = null;
+      let addressGoogleMap = null;
+      let addressGoogleMarker = null;
+      let mapAuthFailed = false;
+      let useIframeFallback = false;
+      let registerMapIframe = null;
+      let addressMapIframe = null;
+
+      function updateBodyScrollLock() {
+        const hasOpenModal =
+          modal.classList.contains("open") ||
+          loginModal.classList.contains("open") ||
+          mapPickerModal.classList.contains("open") ||
+          addressMapModal.classList.contains("open") ||
+          profileModal.classList.contains("open");
+        document.body.style.overflow = hasOpenModal ? "hidden" : "";
+      }
+
+      let flashTimer = null;
+      function showFlash(message, isError) {
+        flashMsg.textContent = message;
+        flashMsg.classList.add("show");
+        flashMsg.classList.toggle("error", Boolean(isError));
+        clearTimeout(flashTimer);
+        flashTimer = setTimeout(function () {
+          flashMsg.classList.remove("show");
+          flashMsg.classList.remove("error");
+        }, 2400);
+      }
+
+      function loadDeliveryLocation() {
+        try {
+          const raw = localStorage.getItem(DELIVERY_LOCATION_KEY);
+          if (!raw) return;
+          const parsed = JSON.parse(raw);
+          if (parsed && parsed.address) {
+            selectedDeliveryLocation = {
+              address: String(parsed.address || ""),
+              latitude: String(parsed.latitude || ""),
+              longitude: String(parsed.longitude || "")
+            };
+          }
+        } catch (err) {
+          selectedDeliveryLocation = { address: "", latitude: "", longitude: "" };
+        }
+      }
+
+      function saveDeliveryLocation() {
+        localStorage.setItem(DELIVERY_LOCATION_KEY, JSON.stringify(selectedDeliveryLocation));
+      }
+
+      function startDeliveryTagFlip() {
+        if (deliveryTagTimer) return;
+        deliveryFlipText.textContent = deliveryTags[deliveryTagIndex];
+        deliveryTagTimer = setInterval(function () {
+          deliveryTagIndex = (deliveryTagIndex + 1) % deliveryTags.length;
+          deliveryFlipText.textContent = deliveryTags[deliveryTagIndex];
+          deliveryFlipText.style.animation = "none";
+          void deliveryFlipText.offsetWidth;
+          deliveryFlipText.style.animation = "";
+        }, 1900);
+      }
+
+      function renderDeliverySavedAddresses() {
+        if (!isLoggedIn) {
+          deliverySavedWrap.style.display = "none";
+          return;
+        }
+        deliverySavedWrap.style.display = "grid";
+        if (!userAddresses.length) {
+          deliverySavedList.innerHTML = '<p class="delivery-saved-empty">No saved addresses yet. Add from Profile → My Addresses.</p>';
+          return;
+        }
+        deliverySavedList.innerHTML = userAddresses.map(function (item) {
+          const label = item.address || "";
+          const shortAddress = label.length > 70 ? (label.slice(0, 70) + "...") : label;
+          return `<button type="button" class="delivery-saved-btn" data-delivery-address-id="${item.id}"><strong>${item.tag || "Address"}</strong>${shortAddress}</button>`;
+        }).join("");
+      }
+
+      function renderNearbyVendors(rows) {
+        if (!Array.isArray(rows) || !rows.length) {
+          nearbyVendorsList.innerHTML = '<article class="nearby-vendor-card"><h4>No vendors available</h4><p class="nearby-vendor-meta">No active vendors currently deliver to this selected address.</p></article>';
+          return;
+        }
+        nearbyVendorsList.innerHTML = rows.map(function (vendor) {
+          const radius = Number(vendor.deliveryRadiusKm || 0);
+          const distance = Number(vendor.distanceKm || 0);
+          return `
+            <article class="nearby-vendor-card">
+              <h4>${vendor.businessName || "Vendor"}</h4>
+              <p class="nearby-vendor-meta">${vendor.city || ""}</p>
+              <p class="nearby-vendor-meta">${vendor.locationAddress || ""}</p>
+              <p class="nearby-vendor-meta">Distance: ${distance.toFixed(2)} KM | Radius: ${radius} KM</p>
+            </article>
+          `;
+        }).join("");
+      }
+
+      async function refreshNearbyVendors() {
+        if (nearbyVendorsLoading) return;
+        const lat = Number(selectedDeliveryLocation.latitude);
+        const lng = Number(selectedDeliveryLocation.longitude);
+        if (!Number.isFinite(lat) || !Number.isFinite(lng)) {
+          nearbyVendorsStatus.textContent = "Select delivery address to load vendors.";
+          nearbyVendorsList.innerHTML = '<article class="nearby-vendor-card"><h4>Location required</h4><p class="nearby-vendor-meta">Use current location, map selection, or saved addresses.</p></article>';
+          return;
+        }
+        nearbyVendorsLoading = true;
+        nearbyVendorsStatus.textContent = "Loading nearby vendors...";
+        try {
+          const response = await fetch("/api/vendors/nearby?lat=" + encodeURIComponent(lat) + "&lng=" + encodeURIComponent(lng));
+          const data = await response.json().catch(function () { return {}; });
+          if (!response.ok) {
+            throw new Error(data.error || "Unable to load vendors.");
+          }
+          const vendors = Array.isArray(data.vendors) ? data.vendors : [];
+          nearbyVendorsStatus.textContent = vendors.length + " vendor(s) can deliver to selected location.";
+          renderNearbyVendors(vendors);
+        } catch (err) {
+          nearbyVendorsStatus.textContent = "Failed to load nearby vendors.";
+          nearbyVendorsList.innerHTML = '<article class="nearby-vendor-card"><h4>Service unavailable</h4><p class="nearby-vendor-meta">Please try again.</p></article>';
+        } finally {
+          nearbyVendorsLoading = false;
+        }
+      }
+
+      function renderDeliveryLocation() {
+        const text = selectedDeliveryLocation.address || "Select Address";
+        deliveryValueText.textContent = text;
+        deliveryCurrent.textContent = selectedDeliveryLocation.address
+          ? text
+          : "No address selected";
+        renderDeliverySavedAddresses();
+        refreshNearbyVendors();
+      }
+
+      function showProfileStatus(message, isError) {
+        profileStatus.textContent = message;
+        profileStatus.classList.add("show");
+        profileStatus.classList.toggle("error", Boolean(isError));
+      }
+
+      function applyAvatar(url) {
+        const safeUrl = String(url || "").trim();
+        const background = safeUrl
+          ? `linear-gradient(rgba(0,0,0,0.08), rgba(0,0,0,0.08)), url('${safeUrl.replace(/'/g, "\\'")}') center/cover no-repeat`
+          : "radial-gradient(circle at 30% 20%, #f0d0b4, #8b5b46 62%)";
+        topAvatar.style.background = background;
+        profileAvatarPreview.style.background = background;
+      }
+
+      function applyProfileToForm(profile) {
+        userProfile = profile || null;
+        const p = profile || {};
+        if (isLoggedIn) {
+          const welcomeLabel = (p.fullName && String(p.fullName).trim()) ? p.fullName.trim() : (currentLoggedMobile || "");
+          if (welcomeLabel) {
+            welcomeUser.textContent = "Welcome " + welcomeLabel;
+            welcomeUser.classList.add("show");
+          }
+        }
+        profileFullName.value = p.fullName || "";
+        profilePhone.value = p.phone || currentLoggedMobile || "";
+        profileEmail.value = p.email || "";
+        profileCity.value = p.city || "";
+        profileAddress.value = p.address || "";
+        profileAddressRead.textContent = p.address || "No address saved.";
+        profileAvatarUrl.value = p.avatarUrl || "";
+        applyAvatar(p.avatarUrl || "");
+      }
+
+      function getActiveLoggedMobile() {
+        const persistedMobile = localStorage.getItem(LOGIN_PERSIST_KEY);
+        const sessionMobile = sessionStorage.getItem(LOGIN_SESSION_KEY);
+        const legacyMobile = localStorage.getItem(LEGACY_LOGIN_KEY);
+        return persistedMobile || sessionMobile || legacyMobile || "";
+      }
+
+      async function loadUserProfile() {
+        const mobile = getActiveLoggedMobile();
+        if (!mobile) return;
+        try {
+          const response = await fetch("/api/user/profile?phone=" + encodeURIComponent(mobile));
+          const data = await response.json().catch(function () { return {}; });
+          if (response.ok && data.profile) {
+            applyProfileToForm(data.profile);
+          } else {
+            applyProfileToForm({ phone: mobile });
+          }
+        } catch (err) {
+          applyProfileToForm({ phone: mobile });
+        }
+        await loadUserAddresses();
+      }
+
+      async function saveUserProfile() {
+        const mobile = getActiveLoggedMobile();
+        if (!mobile) {
+          showProfileStatus("Please login first.", true);
+          return;
+        }
+        if (!profileFullName.value.trim()) {
+          showProfileStatus("Full name is required.", true);
+          profileFullName.focus();
+          return;
+        }
+        try {
+          let avatarUrlValue = profileAvatarUrl.value.trim();
+          if (pendingAvatarData) {
+            const avatarResp = await fetch("/api/user/avatar", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                phone: mobile,
+                fileName: pendingAvatarFileName || "avatar.png",
+                fileBase64: pendingAvatarData
+              })
+            });
+            const avatarData = await avatarResp.json().catch(function () { return {}; });
+            if (!avatarResp.ok) {
+              showProfileStatus(avatarData.error || "Unable to upload avatar.", true);
+              return;
+            }
+            avatarUrlValue = avatarData.avatarUrl || avatarUrlValue;
+          }
+
+          const response = await fetch("/api/user/profile/update", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              phone: mobile,
+              fullName: profileFullName.value.trim(),
+              email: profileEmail.value.trim(),
+              city: profileCity.value.trim(),
+              address: profileAddress.value.trim(),
+              avatarUrl: avatarUrlValue
+            })
+          });
+          const data = await response.json().catch(function () { return {}; });
+          if (!response.ok) {
+            showProfileStatus(data.error || "Unable to save profile.", true);
+            return;
+          }
+          applyProfileToForm(data.profile || {
+            phone: mobile,
+            fullName: profileFullName.value.trim(),
+            email: profileEmail.value.trim(),
+            city: profileCity.value.trim(),
+            address: profileAddress.value.trim(),
+            avatarUrl: avatarUrlValue
+          });
+          profileAvatarUrl.value = avatarUrlValue;
+          pendingAvatarData = "";
+          pendingAvatarFileName = "";
+          if (profileAvatarFile) profileAvatarFile.value = "";
+          showProfileStatus("Profile updated successfully.", false);
+          showFlash("Profile updated successfully.", false);
+        } catch (err) {
+          showProfileStatus("Profile service unavailable.", true);
+        }
+      }
+
+      function switchProfilePane(paneId) {
+        profileNavItems.forEach(function (item) {
+          item.classList.toggle("active", item.dataset.pane === paneId);
+        });
+        profilePanes.forEach(function (pane) {
+          pane.classList.toggle("active", pane.id === paneId);
+        });
+      }
+
+      function openProfileModal() {
+        if (!isLoggedIn) {
+          showFlash("Please login first.", true);
+          openLoginModal();
+          return;
+        }
+        profileStatus.classList.remove("show");
+        profileStatus.classList.remove("error");
+        addressStatus.classList.remove("show");
+        addressStatus.classList.remove("error");
+        resetAddressForm();
+        switchProfilePane("pane-edit-account");
+        profileModal.classList.add("open");
+        profileModal.setAttribute("aria-hidden", "false");
+        updateBodyScrollLock();
+        loadUserProfile();
+      }
+
+      function closeProfile() {
+        profileModal.classList.remove("open");
+        profileModal.setAttribute("aria-hidden", "true");
+        updateBodyScrollLock();
+      }
+
+      function showAddressStatus(message, isError) {
+        addressStatus.textContent = message;
+        addressStatus.classList.add("show");
+        addressStatus.classList.toggle("error", Boolean(isError));
+      }
+
+      function renderSelectedAddressLocation() {
+        if (!selectedAddressLocation.address) {
+          addressValueInput.value = "";
+          return;
+        }
+        const coords = selectedAddressLocation.latitude && selectedAddressLocation.longitude
+          ? ` (${selectedAddressLocation.latitude}, ${selectedAddressLocation.longitude})`
+          : "";
+        addressValueInput.value = selectedAddressLocation.address + coords;
+      }
+
+      function loadGoogleMapsApi() {
+        if (window.google && window.google.maps) {
+          return Promise.resolve(window.google.maps);
+        }
+        if (googleMapsLoader) {
+          return googleMapsLoader;
+        }
+        googleMapsLoader = new Promise(function (resolve, reject) {
+          window.gm_authFailure = function () {
+            mapAuthFailed = true;
+            useIframeFallback = true;
+            reject(new Error("Google Maps authorization failed."));
+          };
+          const callbackName = "__ajeebGoogleMapsInit";
+          window[callbackName] = function () {
+            if (mapAuthFailed) {
+              reject(new Error("Google Maps authorization failed."));
+              return;
+            }
+            resolve(window.google.maps);
+            window[callbackName] = null;
+          };
+          const script = document.createElement("script");
+          script.src = "https://maps.googleapis.com/maps/api/js?key=" + encodeURIComponent(GOOGLE_MAPS_API_KEY) + "&libraries=places&callback=" + callbackName;
+          script.async = true;
+          script.defer = true;
+          script.onerror = function () {
+            reject(new Error("Google Maps script failed to load."));
+          };
+          document.head.appendChild(script);
+        });
+        return googleMapsLoader;
+      }
+
+      function ensureMapIframe(target) {
+        if (target === "register") {
+          if (!registerMapIframe) {
+            registerMapIframe = document.createElement("iframe");
+            registerMapIframe.className = "map-frame";
+            registerMapIframe.loading = "lazy";
+            registerMapIframe.referrerPolicy = "no-referrer-when-downgrade";
+            mapFrame.innerHTML = "";
+            mapFrame.appendChild(registerMapIframe);
+          }
+          setMapModeBadge("register", true);
+          return registerMapIframe;
+        }
+        if (!addressMapIframe) {
+          addressMapIframe = document.createElement("iframe");
+          addressMapIframe.className = "map-frame";
+          addressMapIframe.loading = "lazy";
+          addressMapIframe.referrerPolicy = "no-referrer-when-downgrade";
+          addressMapFrame.innerHTML = "";
+          addressMapFrame.appendChild(addressMapIframe);
+        }
+        setMapModeBadge("address", true);
+        return addressMapIframe;
+      }
+
+      function fallbackMapQuery(target, query) {
+        const frame = ensureMapIframe(target);
+        const q = encodeURIComponent(query || "Riyadh Saudi Arabia");
+        frame.src = "https://maps.google.com/maps?q=" + q + "&z=14&output=embed";
+      }
+
+      function fallbackMapCoords(target, lat, lng) {
+        const frame = ensureMapIframe(target);
+        frame.src = "https://maps.google.com/maps?q=" + encodeURIComponent(lat + "," + lng) + "&z=15&output=embed";
+      }
+
+      function setMapModeBadge(target, isFallback) {
+        const badge = target === "address" ? addressMapModeBadge : mapModeBadge;
+        if (!badge) return;
+        badge.classList.toggle("fallback", Boolean(isFallback));
+        badge.textContent = isFallback
+          ? "Map mode: Basic fallback map (pin drop disabled)."
+          : "Map mode: Interactive pin drop enabled.";
+      }
+
+      function isUsingIframeMap(target) {
+        const container = target === "address" ? addressMapFrame : mapFrame;
+        return Boolean(container && container.querySelector("iframe"));
+      }
+
+      function formatCoord(value) {
+        const num = Number(value);
+        if (!Number.isFinite(num)) return "";
+        return num.toFixed(6);
+      }
+
+      function reverseGeocode(lat, lng, onSuccess) {
+        if (!mapsGeocoder) return;
+        mapsGeocoder.geocode({ location: { lat: Number(lat), lng: Number(lng) } }, function (results, status) {
+          if (status === "OK" && results && results[0] && typeof onSuccess === "function") {
+            onSuccess(results[0].formatted_address);
+          }
+        });
+      }
+
+      function parseLatLng(latText, lngText) {
+        const lat = Number(latText);
+        const lng = Number(lngText);
+        if (!Number.isFinite(lat) || !Number.isFinite(lng)) return null;
+        if (lat < -90 || lat > 90 || lng < -180 || lng > 180) return null;
+        return { lat: lat, lng: lng };
+      }
+
+      function placeOrMoveMarker(mapObj, marker, position, onDragEnd) {
+        if (!marker) {
+          marker = new google.maps.Marker({
+            map: mapObj,
+            position: position,
+            draggable: true
+          });
+          marker.addListener("dragend", function (event) {
+            if (typeof onDragEnd === "function") {
+              onDragEnd(event.latLng.lat(), event.latLng.lng());
+            }
+          });
+        } else {
+          marker.setPosition(position);
+        }
+        mapObj.panTo(position);
+        return marker;
+      }
+
+      async function ensureGoogleMapsReady() {
+        if (useIframeFallback) {
+          throw new Error("Using iframe fallback.");
+        }
+        await loadGoogleMapsApi();
+        if (mapAuthFailed || !window.google || !window.google.maps) {
+          useIframeFallback = true;
+          throw new Error("Google Maps unavailable.");
+        }
+        if (!mapsGeocoder) {
+          mapsGeocoder = new google.maps.Geocoder();
+        }
+        if (!registerGoogleMap) {
+          registerGoogleMap = new google.maps.Map(mapFrame, {
+            center: MAP_DEFAULT_CENTER,
+            zoom: 13,
+            mapTypeControl: false,
+            streetViewControl: false,
+            fullscreenControl: false
+          });
+          registerGoogleMap.addListener("click", function (event) {
+            setRegisterMarker(event.latLng.lat(), event.latLng.lng(), true);
+          });
+        }
+        if (!addressGoogleMap) {
+          addressGoogleMap = new google.maps.Map(addressMapFrame, {
+            center: MAP_DEFAULT_CENTER,
+            zoom: 13,
+            mapTypeControl: false,
+            streetViewControl: false,
+            fullscreenControl: false
+          });
+          addressGoogleMap.addListener("click", function (event) {
+            setAddressMarker(event.latLng.lat(), event.latLng.lng(), true);
+          });
+        }
+      }
+
+      function setRegisterMarker(lat, lng, withAddressUpdate) {
+        if (!registerGoogleMap) return;
+        const position = { lat: Number(lat), lng: Number(lng) };
+        registerGoogleMarker = placeOrMoveMarker(registerGoogleMap, registerGoogleMarker, position, function (dragLat, dragLng) {
+          setRegisterMarker(dragLat, dragLng, true);
+        });
+        mapLat.value = formatCoord(position.lat);
+        mapLng.value = formatCoord(position.lng);
+        if (withAddressUpdate) {
+          reverseGeocode(position.lat, position.lng, function (address) {
+            mapSearchInput.value = address;
+          });
+        }
+      }
+
+      function setAddressMarker(lat, lng, withAddressUpdate) {
+        if (!addressGoogleMap) return;
+        const position = { lat: Number(lat), lng: Number(lng) };
+        addressGoogleMarker = placeOrMoveMarker(addressGoogleMap, addressGoogleMarker, position, function (dragLat, dragLng) {
+          setAddressMarker(dragLat, dragLng, true);
+        });
+        addressMapLat.value = formatCoord(position.lat);
+        addressMapLng.value = formatCoord(position.lng);
+        if (withAddressUpdate) {
+          reverseGeocode(position.lat, position.lng, function (address) {
+            addressMapSearchInput.value = address;
+          });
+        }
+      }
+
+      function geocodeAddress(query) {
+        return new Promise(function (resolve, reject) {
+          if (!mapsGeocoder) {
+            reject(new Error("Geocoder not ready."));
+            return;
+          }
+          mapsGeocoder.geocode({ address: query }, function (results, status) {
+            if (status === "OK" && results && results[0]) {
+              resolve(results[0]);
+              return;
+            }
+            if (status === "REQUEST_DENIED" || status === "OVER_DAILY_LIMIT") {
+              useIframeFallback = true;
+            }
+            reject(new Error("Location not found."));
+          });
+        });
+      }
+
+      async function setAddressMapByQuery(query) {
+        const finalQuery = (query || "Riyadh Saudi Arabia").trim();
+        addressMapSearchInput.value = finalQuery;
+        if (useIframeFallback) {
+          fallbackMapQuery("address", finalQuery);
+          setMapModeBadge("address", true);
+          return;
+        }
+        await ensureGoogleMapsReady();
+        const result = await geocodeAddress(finalQuery);
+        if (useIframeFallback) {
+          fallbackMapQuery("address", finalQuery);
+          setMapModeBadge("address", true);
+          return;
+        }
+        const location = result.geometry.location;
+        addressGoogleMap.setZoom(15);
+        setAddressMarker(location.lat(), location.lng(), false);
+        addressMapSearchInput.value = result.formatted_address || finalQuery;
+      }
+
+      async function setAddressMapByCoords(lat, lng) {
+        if (useIframeFallback) {
+          fallbackMapCoords("address", lat, lng);
+          setMapModeBadge("address", true);
+          return;
+        }
+        await ensureGoogleMapsReady();
+        addressGoogleMap.setZoom(15);
+        setAddressMarker(lat, lng, true);
+      }
+
+      async function openAddressMapModal(mode) {
+        addressMapMode = mode || "profile";
+        const source = addressMapMode === "delivery" ? selectedDeliveryLocation : selectedAddressLocation;
+        addressMapModal.classList.add("open");
+        addressMapModal.setAttribute("aria-hidden", "false");
+        setMapModeBadge("address", useIframeFallback);
+        if (source.address) {
+          addressMapSearchInput.value = source.address;
+        }
+        try {
+          await ensureGoogleMapsReady();
+          if (source.latitude && source.longitude) {
+            await setAddressMapByCoords(source.latitude, source.longitude);
+          } else {
+            await setAddressMapByQuery(addressMapSearchInput.value || "Riyadh Saudi Arabia");
+          }
+        } catch (err) {
+          useIframeFallback = true;
+          setMapModeBadge("address", true);
+          if (source.latitude && source.longitude) {
+            fallbackMapCoords("address", source.latitude, source.longitude);
+          } else {
+            fallbackMapQuery("address", addressMapSearchInput.value || "Riyadh Saudi Arabia");
+          }
+          showFlash("Google Maps API is blocked. Using basic map fallback.", true);
+        }
+        updateBodyScrollLock();
+      }
+
+      function closeAddressMapModal() {
+        addressMapModal.classList.remove("open");
+        addressMapModal.setAttribute("aria-hidden", "true");
+        updateBodyScrollLock();
+      }
+
+      function resetAddressForm() {
+        editingAddressId = 0;
+        addressTagInput.value = "";
+        selectedAddressLocation = { address: "", latitude: "", longitude: "" };
+        renderSelectedAddressLocation();
+      }
+
+      function renderAddressList() {
+        profileAddressRead.textContent = userAddresses.length ? (userAddresses[0].address || "No address saved.") : "No address saved.";
+        if (!userAddresses.length) {
+          addressListWrap.innerHTML = '<p class="address-item-text">No addresses saved yet.</p>';
+          return;
+        }
+        addressListWrap.innerHTML = userAddresses.map(function (item) {
+          return `
+            <article class="address-item">
+              <div class="address-item-head">
+                <div>
+                  <div class="address-item-tag">${item.isDefault ? "✓ " : ""}${item.tag}</div>
+                  <div class="address-item-text">${item.address}</div>
+                </div>
+                <div class="address-item-actions">
+                  <button type="button" class="profile-btn secondary" data-address-action="edit" data-id="${item.id}">Edit</button>
+                  <button type="button" class="profile-btn secondary" data-address-action="default" data-id="${item.id}">Set Default</button>
+                  <button type="button" class="profile-btn secondary" data-address-action="delete" data-id="${item.id}">Delete</button>
+                </div>
+              </div>
+            </article>
+          `;
+        }).join("");
+      }
+
+      async function loadUserAddresses() {
+        const mobile = getActiveLoggedMobile();
+        if (!mobile) return;
+        try {
+          const response = await fetch("/api/user/addresses?phone=" + encodeURIComponent(mobile));
+          const data = await response.json().catch(function () { return {}; });
+          userAddresses = response.ok && Array.isArray(data.addresses) ? data.addresses : [];
+          renderAddressList();
+          renderDeliverySavedAddresses();
+        } catch (err) {
+          userAddresses = [];
+          renderAddressList();
+          renderDeliverySavedAddresses();
+        }
+      }
+
+      function openSearchDropdown() {
+        searchDropdown.classList.add("open");
+      }
+
+      function closeSearchDropdown() {
+        searchDropdown.classList.remove("open");
+      }
+
+      function renderSelectedLocation() {
+        if (!selectedLocation.address) {
+          regLocationText.textContent = "No location selected";
+          return;
+        }
+        const coords = selectedLocation.latitude && selectedLocation.longitude
+          ? ` (${selectedLocation.latitude}, ${selectedLocation.longitude})`
+          : "";
+        regLocationText.textContent = selectedLocation.address + coords;
+      }
+
+      async function setMapByQuery(query) {
+        const finalQuery = (query || "Riyadh Saudi Arabia").trim();
+        mapSearchInput.value = finalQuery;
+        if (useIframeFallback) {
+          fallbackMapQuery("register", finalQuery);
+          setMapModeBadge("register", true);
+          return;
+        }
+        await ensureGoogleMapsReady();
+        const result = await geocodeAddress(finalQuery);
+        if (useIframeFallback) {
+          fallbackMapQuery("register", finalQuery);
+          setMapModeBadge("register", true);
+          return;
+        }
+        const location = result.geometry.location;
+        registerGoogleMap.setZoom(15);
+        setRegisterMarker(location.lat(), location.lng(), false);
+        mapSearchInput.value = result.formatted_address || finalQuery;
+      }
+
+      async function setMapByCoords(lat, lng) {
+        if (useIframeFallback) {
+          fallbackMapCoords("register", lat, lng);
+          setMapModeBadge("register", true);
+          return;
+        }
+        await ensureGoogleMapsReady();
+        registerGoogleMap.setZoom(15);
+        setRegisterMarker(lat, lng, true);
+      }
+
+      async function openMapModal() {
+        mapPickerModal.classList.add("open");
+        mapPickerModal.setAttribute("aria-hidden", "false");
+        setMapModeBadge("register", useIframeFallback);
+        if (selectedLocation.address) {
+          mapSearchInput.value = selectedLocation.address;
+        }
+        try {
+          await ensureGoogleMapsReady();
+          if (selectedLocation.latitude && selectedLocation.longitude) {
+            mapLat.value = selectedLocation.latitude;
+            mapLng.value = selectedLocation.longitude;
+            await setMapByCoords(selectedLocation.latitude, selectedLocation.longitude);
+          } else {
+            await setMapByQuery(mapSearchInput.value || "Riyadh Saudi Arabia");
+          }
+        } catch (err) {
+          useIframeFallback = true;
+          setMapModeBadge("register", true);
+          if (selectedLocation.latitude && selectedLocation.longitude) {
+            fallbackMapCoords("register", selectedLocation.latitude, selectedLocation.longitude);
+          } else {
+            fallbackMapQuery("register", mapSearchInput.value || "Riyadh Saudi Arabia");
+          }
+          showFlash("Google Maps API is blocked. Using basic map fallback.", true);
+        }
+        updateBodyScrollLock();
+      }
+
+      function closeMapModal() {
+        mapPickerModal.classList.remove("open");
+        mapPickerModal.setAttribute("aria-hidden", "true");
+        updateBodyScrollLock();
+      }
+
+      function setLoggedInState(mobile, rememberMe) {
+        isLoggedIn = true;
+        currentLoggedMobile = mobile;
+        openLoginBtn.textContent = "Logout";
+        welcomeUser.textContent = "Welcome " + mobile;
+        welcomeUser.classList.add("show");
+        if (rememberMe) {
+          localStorage.setItem(LOGIN_PERSIST_KEY, mobile);
+          sessionStorage.removeItem(LOGIN_SESSION_KEY);
+        } else {
+          sessionStorage.setItem(LOGIN_SESSION_KEY, mobile);
+          localStorage.removeItem(LOGIN_PERSIST_KEY);
+        }
+        localStorage.removeItem(LEGACY_LOGIN_KEY);
+        localStorage.setItem(REMEMBER_PREF_KEY, rememberMe ? "1" : "0");
+        loadUserProfile();
+      }
+
+      function setLoggedOutState() {
+        isLoggedIn = false;
+        currentLoggedMobile = "";
+        openLoginBtn.textContent = "Login";
+        welcomeUser.classList.remove("show");
+        sessionStorage.removeItem(LOGIN_SESSION_KEY);
+        localStorage.removeItem(LOGIN_PERSIST_KEY);
+        localStorage.removeItem(LEGACY_LOGIN_KEY);
+        userProfile = null;
+        userAddresses = [];
+        pendingAvatarData = "";
+        pendingAvatarFileName = "";
+        applyProfileToForm(null);
+        renderAddressList();
+        renderDeliverySavedAddresses();
+        resetAddressForm();
+        closeProfile();
+        avatarMenu.classList.remove("open");
+      }
+
+      function restoreLoginState() {
+        const persistedMobile = localStorage.getItem(LOGIN_PERSIST_KEY);
+        const sessionMobile = sessionStorage.getItem(LOGIN_SESSION_KEY);
+        const legacyMobile = localStorage.getItem(LEGACY_LOGIN_KEY);
+        const savedMobile = persistedMobile || sessionMobile || legacyMobile;
+        if (savedMobile) {
+          setLoggedInState(savedMobile, Boolean(persistedMobile || legacyMobile));
+        } else {
+          setLoggedOutState();
+        }
+        const rememberPref = localStorage.getItem(REMEMBER_PREF_KEY);
+        rememberLogin.checked = rememberPref === "1";
+      }
+
+      function isBackForwardNavigation(event) {
+        const navEntries = performance.getEntriesByType && performance.getEntriesByType("navigation");
+        const navType = navEntries && navEntries[0] ? navEntries[0].type : "";
+        return Boolean((event && event.persisted) || navType === "back_forward");
+      }
+
+      function createHomeBackstopAfterLogin() {
+        try {
+          const url = window.location.pathname.endsWith("home.html") ? "home.html" : window.location.pathname + window.location.search + window.location.hash;
+          window.history.pushState({ ajeebLoginMarker: Date.now() }, "", url);
+        } catch (err) {
+          // no-op for browsers that restrict history operations
+        }
+      }
+
+      function generateRegisterCaptcha() {
+        const a = Math.floor(Math.random() * 9) + 1;
+        const b = Math.floor(Math.random() * 9) + 1;
+        regCaptchaAnswer = a + b;
+        regCaptchaQuestion.textContent = a + " + " + b;
+      }
+
+      function openLoginModal() {
+        loginModal.classList.add("open");
+        loginModal.setAttribute("aria-hidden", "false");
+        updateBodyScrollLock();
+        loginStep.classList.add("active");
+        loginOtpStep.classList.remove("active");
+        loginPhoneInput.focus();
+      }
+
+      function closeLoginModal() {
+        loginModal.classList.remove("open");
+        loginModal.setAttribute("aria-hidden", "true");
+        loginStep.classList.add("active");
+        loginOtpStep.classList.remove("active");
+        loginPhoneInput.value = "";
+        loginPasswordInput.value = "";
+        loginFeedback.classList.remove("show");
+        loginOtpInputs.forEach(function (input) { input.value = ""; });
+        updateBodyScrollLock();
+      }
+
+      function openModal() {
+        modal.classList.add("open");
+        modal.setAttribute("aria-hidden", "false");
+        updateBodyScrollLock();
+        registerStep.classList.add("active");
+        otpStep.classList.remove("active");
+        generateRegisterCaptcha();
+        regCaptchaInput.value = "";
+        phoneInput.focus();
+      }
+
+      function closeModal() {
+        modal.classList.remove("open");
+        modal.setAttribute("aria-hidden", "true");
+        updateBodyScrollLock();
+        registerStep.classList.add("active");
+        otpStep.classList.remove("active");
+        phoneInput.value = "";
+        regPasswordInput.value = "";
+        regCaptchaInput.value = "";
+        selectedLocation = { address: "", latitude: "", longitude: "" };
+        renderSelectedLocation();
+        otpInputs.forEach(function (input) { input.value = ""; });
+      }
+
+      openLoginBtn.addEventListener("click", function () {
+        if (isLoggedIn) {
+          setLoggedOutState();
+          showFlash("Logged out successfully.", false);
+          return;
+        }
+        openLoginModal();
+      });
+      deliveryTrigger.addEventListener("click", function () {
+        deliveryMenu.classList.toggle("open");
+      });
+      deliveryUseCurrent.addEventListener("click", function () {
+        if (!navigator.geolocation) {
+          showFlash("Geolocation is not supported.", true);
+          return;
+        }
+        navigator.geolocation.getCurrentPosition(
+          function (pos) {
+            const lat = pos.coords.latitude.toFixed(6);
+            const lng = pos.coords.longitude.toFixed(6);
+            selectedDeliveryLocation = {
+              address: "Current location",
+              latitude: lat,
+              longitude: lng
+            };
+            saveDeliveryLocation();
+            renderDeliveryLocation();
+            deliveryMenu.classList.remove("open");
+            showFlash("Delivery address updated.", false);
+          },
+          function () {
+            showFlash("Unable to capture current location.", true);
+          }
+        );
+      });
+      deliverySelectMap.addEventListener("click", function () {
+        deliveryMenu.classList.remove("open");
+        openAddressMapModal("delivery");
+      });
+      deliverySavedList.addEventListener("click", function (e) {
+        const btn = e.target.closest("[data-delivery-address-id]");
+        if (!btn) return;
+        const id = Number(btn.dataset.deliveryAddressId || 0);
+        const item = userAddresses.find(function (row) { return Number(row.id) === id; });
+        if (!item) return;
+        selectedDeliveryLocation = {
+          address: item.address || "",
+          latitude: item.latitude || "",
+          longitude: item.longitude || ""
+        };
+        saveDeliveryLocation();
+        renderDeliveryLocation();
+        deliveryMenu.classList.remove("open");
+        showFlash("Delivery address updated.", false);
+      });
+      avatarButton.addEventListener("click", function () {
+        if (!isLoggedIn) {
+          showFlash("Please login first.", true);
+          openLoginModal();
+          return;
+        }
+        avatarMenu.classList.toggle("open");
+      });
+      openAccountMenu.addEventListener("click", function () {
+        avatarMenu.classList.remove("open");
+        openProfileModal();
+      });
+      signOutFromAvatar.addEventListener("click", function () {
+        avatarMenu.classList.remove("open");
+        if (isLoggedIn) {
+          setLoggedOutState();
+          showFlash("Logged out successfully.", false);
+        } else {
+          openLoginModal();
+        }
+      });
+      closeProfileModal.addEventListener("click", closeProfile);
+      profileModal.addEventListener("click", function (e) {
+        if (e.target === profileModal) closeProfile();
+      });
+      profileNavItems.forEach(function (item) {
+        item.addEventListener("click", function () {
+          switchProfilePane(item.dataset.pane);
+        });
+      });
+      document.querySelectorAll("[data-pane-link]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          switchProfilePane(btn.dataset.paneLink);
+        });
+      });
+      profileResetBtn.addEventListener("click", function () {
+        pendingAvatarData = "";
+        pendingAvatarFileName = "";
+        if (profileAvatarFile) profileAvatarFile.value = "";
+        applyProfileToForm(userProfile || { phone: getActiveLoggedMobile() });
+        showProfileStatus("Profile form reset.", false);
+      });
+      profileSaveBtn.addEventListener("click", saveUserProfile);
+      profileAvatarFile.addEventListener("change", function () {
+        const file = profileAvatarFile.files && profileAvatarFile.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = function (event) {
+          pendingAvatarData = String(event.target && event.target.result || "");
+          pendingAvatarFileName = file.name || "avatar.png";
+          applyAvatar(pendingAvatarData);
+          showProfileStatus("Avatar selected. Save profile to upload.", false);
+        };
+        reader.readAsDataURL(file);
+      });
+      profileAvatarUrl.addEventListener("input", function () {
+        applyAvatar(profileAvatarUrl.value);
+      });
+      captureAddressCurrentBtn.addEventListener("click", function () {
+        if (!navigator.geolocation) {
+          showAddressStatus("Geolocation is not supported.", true);
+          return;
+        }
+        navigator.geolocation.getCurrentPosition(
+          function (pos) {
+            const lat = pos.coords.latitude.toFixed(6);
+            const lng = pos.coords.longitude.toFixed(6);
+            selectedAddressLocation = { address: "Current location", latitude: lat, longitude: lng };
+            addressMapLat.value = lat;
+            addressMapLng.value = lng;
+            renderSelectedAddressLocation();
+            showAddressStatus("Current location captured.", false);
+          },
+          function () {
+            showAddressStatus("Unable to capture current location.", true);
+          }
+        );
+      });
+      openAddressMapBtn.addEventListener("click", function () {
+        openAddressMapModal("profile");
+      });
+      closeAddressMap.addEventListener("click", closeAddressMapModal);
+      applyAddressMapSearch.addEventListener("click", function () {
+        const query = addressMapSearchInput.value.trim();
+        if (!query) return;
+        setAddressMapByQuery(query).catch(function () {
+          setMapModeBadge("address", useIframeFallback);
+          showFlash("Location search failed.", true);
+        });
+      });
+      confirmAddressMap.addEventListener("click", function () {
+        const markerPos = addressGoogleMarker && addressGoogleMarker.getPosition
+          ? addressGoogleMarker.getPosition()
+          : null;
+        const markerLat = markerPos ? formatCoord(markerPos.lat()) : "";
+        const markerLng = markerPos ? formatCoord(markerPos.lng()) : "";
+        const latValue = markerLat || addressMapLat.value.trim();
+        const lngValue = markerLng || addressMapLng.value.trim();
+        if (!parseLatLng(latValue, lngValue)) {
+          showFlash("Please drop a valid pin location.", true);
+          return;
+        }
+        const picked = {
+          address: addressMapSearchInput.value.trim() || "Selected from map",
+          latitude: latValue,
+          longitude: lngValue
+        };
+        if (addressMapMode === "delivery") {
+          selectedDeliveryLocation = picked;
+          saveDeliveryLocation();
+          renderDeliveryLocation();
+          showFlash("Delivery address selected from map.", false);
+        } else {
+          selectedAddressLocation = picked;
+          renderSelectedAddressLocation();
+          showAddressStatus("Address selected from map.", false);
+        }
+        closeAddressMapModal();
+      });
+      saveAddressBtn.addEventListener("click", async function () {
+        const mobile = getActiveLoggedMobile();
+        if (!mobile) {
+          showAddressStatus("Please login first.", true);
+          return;
+        }
+        const tag = addressTagInput.value.trim();
+        const address = selectedAddressLocation.address.trim();
+        if (!tag) {
+          showAddressStatus("Address tag is required.", true);
+          addressTagInput.focus();
+          return;
+        }
+        if (!address) {
+          showAddressStatus("Please choose an address using current location or map.", true);
+          return;
+        }
+        try {
+          const response = await fetch("/api/user/addresses", {
+            method: editingAddressId ? "PUT" : "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              id: editingAddressId || 0,
+              phone: mobile,
+              tag: tag,
+              address: address,
+              latitude: selectedAddressLocation.latitude,
+              longitude: selectedAddressLocation.longitude,
+              isDefault: userAddresses.length ? 0 : 1
+            })
+          });
+          const data = await response.json().catch(function () { return {}; });
+          if (!response.ok) {
+            showAddressStatus(data.error || "Unable to save address.", true);
+            return;
+          }
+          userAddresses = Array.isArray(data.addresses) ? data.addresses : [];
+          renderAddressList();
+          resetAddressForm();
+          showAddressStatus("Address saved successfully.", false);
+        } catch (err) {
+          showAddressStatus("Address service unavailable.", true);
+        }
+      });
+      addressListWrap.addEventListener("click", async function (e) {
+        const btn = e.target.closest("[data-address-action]");
+        if (!btn) return;
+        const action = btn.dataset.addressAction;
+        const id = Number(btn.dataset.id || 0);
+        const item = userAddresses.find(function (row) { return Number(row.id) === id; });
+        if (!item) return;
+
+        if (action === "edit") {
+          editingAddressId = id;
+          addressTagInput.value = item.tag || "";
+          selectedAddressLocation = {
+            address: item.address || "",
+            latitude: item.latitude || "",
+            longitude: item.longitude || ""
+          };
+          renderSelectedAddressLocation();
+          showAddressStatus("Editing address. Click Add Address to update.", false);
+          return;
+        }
+
+        try {
+          const mobile = getActiveLoggedMobile();
+          if (action === "delete") {
+            const response = await fetch("/api/user/addresses?id=" + encodeURIComponent(id) + "&phone=" + encodeURIComponent(mobile), { method: "DELETE" });
+            const data = await response.json().catch(function () { return {}; });
+            if (!response.ok) throw new Error(data.error || "Unable to delete address.");
+            userAddresses = Array.isArray(data.addresses) ? data.addresses : [];
+            renderAddressList();
+            showAddressStatus("Address removed.", false);
+            if (editingAddressId === id) resetAddressForm();
+          }
+          if (action === "default") {
+            const response = await fetch("/api/user/addresses", {
+              method: "PUT",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                id: id,
+                phone: mobile,
+                tag: item.tag,
+                address: item.address,
+                latitude: item.latitude,
+                longitude: item.longitude,
+                isDefault: 1
+              })
+            });
+            const data = await response.json().catch(function () { return {}; });
+            if (!response.ok) throw new Error(data.error || "Unable to set default address.");
+            userAddresses = Array.isArray(data.addresses) ? data.addresses : [];
+            renderAddressList();
+            showAddressStatus("Default address updated.", false);
+          }
+        } catch (err) {
+          showAddressStatus(err.message || "Address action failed.", true);
+        }
+      });
+      rememberLogin.addEventListener("change", function () {
+        localStorage.setItem(REMEMBER_PREF_KEY, this.checked ? "1" : "0");
+      });
+      closeLoginBtn.addEventListener("click", closeLoginModal);
+      openBtn.addEventListener("click", openModal);
+      closeBtn.addEventListener("click", closeModal);
+
+      searchInput.addEventListener("focus", openSearchDropdown);
+      searchInput.addEventListener("click", openSearchDropdown);
+
+      searchItems.forEach(function (item) {
+        item.addEventListener("click", function () {
+          const label = item.querySelector("span");
+          if (label) searchInput.value = label.textContent;
+          closeSearchDropdown();
+        });
+      });
+
+      verticalPrev.addEventListener("click", function () {
+        verticalsScroll.scrollBy({ left: -260, behavior: "smooth" });
+      });
+      verticalNext.addEventListener("click", function () {
+        verticalsScroll.scrollBy({ left: 260, behavior: "smooth" });
+      });
+      verticalButtons.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          const slug = btn.dataset.verticalSlug || "grocery";
+          window.location.href = "/vertical/" + encodeURIComponent(slug);
+        });
+      });
+
+      captureCurrentLocation.addEventListener("click", function () {
+        if (!navigator.geolocation) {
+          showFlash("Geolocation is not supported in this browser.", true);
+          return;
+        }
+        navigator.geolocation.getCurrentPosition(
+          function (pos) {
+            const lat = pos.coords.latitude.toFixed(6);
+            const lng = pos.coords.longitude.toFixed(6);
+            selectedLocation = {
+              address: "Current location",
+              latitude: lat,
+              longitude: lng
+            };
+            mapLat.value = lat;
+            mapLng.value = lng;
+            renderSelectedLocation();
+            setMapByCoords(lat, lng).catch(function () {
+              // no-op: location still captured even if map fails to load
+            });
+            showFlash("Current location captured.", false);
+          },
+          function () {
+            showFlash("Unable to capture current location.", true);
+          }
+        );
+      });
+
+      openMapPicker.addEventListener("click", openMapModal);
+      closeMapPicker.addEventListener("click", closeMapModal);
+
+      applyMapSearch.addEventListener("click", function () {
+        const query = mapSearchInput.value.trim();
+        if (!query) return;
+        setMapByQuery(query).catch(function () {
+          setMapModeBadge("register", useIframeFallback);
+          showFlash("Location search failed.", true);
+        });
+      });
+
+      confirmMapLocation.addEventListener("click", function () {
+        const markerPos = registerGoogleMarker && registerGoogleMarker.getPosition
+          ? registerGoogleMarker.getPosition()
+          : null;
+        const markerLat = markerPos ? formatCoord(markerPos.lat()) : "";
+        const markerLng = markerPos ? formatCoord(markerPos.lng()) : "";
+        const latValue = markerLat || mapLat.value.trim();
+        const lngValue = markerLng || mapLng.value.trim();
+        if (!parseLatLng(latValue, lngValue)) {
+          showFlash("Please drop a valid pin location.", true);
+          return;
+        }
+        selectedLocation = {
+          address: mapSearchInput.value.trim() || "Selected from map",
+          latitude: latValue,
+          longitude: lngValue
+        };
+        renderSelectedLocation();
+        closeMapModal();
+        showFlash("Location selected from map.", false);
+      });
+
+      mapLat.addEventListener("change", function () {
+        const coords = parseLatLng(mapLat.value.trim(), mapLng.value.trim());
+        if (!coords) return;
+        setMapByCoords(coords.lat, coords.lng).catch(function () {
+          // no-op
+        });
+      });
+      mapLng.addEventListener("change", function () {
+        const coords = parseLatLng(mapLat.value.trim(), mapLng.value.trim());
+        if (!coords) return;
+        setMapByCoords(coords.lat, coords.lng).catch(function () {
+          // no-op
+        });
+      });
+      addressMapLat.addEventListener("change", function () {
+        const coords = parseLatLng(addressMapLat.value.trim(), addressMapLng.value.trim());
+        if (!coords) return;
+        setAddressMapByCoords(coords.lat, coords.lng).catch(function () {
+          // no-op
+        });
+      });
+      addressMapLng.addEventListener("change", function () {
+        const coords = parseLatLng(addressMapLat.value.trim(), addressMapLng.value.trim());
+        if (!coords) return;
+        setAddressMapByCoords(coords.lat, coords.lng).catch(function () {
+          // no-op
+        });
+      });
+
+      loginPhoneInput.addEventListener("input", function () {
+        this.value = this.value.replace(/[^0-9]/g, "").slice(0, 10);
+        loginFeedback.classList.remove("show");
+      });
+
+      loginPasswordInput.addEventListener("input", function () {
+        loginFeedback.classList.remove("show");
+      });
+
+      phoneInput.addEventListener("input", function () {
+        this.value = this.value.replace(/[^0-9]/g, "").slice(0, 10);
+      });
+
+      regCaptchaInput.addEventListener("input", function () {
+        this.value = this.value.replace(/[^0-9]/g, "").slice(0, 3);
+      });
+
+      refreshRegCaptcha.addEventListener("click", function () {
+        generateRegisterCaptcha();
+        regCaptchaInput.value = "";
+      });
+
+      proceedOtp.addEventListener("click", function () {
+        if (phoneInput.value.length !== 10) {
+          phoneInput.focus();
+          return;
+        }
+        if (!regPasswordInput.value.trim()) {
+          regPasswordInput.focus();
+          return;
+        }
+        const captchaValue = Number(regCaptchaInput.value.trim());
+        if (!regCaptchaInput.value.trim() || captchaValue !== regCaptchaAnswer) {
+          showFlash("Invalid captcha. Please solve the numeric captcha.", true);
+          generateRegisterCaptcha();
+          regCaptchaInput.value = "";
+          regCaptchaInput.focus();
+          return;
+        }
+        if (!selectedLocation.address) {
+          showFlash("Location is required. Please capture or select location.", true);
+          return;
+        }
+        otpPhone.textContent = "+966" + phoneInput.value;
+        registerStep.classList.remove("active");
+        otpStep.classList.add("active");
+        otpInputs[0].focus();
+      });
+
+      otpBack.addEventListener("click", function () {
+        otpStep.classList.remove("active");
+        registerStep.classList.add("active");
+        phoneInput.focus();
+      });
+
+      registerOtpSubmit.addEventListener("click", async function () {
+        const otpValue = otpInputs.map(function (i) { return i.value; }).join("");
+        if (otpValue.length !== 4) {
+          otpInputs[0].focus();
+          return;
+        }
+        if (!selectedLocation.address) {
+          showFlash("Please capture or select your location before registration.", true);
+          return;
+        }
+
+        try {
+          const response = await fetch("/api/register", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              phone: "+966" + phoneInput.value,
+              password: regPasswordInput.value,
+              otp: otpValue,
+              location: {
+                address: selectedLocation.address,
+                latitude: selectedLocation.latitude,
+                longitude: selectedLocation.longitude
+              }
+            })
+          });
+
+          if (!response.ok) {
+            throw new Error("Register request failed");
+          }
+
+          closeModal();
+          showFlash("Registration successful.", false);
+        } catch (err) {
+          showFlash("Unable to save registration. Please run the local server and try again.", true);
+        }
+      });
+
+      proceedLoginOtp.addEventListener("click", async function () {
+        if (loginPhoneInput.value.length !== 10) {
+          loginPhoneInput.focus();
+          return;
+        }
+        if (!loginPasswordInput.value.trim()) {
+          loginPasswordInput.focus();
+          return;
+        }
+
+        const phone = "+966" + loginPhoneInput.value;
+
+        try {
+          const response = await fetch("/api/login", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              phone: phone,
+              password: loginPasswordInput.value
+            })
+          });
+
+          if (response.ok) {
+            loginFeedback.classList.remove("show");
+            loginOtpPhone.textContent = phone;
+            loginStep.classList.remove("active");
+            loginOtpStep.classList.add("active");
+            loginOtpInputs[0].focus();
+            return;
+          }
+
+          if (response.status === 404) {
+            loginFeedbackText.textContent = "User not found. Please register first.";
+            openRegisterFromLogin.style.display = "inline-block";
+            loginFeedback.classList.add("show");
+            return;
+          }
+
+          if (response.status === 401) {
+            loginFeedbackText.textContent = "Invalid password. Please try again.";
+            openRegisterFromLogin.style.display = "none";
+            loginFeedback.classList.add("show");
+            return;
+          }
+
+          loginFeedbackText.textContent = "Unable to login right now. Please try again.";
+          openRegisterFromLogin.style.display = "none";
+          loginFeedback.classList.add("show");
+        } catch (err) {
+          loginFeedbackText.textContent = "Login service unavailable. Please run the local server.";
+          openRegisterFromLogin.style.display = "none";
+          loginFeedback.classList.add("show");
+        }
+      });
+
+      loginOtpBack.addEventListener("click", function () {
+        loginOtpStep.classList.remove("active");
+        loginStep.classList.add("active");
+        loginPhoneInput.focus();
+      });
+
+      openRegisterFromLogin.addEventListener("click", function () {
+        closeLoginModal();
+        openModal();
+      });
+
+      loginOtpSubmit.addEventListener("click", function () {
+        const otpValue = loginOtpInputs.map(function (i) { return i.value; }).join("");
+        if (otpValue.length !== 4) {
+          loginOtpInputs[0].focus();
+          return;
+        }
+        const mobile = "+966" + loginPhoneInput.value;
+        setLoggedInState(mobile, rememberLogin.checked);
+        createHomeBackstopAfterLogin();
+        closeLoginModal();
+      });
+
+      function wireOtpInputs(inputs) {
+        inputs.forEach(function (input, index) {
+          input.addEventListener("input", function () {
+            this.value = this.value.replace(/[^0-9]/g, "").slice(0, 1);
+            if (this.value && index < inputs.length - 1) {
+              inputs[index + 1].focus();
+            }
+          });
+
+          input.addEventListener("keydown", function (e) {
+            if (e.key === "Backspace" && !this.value && index > 0) {
+              inputs[index - 1].focus();
+            }
+          });
+        });
+      }
+
+      wireOtpInputs(otpInputs);
+      wireOtpInputs(loginOtpInputs);
+
+      loginModal.addEventListener("click", function (e) {
+        if (e.target === loginModal) closeLoginModal();
+      });
+
+      modal.addEventListener("click", function (e) {
+        if (e.target === modal) closeModal();
+      });
+
+      mapPickerModal.addEventListener("click", function (e) {
+        if (e.target === mapPickerModal) closeMapModal();
+      });
+      addressMapModal.addEventListener("click", function (e) {
+        if (e.target === addressMapModal) closeAddressMapModal();
+      });
+
+      document.addEventListener("click", function (e) {
+        if (!searchShell.contains(e.target)) closeSearchDropdown();
+        if (!avatarButton.contains(e.target) && !avatarMenu.contains(e.target)) {
+          avatarMenu.classList.remove("open");
+        }
+        if (!deliveryTrigger.contains(e.target) && !deliveryMenu.contains(e.target)) {
+          deliveryMenu.classList.remove("open");
+        }
+      });
+
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && searchDropdown.classList.contains("open")) closeSearchDropdown();
+        if (e.key === "Escape" && loginModal.classList.contains("open")) closeLoginModal();
+        if (e.key === "Escape" && modal.classList.contains("open")) closeModal();
+        if (e.key === "Escape" && mapPickerModal.classList.contains("open")) closeMapModal();
+        if (e.key === "Escape" && addressMapModal.classList.contains("open")) closeAddressMapModal();
+        if (e.key === "Escape" && profileModal.classList.contains("open")) closeProfile();
+        if (e.key === "Escape" && avatarMenu.classList.contains("open")) avatarMenu.classList.remove("open");
+        if (e.key === "Escape" && deliveryMenu.classList.contains("open")) deliveryMenu.classList.remove("open");
+      });
+
+      window.addEventListener("pageshow", function (event) {
+        if (!isBackForwardNavigation(event)) return;
+        setLoggedOutState();
+        sessionStorage.removeItem("ajeebVendorId");
+        sessionStorage.removeItem("ajeebVendorShopName");
+        closeLoginModal();
+        closeModal();
+        closeMapModal();
+        closeAddressMapModal();
+        closeProfile();
+        avatarMenu.classList.remove("open");
+        deliveryMenu.classList.remove("open");
+      });
+
+      loadDeliveryLocation();
+      renderDeliveryLocation();
+      startDeliveryTagFlip();
+      restoreLoginState();
+      generateRegisterCaptcha();
+      renderSelectedLocation();
+      setMapModeBadge("register", useIframeFallback);
+      setMapModeBadge("address", useIframeFallback);
+      mapSearchInput.value = "Riyadh Saudi Arabia";
+      addressMapSearchInput.value = "Riyadh Saudi Arabia";
+      applyProfileToForm({ phone: getActiveLoggedMobile() });
+    })();
+  </script>
+</body>
+</html>

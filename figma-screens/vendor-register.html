@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ajeeb Vendor Registration</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --purple: #5b0fb0;
+      --purple-dark: #461286;
+      --bg: #f3eef9;
+      --card: #ffffff;
+      --ink: #1f1d2d;
+      --muted: #6e6780;
+      --line: #ddd6ea;
+      --danger: #bf3131;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Poppins", sans-serif;
+      color: var(--ink);
+      background:
+        linear-gradient(135deg, rgba(91, 15, 176, 0.12), rgba(91, 15, 176, 0.04)),
+        url('assets/images/hero_grocery.png') center/cover no-repeat fixed;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+    }
+
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(243, 238, 249, 0.84);
+      pointer-events: none;
+    }
+
+    .auth-shell {
+      position: relative;
+      z-index: 1;
+      width: min(1120px, 96vw);
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 26px 50px rgba(30, 18, 56, 0.2);
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      max-height: calc(100vh - 48px);
+    }
+
+    .left {
+      padding: 30px 30px 24px;
+      background: #f7f3fd;
+      overflow: auto;
+    }
+
+    .brand {
+      margin: 0;
+      color: var(--purple);
+      font-size: 48px;
+      font-weight: 800;
+      line-height: 1;
+    }
+
+    .title {
+      margin: 10px 0 4px;
+      font-size: clamp(30px, 3.2vw, 44px);
+      line-height: 1.05;
+    }
+
+    .sub {
+      margin: 0 0 16px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .req {
+      color: var(--danger);
+      margin-left: 4px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field.full {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      font-size: 13px;
+      font-weight: 700;
+      color: #374761;
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      border: 1px solid #d8d2e5;
+      border-radius: 10px;
+      background: #fff;
+      font: inherit;
+      font-size: 14px;
+      color: #2f2b3c;
+      padding: 10px 12px;
+    }
+
+    textarea {
+      min-height: 88px;
+      resize: vertical;
+    }
+
+    .phone-wrap {
+      display: flex;
+      border: 1px solid #d8d2e5;
+      border-bottom: 3px solid var(--purple);
+      border-radius: 10px;
+      overflow: hidden;
+      background: #fff;
+    }
+
+    .prefix {
+      padding: 10px 12px;
+      border-right: 1px solid #ddd7ea;
+      background: #f2eef8;
+      color: #4e4663;
+      font-weight: 700;
+      font-size: 16px;
+      white-space: nowrap;
+    }
+
+    .phone-wrap input {
+      border: 0;
+      border-radius: 0;
+    }
+
+    .upload-note {
+      margin: 12px 0 0;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: #eee6fb;
+      border: 1px solid #ddd1f2;
+      color: #4a4061;
+      font-size: 12px;
+      line-height: 1.45;
+      font-weight: 600;
+    }
+
+    .actions {
+      margin-top: 14px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .btn {
+      border: 0;
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 18px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      background: var(--purple);
+      color: #fff;
+      box-shadow: 0 10px 22px rgba(91, 15, 176, 0.3);
+    }
+
+    .btn-secondary {
+      background: #e9def7;
+      color: var(--purple);
+    }
+
+    .right {
+      background:
+        linear-gradient(rgba(91, 15, 176, 0.85), rgba(70, 18, 134, 0.88)),
+        url('assets/images/product_d.png') center/cover no-repeat;
+      padding: 24px;
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      color: #fff;
+    }
+
+    .right-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .right-head h3 {
+      margin: 0;
+      font-size: 32px;
+      font-weight: 700;
+    }
+
+    .close {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 0;
+      background: rgba(255, 255, 255, 0.2);
+      color: #fff;
+      font-size: 26px;
+      cursor: pointer;
+      line-height: 1;
+    }
+
+    .highlight {
+      align-self: center;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      border-radius: 14px;
+      padding: 18px;
+      backdrop-filter: blur(2px);
+    }
+
+    .highlight h4 {
+      margin: 0 0 8px;
+      font-size: 20px;
+    }
+
+    .highlight p {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.5;
+      color: #efe8fb;
+    }
+
+    .foot-note {
+      text-align: center;
+      font-size: 12px;
+      color: #efe8fb;
+      opacity: 0.9;
+    }
+
+    @media (max-width: 980px) {
+      .auth-shell {
+        grid-template-columns: 1fr;
+        max-height: none;
+      }
+
+      .right {
+        min-height: 220px;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .left {
+        padding: 20px 16px;
+      }
+
+      .grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="overlay"></div>
+
+  <main class="auth-shell">
+    <section class="left">
+      <h1 class="brand">Ajeeb</h1>
+      <h2 class="title">Vendor Registration</h2>
+      <p class="sub">Complete details below to create your vendor account.</p>
+
+      <form class="grid">
+        <div class="field">
+          <label>Vendor Full Name<span class="req">*</span></label>
+          <input type="text" required placeholder="Enter full name">
+        </div>
+
+        <div class="field">
+          <label>Shop / Business Name<span class="req">*</span></label>
+          <input type="text" required placeholder="Enter shop/business name">
+        </div>
+
+        <div class="field">
+          <label>Email<span class="req">*</span></label>
+          <input type="email" required placeholder="Enter email">
+        </div>
+
+        <div class="field">
+          <label>Mobile Number<span class="req">*</span></label>
+          <div class="phone-wrap">
+            <span class="prefix">+966</span>
+            <input id="vendorMobile" type="tel" inputmode="numeric" maxlength="10" required placeholder="Enter 10 digit number">
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Password<span class="req">*</span></label>
+          <input type="password" required placeholder="Create password">
+        </div>
+
+        <div class="field">
+          <label>Confirm Password<span class="req">*</span></label>
+          <input type="password" required placeholder="Confirm password">
+        </div>
+
+        <div class="field">
+          <label>Location / City<span class="req">*</span></label>
+          <select required>
+            <option value="">Select city</option>
+            <option>Riyadh</option>
+            <option>Jeddah</option>
+            <option>Dammam</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label>Vendor Logo</label>
+          <input type="file" accept=".jpg,.jpeg,.png,.pdf">
+        </div>
+
+        <div class="field full">
+          <label>Address</label>
+          <textarea placeholder="Enter address (optional)"></textarea>
+        </div>
+
+        <div class="field full">
+          <label>National ID (Mandatory)<span class="req">*</span></label>
+          <input type="file" accept=".pdf,.jpg,.jpeg,.png" required>
+        </div>
+
+        <div class="field full">
+          <label>Shop Registration Document (Mandatory)<span class="req">*</span></label>
+          <input type="file" accept=".pdf,.jpg,.jpeg,.png" required>
+        </div>
+      </form>
+
+      <p class="upload-note">Only PDF/JPG/PNG files allowed. Maximum size (example): 5MB each.</p>
+
+      <div class="actions">
+        <button class="btn btn-primary" type="button">Register Vendor</button>
+        <button class="btn btn-secondary" type="button" onclick="window.location.href='vendor-auth.html'">Back to Vendor Login</button>
+      </div>
+    </section>
+
+    <aside class="right" aria-label="Vendor registration preview">
+      <div class="right-head">
+        <h3>Vendor Portal</h3>
+        <button class="close" type="button" aria-label="Close" onclick="window.location.href='vendor-auth.html'">×</button>
+      </div>
+
+      <article class="highlight">
+        <h4>Start Selling on Ajeeb</h4>
+        <p>Register your business, upload mandatory documents, and get access to product management, orders, and sales analytics.</p>
+      </article>
+
+      <div class="foot-note">Ajeeb Vendor Registration</div>
+    </aside>
+  </main>
+
+  <script>
+    const vendorMobile = document.getElementById('vendorMobile');
+    vendorMobile.addEventListener('input', function () {
+      this.value = this.value.replace(/[^0-9]/g, '').slice(0, 10);
+    });
+  </script>
+</body>
+</html>

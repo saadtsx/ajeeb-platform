@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<products>
+  <product>
+    <productId>MP1001</productId>
+    <name>Rice 5kg</name>
+    <description>Premium long grain rice 5kg bag</description>
+    <price>1</price>
+    <discount>1</discount>
+    <stock>1</stock>
+    <availability>In Stock</availability>
+    <imagePath>data/master/product_images/rice_5kg.png</imagePath>
+    <category>Groceries</category>
+    <source>master_catalog</source>
+    <createdAt>2026-02-13T20:49:20.413Z</createdAt>
+    <updatedAt>2026-02-13T20:49:33.990Z</updatedAt>
+  </product>
+</products>

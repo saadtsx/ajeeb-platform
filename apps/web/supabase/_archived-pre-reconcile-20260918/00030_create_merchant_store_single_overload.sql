@@ -1,0 +1,145 @@
+-- Ensure a single create_merchant_store overload (00029 added a new signature without dropping the old one).
+
+DROP FUNCTION IF EXISTS public.create_merchant_store(
+  TEXT, TEXT, TEXT, TEXT, TEXT,
+  DOUBLE PRECISION, DOUBLE PRECISION,
+  INT, NUMERIC, NUMERIC, NUMERIC, UUID
+);
+
+DROP FUNCTION IF EXISTS public.create_merchant_store(
+  TEXT, TEXT, TEXT, TEXT, TEXT,
+  DOUBLE PRECISION, DOUBLE PRECISION,
+  INT, NUMERIC, NUMERIC, NUMERIC, UUID, TEXT
+);
+
+ALTER TABLE public.merchants
+  ADD COLUMN IF NOT EXISTS commercial_registration_number TEXT;
+
+CREATE OR REPLACE FUNCTION public.create_merchant_store(
+  p_business_name TEXT,
+  p_business_name_ar TEXT,
+  p_phone TEXT,
+  p_city TEXT,
+  p_address_line TEXT,
+  p_lat DOUBLE PRECISION,
+  p_lng DOUBLE PRECISION,
+  p_service_radius_km INT DEFAULT 10,
+  p_delivery_fee_sar NUMERIC DEFAULT 0,
+  p_min_order_sar NUMERIC DEFAULT 0,
+  p_free_delivery_threshold_sar NUMERIC DEFAULT 0,
+  p_category_id UUID DEFAULT NULL,
+  p_commercial_registration_number TEXT DEFAULT NULL
+)
+RETURNS UUID
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path = public
+AS $$
+DECLARE
+  v_user_id UUID;
+  v_role public.user_role;
+  v_merchant_id UUID;
+  v_email TEXT;
+BEGIN
+  v_user_id := auth.uid();
+  IF v_user_id IS NULL THEN
+    RAISE EXCEPTION 'not_authenticated';
+  END IF;
+
+  SELECT role, email INTO v_role, v_email
+  FROM public.users
+  WHERE id = v_user_id;
+
+  IF v_role IS NULL THEN
+    RAISE EXCEPTION 'user_not_found';
+  END IF;
+
+  IF v_role NOT IN ('customer', 'merchant') THEN
+    RAISE EXCEPTION 'invalid_role';
+  END IF;
+
+  IF EXISTS (SELECT 1 FROM public.merchants WHERE owner_user_id = v_user_id) THEN
+    RAISE EXCEPTION 'merchant_already_exists';
+  END IF;
+
+  IF p_business_name IS NULL OR length(trim(p_business_name)) < 2 THEN
+    RAISE EXCEPTION 'invalid_business_name';
+  END IF;
+
+  IF p_phone IS NULL OR length(trim(p_phone)) < 8 THEN
+    RAISE EXCEPTION 'invalid_phone';
+  END IF;
+
+  IF p_city IS NULL OR length(trim(p_city)) < 2 THEN
+    RAISE EXCEPTION 'invalid_city';
+  END IF;
+
+  IF p_lat IS NULL OR p_lng IS NULL OR p_lat < -90 OR p_lat > 90 OR p_lng < -180 OR p_lng > 180 THEN
+    RAISE EXCEPTION 'invalid_location';
+  END IF;
+
+  IF p_service_radius_km NOT IN (5, 10, 15, 20) THEN
+    RAISE EXCEPTION 'invalid_radius';
+  END IF;
+
+  IF p_delivery_fee_sar < 0 OR p_min_order_sar < 0 OR p_free_delivery_threshold_sar < 0 THEN
+    RAISE EXCEPTION 'invalid_delivery_settings';
+  END IF;
+
+  INSERT INTO public.merchants (
+    owner_user_id,
+    business_name,
+    business_name_ar,
+    phone,
+    email,
+    city,
+    address_line,
+    location,
+    service_radius_km,
+    delivery_fee_sar,
+    min_order_sar,
+    free_delivery_threshold_sar,
+    category_id,
+    commercial_registration_number,
+    status,
+    is_subscription_active
+  ) VALUES (
+    v_user_id,
+    trim(p_business_name),
+    NULLIF(trim(p_business_name_ar), ''),
+    trim(p_phone),
+    v_email,
+    trim(p_city),
+    NULLIF(trim(p_address_line), ''),
+    public.make_geography_point(p_lat, p_lng),
+    p_service_radius_km,
+    p_delivery_fee_sar,
+    p_min_order_sar,
+    p_free_delivery_threshold_sar,
+    p_category_id,
+    NULLIF(trim(p_commercial_registration_number), ''),
+    'pending',
+    false
+  )
+  RETURNING id INTO v_merchant_id;
+
+  INSERT INTO public.merchant_hours (merchant_id, day_of_week, opens_at, closes_at, is_closed)
+  SELECT v_merchant_id, d, '08:00'::time, '23:00'::time, false
+  FROM generate_series(0, 6) AS d
+  ON CONFLICT (merchant_id, day_of_week) DO NOTHING;
+
+  IF v_role = 'customer' THEN
+    PERFORM set_config('app.allow_role_change', 'true', true);
+    UPDATE public.users SET role = 'merchant' WHERE id = v_user_id;
+    PERFORM set_config('app.allow_role_change', '', true);
+  END IF;
+
+  RETURN v_merchant_id;
+END;
+$$;
+
+GRANT EXECUTE ON FUNCTION public.create_merchant_store(
+  TEXT, TEXT, TEXT, TEXT, TEXT,
+  DOUBLE PRECISION, DOUBLE PRECISION,
+  INT, NUMERIC, NUMERIC, NUMERIC, UUID, TEXT
+) TO authenticated;
