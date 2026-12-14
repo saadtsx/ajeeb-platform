@@ -6,7 +6,7 @@ import {
   fetchCustomerOrderListRow,
   fetchCustomerOrdersListForReconcile,
 } from "@/lib/realtime/client-queries";
-import { mergeCustomerOrderListItems } from "@/lib/realtime/reconcile";
+import { isSameOrNewerTimestamp, mergeCustomerOrderListItems } from "@/lib/realtime/reconcile";
 import {
   CustomerOrdersTabs,
   type CustomerOrderListItem,
@@ -27,6 +27,7 @@ function mapRow(
     status: row.status as string,
     totalSar: Number(row.total_sar),
     createdAt: row.created_at as string,
+    updatedAt: row.updated_at as string,
     storeName: customerStoreDisplayName(merchants, locale),
     merchantId: (row.merchant_id as string | null | undefined) ?? null,
     customerActionRequired: Boolean(row.customer_action_required),
@@ -84,20 +85,22 @@ export function CustomerOrdersListLive({
       const full = await fetchCustomerOrderListRow(id);
       if (!full || !mountedRef.current) return;
       setLoadError(false);
-      setOrders((prev) => {
-        if (prev.some((o) => o.id === id)) return prev;
-        return [mapRow(full as Record<string, unknown>, locale), ...prev];
-      });
+      setOrders((prev) => mergeCustomerOrderListItems(prev, [
+        mapRow(full as Record<string, unknown>, locale),
+      ]));
     },
     onUpdate: (row) => {
       const id = row.id as string;
       const status = row.status as string;
+      const updatedAt = row.updated_at as string;
       setOrders((prev) =>
         prev.map((o) =>
-          o.id === id
+          o.id === id && isSameOrNewerTimestamp(updatedAt, o.updatedAt)
             ? {
                 ...o,
                 status,
+                updatedAt,
+                totalSar: Number(row.total_sar ?? o.totalSar),
                 customerActionRequired: Boolean(row.customer_action_required),
               }
             : o

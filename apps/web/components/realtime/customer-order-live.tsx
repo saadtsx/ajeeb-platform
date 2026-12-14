@@ -81,6 +81,7 @@ function initialDriverLoadState(
 export function CustomerOrderLiveProvider({
   orderId,
   initialStatus,
+  initialUpdatedAt,
   initialHistory,
   initialDriverId = null,
   initialDriver = null,
@@ -88,6 +89,7 @@ export function CustomerOrderLiveProvider({
 }: {
   orderId: string;
   initialStatus: string;
+  initialUpdatedAt: string;
   initialHistory: HistoryEntry[];
   initialDriverId?: string | null;
   initialDriver?: CustomerDriverContact | null;
@@ -105,7 +107,7 @@ export function CustomerOrderLiveProvider({
   );
 
   const reconcileGenRef = useRef(0);
-  const lastUpdatedAtRef = useRef<string | null>(null);
+  const lastUpdatedAtRef = useRef<string | null>(initialUpdatedAt);
   const mountedRef = useRef(true);
   const driverIdRef = useRef<string | null>(initialDriverId);
   const driverFetchGenerationRef = useRef(0);
@@ -220,6 +222,7 @@ export function CustomerOrderLiveProvider({
 
     setHistory((prev) => mergeHistoryEntries(prev, incoming));
 
+    if (!isSameOrNewerTimestamp(snapshot.updatedAt, lastUpdatedAtRef.current)) return;
     if (!isCustomerDriverContactVisible(snapshot.status)) {
       clearDriverContact();
       return;
@@ -254,6 +257,7 @@ export function CustomerOrderLiveProvider({
     onOrderUpdate: (row) => {
       const next = row.status as string;
       const updatedAt = row.updated_at as string | undefined;
+      if (!isSameOrNewerTimestamp(updatedAt, lastUpdatedAtRef.current)) return;
       const eventDriverId =
         (row.driver_id as string | null | undefined) ?? null;
 
@@ -282,7 +286,7 @@ export function CustomerOrderLiveProvider({
         );
         if (exists) return prev;
         pulse(entry.status);
-        return [...prev, entry];
+        return mergeHistoryEntries(prev, [entry]);
       });
     },
   });

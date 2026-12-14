@@ -3,6 +3,7 @@ import { createAdminClient } from "@/lib/supabase/admin";
 import { getSessionUser } from "@/lib/auth/get-session";
 
 type CustomerOrderDetailRow = {
+  updated_at: string;
   id: string;
   order_number: string;
   status: string;
@@ -22,6 +23,7 @@ type CustomerOrderDetailRow = {
 };
 
 export type CustomerOrderListRow = {
+  updated_at: string;
   id: string;
   order_number: string;
   status: string;
@@ -48,7 +50,7 @@ export async function getCustomerOrders(): Promise<CustomerOrdersQueryResult> {
   const { data, error } = await supabase
     .from("orders")
     .select(
-      "id, order_number, status, total_sar, payment_method, created_at, merchant_id, customer_action_required, merchants(business_name, business_name_ar)"
+      "id, order_number, status, total_sar, payment_method, created_at, updated_at, merchant_id, customer_action_required, merchants(business_name, business_name_ar)"
     )
     .eq("customer_id", session.id)
     .order("created_at", { ascending: false });
@@ -85,7 +87,7 @@ export async function getCustomerOrder(
   const { data: order, error } = await supabase
     .from("orders")
     .select(
-      "id, order_number, status, subtotal_sar, delivery_fee_sar, total_sar, payment_method, delivery_address_text, customer_note, created_at, merchant_id, driver_id, customer_action_required, below_min_order, merchants(business_name, business_name_ar)"
+      "id, order_number, status, subtotal_sar, delivery_fee_sar, total_sar, payment_method, delivery_address_text, customer_note, created_at, updated_at, merchant_id, driver_id, customer_action_required, below_min_order, merchants(business_name, business_name_ar)"
     )
     .eq("id", orderId)
     .eq("customer_id", session.id)

@@ -14,6 +14,7 @@ export function mergeCustomerOrderListItems(
       byId.set(row.id, row);
       continue;
     }
+    if (!isSameOrNewerTimestamp(row.updatedAt, existing.updatedAt)) continue;
     byId.set(row.id, {
       ...existing,
       ...row,
@@ -51,6 +52,13 @@ export function isSameOrNewerTimestamp(
   baseline: string | null | undefined
 ): boolean {
   if (!candidate) return false;
+  const next = Date.parse(candidate);
+  if (!Number.isFinite(next)) return false;
   if (!baseline) return true;
-  return new Date(candidate).getTime() >= new Date(baseline).getTime();
+  const previous = Date.parse(baseline);
+  if (next !== previous) return next > previous;
+  // Date.parse drops the last three digits of a PostgreSQL microsecond timestamp.
+  const remainder = (iso: string) =>
+    (iso.match(/\.(\d+)/)?.[1] ?? "").padEnd(6, "0").slice(3, 6);
+  return remainder(candidate) >= remainder(baseline);
 }

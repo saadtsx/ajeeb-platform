@@ -1,0 +1,14 @@
+{
+  "startedUTC": "2026-12-14T10:37:40.225Z",
+  "finishedUTC": "2026-12-14T10:37:40.528Z",
+  "postgres": "17.12",
+  "transport": "local PostgreSQL LISTEN/NOTIFY",
+  "synthetic": true,
+  "checkoutMatches": 500,
+  "notificationsReceived": 1000,
+  "missedWhileDisconnected": 500,
+  "recoveredFromQuery": 500,
+  "duplicateRowsReplayed": 500,
+  "staleRowsReplayed": 500,
+  "finalDelivered": 500
+}

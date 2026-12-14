@@ -105,6 +105,7 @@ export default async function OrderDetailPage({
       <CustomerOrderLiveProvider
         orderId={orderId}
         initialStatus={initialStatus}
+        initialUpdatedAt={data.order.updated_at}
         initialHistory={initialHistory}
         initialDriverId={initialDriverId}
         initialDriver={initialDriver}

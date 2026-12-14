@@ -27,6 +27,7 @@ import {
 } from "@/components/ajeeb/icons";
 
 export type CustomerOrderListItem = {
+  updatedAt: string;
   id: string;
   orderNumber: string;
   status: string;

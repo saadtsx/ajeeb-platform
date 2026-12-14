@@ -19,7 +19,7 @@ export async function fetchCustomerOrderListRow(orderId: string) {
   const { data } = await supabase
     .from("orders")
     .select(
-      "id, order_number, status, total_sar, payment_method, created_at, merchant_id, customer_action_required, merchants(business_name, business_name_ar)"
+      "id, order_number, status, total_sar, payment_method, created_at, updated_at, merchant_id, customer_action_required, merchants(business_name, business_name_ar)"
     )
     .eq("id", orderId)
     .single();

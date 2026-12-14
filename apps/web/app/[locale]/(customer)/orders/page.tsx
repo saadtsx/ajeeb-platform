@@ -35,6 +35,7 @@ export default async function OrdersPage({
     status: order.status,
     totalSar: Number(order.total_sar),
     createdAt: order.created_at,
+    updatedAt: order.updated_at,
     storeName: customerStoreDisplayName(order.merchants, locale),
     merchantId: order.merchant_id ?? null,
     customerActionRequired: Boolean(order.customer_action_required),
