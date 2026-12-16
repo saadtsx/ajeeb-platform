@@ -31,7 +31,12 @@ const assert=require('node:assert/strict')
       for(const width of [1280,390,320]){
         await p.setViewportSize({width,height:920})
         await p.evaluate(()=>scrollTo(0,0))
-        if(width===1280) await p.screenshot({path:'demo-cover-'+lang+'.png',clip:{x:0,y:0,width,height:650}})
+        if(width===1280) {
+          await p.screenshot({
+            path:'demo-cover-'+lang+'.png',clip:{x:0,y:0,width,height:670},
+            style:'.hero {min-height: 590px; padding-bottom: 130px} #demo,.test,footer {visibility:hidden}'
+          })
+        }
         await p.screenshot({path:'demo-'+lang+'-'+width+'.png',fullPage:true,animations:'disabled'})
         assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),lang+width)
       }
