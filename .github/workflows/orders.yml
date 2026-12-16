@@ -49,6 +49,10 @@ jobs:
       - run: npm run typecheck
       - run: npm run lint
       - run: npm run replay:history
+      - name: Compare pinned revisions against the same fixtures
+        run: |
+          git fetch --no-tags --depth=1 origin 7e1dca46bf3e1db92348e6b5e485e2eda10773af 16387dcc77c2c190650b2d69940656c56f9a7ade c37eefa29f64b18f4a39cf3a6c3a06ce3c18b288
+          npm run replay:revisions
       - run: npm test
         env:
           AJEEB_TEST_DATABASE_URL: postgresql://postgres:localtest@127.0.0.1:5432/postgres

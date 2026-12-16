@@ -25,11 +25,19 @@ const assert=require('node:assert/strict')
     for (const lang of ['en','ar']){
       if (lang==='ar') await p.click('#lang')
       assert.equal(await p.getAttribute('html','lang'),lang)
+      for(const [i,kept,correct] of [[0,0,2500],[2,10000,10000],[1,10000,2500]]){
+        await p.locator('#dates button').nth(i).click()
+        assert.equal(await p.getAttribute('#list-score','value'),String(kept))
+        assert.equal(await p.getAttribute('#history-score','value'),String(correct))
+        assert.match(await p.getAttribute('#commit','href'),/commit\/[0-9a-f]{40}$/)
+      }
       await p.click('#run')
       await p.waitForFunction(()=>!document.querySelector('#run').disabled)
       assert.match(await p.textContent('#check'),/Verified|تم التحقق/)
       for(const width of [1280,390,320]){
         await p.setViewportSize({width,height:920})
+        await p.evaluate(()=>scrollTo(0,0))
+        if(width!==320) await p.locator('#history').screenshot({path:'demo-history-'+lang+'-'+width+'.png',animations:'disabled'})
         await p.evaluate(()=>scrollTo(0,0))
         if(width===1280) {
           await p.screenshot({

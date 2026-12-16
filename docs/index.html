@@ -15,7 +15,8 @@
 <div><small data-ar="الرياض   /   تجربة هندسية">RIYADH &nbsp; / &nbsp; ENGINEERING DEMO</small>
 <h1 data-ar="وصل الطلب. لماذا عاد إلى الطريق؟">Delivered.<br>Back on the road?</h1>
 <p data-ar="عند عودة الاتصال قد يصل تحديث قديم بعد تأكيد التسليم. جرّب بنفسك كيف يتغير سجل الطلب.">A phone reconnects. The delivery confirmation arrives first, then an older update says the driver is still on the way. Which message should the customer see last?</p>
-<a class="go" href="#demo" data-ar="جرّب إعادة الأحداث ↓">Replay an order ↓</a></div>
+<a class="go" href="#demo" data-ar="جرّب إعادة الأحداث ↓">Replay an order ↓</a>
+<a class="jump" href="#history" data-ar="مسار التطوير ↓">See the 12-week span ↓</a></div>
 <svg viewBox="0 0 470 318" aria-hidden="true">
 <circle cx="304" cy="137" r="113" fill="#ff784f"/>
 <path fill="#dccba8" d="M0 220Q118 166 264 204T470 179V282H0"/>
@@ -49,6 +50,23 @@
 <p id="explain" aria-live="polite"></p>
 <details><summary data-ar="عرض الرسائل بترتيب وصولها">Inspect incoming messages</summary><pre dir="ltr"></pre></details>
 </section>
+<section id="history" aria-labelledby="history-title" hidden>
+<small data-ar="سجل التطوير  /  ٢٣ سبتمبر – ١٦ ديسمبر ٢٠٢٦">ENGINEERING LOG &nbsp; / &nbsp; 23 SEP — 16 DEC 2026</small>
+<h2 id="history-title" data-ar="طلب واحد. ثلاث نسخ من التطبيق.">One order. Three revisions.</h2>
+<p data-ar="تفصل ١٢ أسبوعاً بين أول نسخة وآخر نسخة. أعدنا تشغيل الاختبار نفسه على كل نسخة. اختر تاريخاً لمقارنة النتائج.">The first and last commits here are 12 weeks apart. I ran the same two tests against each version. Pick a date to see which fix held up.</p>
+<div id="dates" role="group" aria-label="Git revisions"></div>
+<div class="receipt">
+<div aria-live="polite"><h3 id="milestone"></h3><p id="decision"></p><a id="commit"></a></div>
+<div class="meters">
+<label><span data-ar="بقي الطلب مسلّماً في القائمة">List kept “Delivered”</span><output id="kept" dir="ltr"></output>
+<meter id="list-score" min="0" max="10000"></meter></label>
+<label><span data-ar="سجل زمني صحيح">Correct timelines</span><output id="correct" dir="ltr"></output>
+<meter id="history-score" min="0" max="10000"></meter></label>
+</div></div>
+<p data-ar="١٠٬٠٠٠ طلب اصطناعي لكل اختبار. أرسلنا تحديثاً قديماً لكل طلب في القائمة. شمل اختبار السجل أربع حالات متساوية. هذه نتائج محاكاة وليست بيانات عملاء.">Each test uses 10,000 synthetic orders. Every list gets a stale update. The timeline test uses four equally sized scenarios. These are retrospective replays, not customer traffic.</p>
+<a href="https://github.com/saadtsx/ajeeb-platform/blob/main/apps/web/scripts/compare-revisions.mjs" data-ar="شيفرة الاختبار ↗">Test script ↗</a>
+<a class="jump" href="revisions.json" data-ar="عرض النتائج ↗">Raw results ↗</a>
+</section>
 <section class="test">
 <small data-ar="اختبار محلي   /   ٦٠٬٠٠٠ رسالة">LOCAL TEST &nbsp; / &nbsp; 60,000 MESSAGES</small>
 <h2 data-ar="١٠٬٠٠٠ سجل طلب اصطناعي">10,000 synthetic order histories</h2>
@@ -59,4 +77,5 @@
 </section>
 <footer><a href="https://github.com/saadtsx/ajeeb-platform/actions/workflows/orders.yml" data-ar="نتائج الاختبارات">CI runs ↗</a><a href="https://github.com/saadtsx/ajeeb-platform/blob/main/apps/web/lib/realtime/reconcile.ts" data-ar="الشيفرة">Source ↗</a><a href="https://saadtsx.github.io/">Abusaad Khan ↗</a></footer>
 </main>
-<script type="module" src="app.mjs"></script></html>
+<script type="module" src="app.mjs"></script>
+<script type="module" src="history.mjs"></script></html>
