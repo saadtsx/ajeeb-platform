@@ -1,0 +1,30 @@
+{
+  "synthetic": true,
+  "baseline": "16387dc",
+  "groups": [
+    {
+      "orders": 2500,
+      "events": 15000,
+      "before": 2500,
+      "after": 2500
+    },
+    {
+      "orders": 2500,
+      "events": 15000,
+      "before": 0,
+      "after": 2500
+    },
+    {
+      "orders": 2500,
+      "events": 15000,
+      "before": 0,
+      "after": 2500
+    },
+    {
+      "orders": 2500,
+      "events": 15000,
+      "before": 0,
+      "after": 2500
+    }
+  ]
+}
