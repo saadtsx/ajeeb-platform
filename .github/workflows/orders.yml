@@ -3,6 +3,27 @@ on: [push, pull_request, workflow_dispatch]
 permissions:
   contents: read
 jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - name: Test English and Arabic replays in Chrome
+        run: |
+          npm install --prefix "$RUNNER_TEMP/browser" --ignore-scripts playwright@1.66.0
+          export NODE_PATH="$RUNNER_TEMP/browser/node_modules"
+          python3 -m http.server 8145 --bind 127.0.0.1 --directory docs &
+          trap 'kill $!' EXIT
+          curl --retry 5 --retry-connrefused -fsS http://127.0.0.1:8145/ -o /dev/null
+          node apps/web/scripts/check-demo.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: demo-screens
+          path: demo-*.png
   replay:
     runs-on: ubuntu-latest
     timeout-minutes: 12

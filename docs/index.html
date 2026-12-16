@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ajeeb · Riyadh delivery replay</title>
+<meta name="description" content="Replay 10,000 synthetic orders and see how a Saudi grocery app keeps a customer timeline in order after reconnecting.">
+<link rel="stylesheet" href="style.css">
+<header><strong>ajeeb<span>.</span> <b lang="ar">عجيب</b></strong><nav><a href="https://github.com/saadtsx/ajeeb-platform">GitHub ↗</a><button id="lang">العربية</button></nav></header>
+<main>
+<section class="hero">
+<div><small data-ar="الرياض   /   تجربة هندسية">RIYADH &nbsp; / &nbsp; ENGINEERING DEMO</small>
+<h1 data-ar="وصل الطلب. لماذا عاد إلى الطريق؟">Delivered.<br>Back on the road?</h1>
+<p data-ar="عند عودة الاتصال قد يصل تحديث قديم بعد تأكيد التسليم. جرّب بنفسك كيف يتغير سجل الطلب.">A phone reconnects. An old update lands a microsecond behind the delivery confirmation. Which message should the customer see last?</p>
+<a class="go" href="#demo" data-ar="جرّب إعادة الأحداث ↓">Replay an order ↓</a></div>
+<svg viewBox="0 0 470 318" aria-hidden="true">
+<circle cx="304" cy="137" r="113" fill="#ff784f"/>
+<path fill="#dccba8" d="M0 220Q118 166 264 204T470 179V282H0"/>
+<g fill="#365e54"><path d="M163 213V119L180 99V213M190 213V85L207 110V213M277 216L313 62L349 216M353 215V140H382V215"/>
+<circle cx="313" cy="111" r="10" fill="#ffcc70"/>
+<path fill-rule="evenodd" d="M64 222L80 44H141L155 222ZM87 54Q109 167 134 54Z"/>
+<path fill="#122f2b" d="M4 236V189H44V179H59V209H136V175H155V181H170V214H219V153H259V214H366V190H452V295H4"/>
+</g>
+<path fill="#fff1ce" d="M182 281V198H312V281ZM196 192V172H297V192"/>
+<path fill="#ff673f" d="M180 192H314L326 222H168Z"/>
+<path stroke="#fff1ce" stroke-width="14" d="M198 192L190 222M230 192L228 222M263 192L266 222M294 192L303 222"/>
+<path fill="#173d34" d="M196 280V233H228V280M239 260V233H300V260"/>
+<path stroke="#f8d292" stroke-width="3" d="M259 234V260M280 234V260"/>
+<path stroke="#0d332c" stroke-width="6" d="M410 266L400 158"/>
+<path fill="#0d332c" d="M402 166Q357 128 350 175Q368 158 402 166Q377 108 367 132Q380 132 402 166Q414 96 428 124Q410 133 402 166Q450 123 459 161Q434 148 402 166Q438 163 438 194Q424 173 402 166"/>
+<path stroke="#f9dea1" stroke-dasharray="9 8" stroke-width="2" fill="none" d="M15 258H119Q136 258 136 278T158 297H340Q367 297 367 269V246H445"/>
+<circle id="rider" r="7" fill="#ff7548" cx="15" cy="258"/>
+</svg>
+</section>
+<section id="demo">
+<div class="bar"><h2 data-ar="سجل الطلب">Order replay</h2><small data-ar="بيانات اصطناعية فقط">SYNTHETIC DATA ONLY</small></div>
+<div class="controls">
+<label><span data-ar="الحالة">Scenario</span><select id="mode"></select></label>
+<label><span data-ar="رقم الطلب">Order ID</span><input id="id" type="number" min="1" max="10000" value="4"></label>
+<button id="next" data-ar="طلب آخر">Another order</button>
+<button id="play" class="go" data-ar="إعادة التشغيل">▶ Replay</button>
+</div>
+<div class="scrub"><input id="step" aria-label="Event number" type="range" min="1" max="6" value="6"><output id="count"></output></div>
+<div class="cards"><div><h3 data-ar="قبل التعديل">Before</h3><ol id="old"></ol></div>
+<div><h3 data-ar="بعد التعديل">After</h3><ol id="fixed"></ol></div></div>
+<p id="explain" aria-live="polite"></p>
+<details><summary data-ar="عرض الرسائل بترتيب وصولها">Inspect incoming messages</summary><pre dir="ltr"></pre></details>
+</section>
+<section class="test">
+<small data-ar="اختبار محلي   /   ٦٠٬٠٠٠ رسالة">LOCAL TEST &nbsp; / &nbsp; 60,000 MESSAGES</small>
+<h2 data-ar="١٠٬٠٠٠ سجل طلب اصطناعي">10,000 synthetic order histories</h2>
+<p data-ar="لكل طلب خمس حالات ورسالة مكررة. النجاح يعني ظهور كل حالة مرة واحدة بالترتيب الصحيح. اخترنا مجموعات متساوية لاختبار الأخطاء، ولا تعكس هذه النسب حركة مستخدمين حقيقيين.">Each order receives five updates and one duplicate. A pass means all five events appear exactly once in the expected sequence. The four groups are deliberately equal in size. They don’t estimate how often customers encounter these bugs.</p>
+<table><thead><tr><th data-ar="الحالة">Scenario</th><th data-ar="قبل">Before</th><th data-ar="بعد">After</th></tr></thead><tbody></tbody></table>
+<p id="check" role="status"></p><button id="run" data-ar="إعادة الاختبار في المتصفح">Run all 10,000 here ↻</button>
+<a href="report.json" data-ar="النتائج">JSON results ↗</a>
+</section>
+<footer><a href="https://github.com/saadtsx/ajeeb-platform/actions/workflows/orders.yml" data-ar="نتائج الاختبارات">CI runs ↗</a><a href="https://github.com/saadtsx/ajeeb-platform/blob/main/apps/web/lib/realtime/reconcile.ts" data-ar="الشيفرة">Source ↗</a><a href="https://saadtsx.github.io/">Abusaad Khan ↗</a></footer>
+</main>
+<script type="module" src="app.mjs"></script></html>
