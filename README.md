@@ -2,6 +2,8 @@
 
 **[Replay a delivery in English or Arabic →](https://saadtsx.github.io/ajeeb-platform/)** &nbsp; · &nbsp; [Test results](docs/report.json) &nbsp; · &nbsp; [CI](https://github.com/saadtsx/ajeeb-platform/actions/workflows/orders.yml)
 
+[![Ajeeb order replay with a Riyadh neighbourhood shop and skyline](docs/cover.png)](https://saadtsx.github.io/ajeeb-platform/)
+
 A customer orders groceries from a Saudi corner shop. The merchant prepares the order, a driver picks it up, and all three need to see the same status when a phone reconnects.
 
 ## One delivery, two clocks
