@@ -24,6 +24,7 @@ import { fetchCustomerOrderDetailForReconcile } from "@/lib/realtime/client-quer
 import {
   isSameOrNewerTimestamp,
   mergeHistoryEntries,
+  historyKey,
 } from "@/lib/realtime/reconcile";
 import { getCustomerOrderDriverContactAction } from "@/server/actions/customer-order-driver";
 import { OrderTimeline, type TimelineActivity } from "@/components/customer/order-timeline";
@@ -281,9 +282,8 @@ export function CustomerOrderLiveProvider({
         created_at: row.created_at as string,
       };
       setHistory((prev) => {
-        const exists = prev.some(
-          (h) => h.status === entry.status && h.created_at === entry.created_at
-        );
+        const key = historyKey(entry);
+        const exists = prev.some((h) => historyKey(h) === key);
         if (exists) return prev;
         pulse(entry.status);
         return mergeHistoryEntries(prev, [entry]);

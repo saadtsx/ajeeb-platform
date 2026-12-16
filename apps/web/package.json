@@ -13,6 +13,7 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:orders": "vitest run lib/realtime/orders.postgres.test.ts",
+    "replay:history": "node scripts/history-replay.mjs",
     "verify:ci": "npm run typecheck && npm run lint && npm run test && npm run build",
     "seed:demo-users": "node --env-file=.env.local scripts/seed-demo-users.mjs",
     "seed:riyadh-drivers": "node --env-file=.env.local scripts/seed-riyadh-drivers.mjs",
