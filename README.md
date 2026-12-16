@@ -1,10 +1,22 @@
 # Ajeeb · عجيب
 
-**[Replay a delivery in English or Arabic →](https://saadtsx.github.io/ajeeb-platform/)** &nbsp; · &nbsp; [Test results](docs/report.json) &nbsp; · &nbsp; [CI](https://github.com/saadtsx/ajeeb-platform/actions/workflows/orders.yml)
+**[Compare three revisions →](https://saadtsx.github.io/ajeeb-platform/#history)** &nbsp; · &nbsp; [Replay a delivery in English or Arabic](https://saadtsx.github.io/ajeeb-platform/) &nbsp; · &nbsp; [CI](https://github.com/saadtsx/ajeeb-platform/actions/workflows/orders.yml)
 
 [![Ajeeb order replay with a Riyadh neighbourhood shop and skyline](docs/cover.png)](https://saadtsx.github.io/ajeeb-platform/)
 
 A customer orders groceries from a Saudi corner shop. The merchant prepares the order, a driver picks it up, and all three need to see the same status when a phone reconnects.
+
+## 12 weeks between snapshots · September–December 2026
+
+**The order list said “Delivered”. The timeline still said “On the way”.** The December 14 patch fixed the first screen. Replaying the same order on the second screen exposed a different failure.
+
+| Revision | Engineering change | List kept delivery | Correct timelines |
+| --- | --- | ---: | ---: |
+| [23 Sep · 7e1dca4](https://github.com/saadtsx/ajeeb-platform/commit/7e1dca46bf3e1db92348e6b5e485e2eda10773af) | Shopper, merchant and driver flows. The last refresh wins. | 0 | 2,500 |
+| [14 Dec · 16387dc](https://github.com/saadtsx/ajeeb-platform/commit/16387dcc77c2c190650b2d69940656c56f9a7ade) | Reject older list updates during reconnect. | 10,000 | 2,500 |
+| [16 Dec · c37eefa](https://github.com/saadtsx/ajeeb-platform/commit/c37eefa29f64b18f4a39cf3a6c3a06ce3c18b288) | Preserve microseconds and merge equivalent UTC and Riyadh events. | 10,000 | 10,000 |
+
+Each column is a separate retrospective test on **10,000 synthetic orders per revision**. The first deliberately sends every order a stale refresh. The second uses the four groups below. Dates identify code snapshots. [Inspect the script](apps/web/scripts/compare-revisions.mjs) or [download the results](docs/revisions.json).
 
 ## One delivery, two clocks
 
@@ -32,7 +44,10 @@ cd apps/web
 npm ci
 npm test -- lib/realtime/history.test.ts
 npm run replay:history
+npm run replay:revisions
 ```
+
+The revision comparison needs a full Git clone with the three commits above. It runs the original TypeScript merge functions from those commits using Node 24.
 
 CI checks that the browser module and report match the application. After intentional changes, rebuild them with `npm run replay:history -- --write` and review the diff. To preview locally, serve the repository's `docs/` directory over HTTP.
 
