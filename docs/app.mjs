@@ -20,7 +20,7 @@ function draw() {
     $(key).replaceChildren(...list.map((row,i)=>{
       const line = document.createElement('li')
       const clock = document.createElement('time')
-      clock.textContent = row.created_at.slice(11,26)
+      clock.textContent = row.created_at.slice(11,26) + (row.created_at.endsWith('Z') ? 'Z' : ' +03')
       clock.title = row.created_at
       line.append(names()[stages.indexOf(row.status)],clock)
       if (list.findIndex(r=>r.status===row.status)<i ||
@@ -31,8 +31,8 @@ function draw() {
   document.querySelector('pre').textContent = rows.slice(0,n).map((r,i)=>
     (i+1)+'  '+r.created_at+'   '+r.status).join('\n')
   const reasons = []
-  if (n>=5 && mode & 1) reasons.push(text('The last two updates differ by 1 µs. The old timeline lost that precision and showed the driver back on the road.','يفصل ميكروثانية واحدة بين آخر تحديثين. فقد السجل القديم هذه الدقة فعاد الطلب إلى حالة «في الطريق».'))
-  if (n===6 && mode & 2) reasons.push(text('The acceptance arrived again in Riyadh time (UTC+3). Matching the instant removes the extra row.','وصل القبول مجدداً بتوقيت الرياض. مقارنة اللحظة نفسها تمنع تكرار الرسالة.'))
+  if (n>=5 && (mode & 1)) reasons.push(text('The delivery and dispatch times differ by 1 µs. The old timeline lost that precision and showed the driver back on the road.','يفصل ميكروثانية واحدة بين آخر تحديثين. فقد السجل القديم هذه الدقة فعاد الطلب إلى حالة «في الطريق».'))
+  if (n===6 && (mode & 2)) reasons.push(text('The acceptance arrived again in Riyadh time (UTC+3). Matching the instant removes the extra row.','وصل القبول مجدداً بتوقيت الرياض. مقارنة اللحظة نفسها تمنع تكرار الرسالة.'))
   $('explain').textContent = reasons.join(' ') || text('Both timelines agree so far. Times shown in UTC.','السجلان متطابقان حتى الآن. الأوقات بالتوقيت العالمي.')
 }
 function stop(){

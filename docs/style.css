@@ -35,6 +35,9 @@ label span{display:block;margin-bottom:6px}select,#id{height:46px;background:var
 ol{padding:0;margin:10px 0 0;min-height:222px;list-style:none}
 li{padding:7px 0;border-top:1px dashed #879a8b80;font-size:14px}
 time{font:13px monospace;direction:ltr}
+#count,td:not(:first-child){direction:ltr;unicode-bidi:isolate}
+html[dir=rtl] td:not(:first-child){text-align:left}
+@media(max-width:450px){time{font-size:11px}li{gap:4px;font-size:13px}}
 .bad{color:#ac2b0b;background:#ffe0cb}
 #fixed li:last-child{color:#cdf893}
 details{border-top:1px solid #bcc4b8;padding-top:12px}
